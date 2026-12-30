@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 200" width="820" height="200">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="200" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">Part 3 Writing 시각 도해 — 23분 시간 배분 &amp; '초안–교정 분리' 셀프 통역 전략</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">첫 문장부터 완벽하게 쓰려다 시간이 터지면 Band 3.5! 초안은 거침없이 뱉고, 마지막 2분에만 정밀 교정하세요.</text>
+
+  <rect x="24" y="76" width="212" height="98" rx="3" fill="#F8FAFC" stroke="#004B8D" stroke-width="1.5"/>
+  <text x="130" y="99" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#004B8D">약 6분 · 10문항</text>
+  <text x="130" y="120" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">1. Build a Sentence</text>
+  <text x="130" y="141" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#475569">문항당 35–45초 컷</text>
+  <text x="130" y="158" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#004B8D">주어→동사 뼈대 먼저 배치!</text>
+
+  <line x1="236" y1="125" x2="254" y2="125" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <rect x="258" y="76" width="248" height="98" rx="3" fill="#F2F6FA" stroke="#004B8D" stroke-width="1.6"/>
+  <text x="382" y="99" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#004B8D">7분 · 95–130 words</text>
+  <text x="382" y="120" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">2. Write an Email</text>
+  <text x="382" y="141" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">5분 초안(목적·사유·대안) + 2분 톤·문법 교정</text>
+  <text x="382" y="158" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#004B8D">Could / Would 거리두기 공손 어조!</text>
+
+  <line x1="506" y1="125" x2="524" y2="125" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <rect x="528" y="76" width="268" height="98" rx="3" fill="#F2F6FA" stroke="#1F2937" stroke-width="1.8"/>
+  <text x="662" y="99" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1F2937">10분 · 115–155 words</text>
+  <text x="662" y="120" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">3. Academic Discussion</text>
+  <text x="662" y="141" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">1분 입장 + 7분 셀프통역 초안 + 2분 교정</text>
+  <text x="662" y="158" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#1F2937">학생 1명 언급 + 구체 사례 1개 = Band 5.0+!</text>
+
+</svg>

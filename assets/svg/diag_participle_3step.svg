@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 215" width="820" height="215">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="215" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">Bridge 05강 시각 도해 — 김지영식 분사구문 딱 3단계 돌파 공식</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">'시간·이유·조건·양보·결과' 암기 금지! 분사구문이 나오면 아래 3단계 중 막힘없이 통하는 걸로 직진하세요.</text>
+
+  <rect x="24" y="74" width="236" height="118" rx="3" fill="#F8FAFC" stroke="#004B8D" stroke-width="1.4"/>
+  <rect x="36" y="84" width="72" height="22" rx="4" fill="#004B8D"/>
+  <text x="72" y="99" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">STEP 1 원칙</text>
+  <text x="36" y="124" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13" font-weight="800" fill="#004B8D">왜 썼나? "귀찮아서!"</text>
+  <text x="36" y="144" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">접속사 + 같은 주어를 생략해</text>
+  <text x="36" y="160" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">문장을 압축한 효율 장치</text>
+  <text x="36" y="180" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#555555">예: Watching TV, I ate pizza.</text>
+
+  <line x1="260" y1="133" x2="286" y2="133" stroke="#004B8D" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+
+  <rect x="292" y="74" width="236" height="118" rx="3" fill="#F2F6FA" stroke="#004B8D" stroke-width="1.5"/>
+  <rect x="304" y="84" width="76" height="22" rx="4" fill="#004B8D"/>
+  <text x="342" y="99" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">STEP 2 실전</text>
+  <text x="304" y="124" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13" font-weight="800" fill="#004B8D">1차: "~하면서 / ~이면서"</text>
+  <text x="304" y="144" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">대부분의 문장은 이 한 마디로</text>
+  <text x="304" y="160" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">부드럽게 앞→뒤 직진 통과!</text>
+  <text x="304" y="180" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#004B8D" font-weight="700">막히면 바로 STEP 3으로! →</text>
+
+  <line x1="528" y1="133" x2="554" y2="133" stroke="#1F2937" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+
+  <rect x="560" y="74" width="236" height="118" rx="3" fill="#F2F6FA" stroke="#1F2937" stroke-width="2"/>
+  <rect x="572" y="84" width="96" height="22" rx="4" fill="#1F2937"/>
+  <text x="620" y="99" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">★ STEP 3 필살기</text>
+  <text x="572" y="124" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13" font-weight="800" fill="#1F2937">"~한 상황에서!"</text>
+  <text x="572" y="144" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#004B8D">Being tired, he went to bed.</text>
+  <text x="572" y="160" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#004B8D">→ "피곤한 상황에서 일찍 잤다"</text>
+  <text x="572" y="180" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#374151">배경(State) + 사건 관계로 100% 해결!</text>
+
+</svg>

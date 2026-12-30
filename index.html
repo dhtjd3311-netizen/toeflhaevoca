@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="토플해보카" />
+  <meta name="theme-color" content="#6B5CE7" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='9' fill='%236B5CE7'/%3E%3Cpath d='M8 9.5h12M14 9.5v9.5M9.5 19h9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='20.5' cy='18.5' r='2.5' fill='%23FCD364'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <title>토플해보카 · 45분 TOEFL iBT 2026</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261231" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean Consumer EdTech Top Navigation Bar (MalhaeVoca-Style — ZERO Dark Admin Sidebar!) -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button class="brand-btn" data-tab="dashboard" aria-label="홈으로">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect width="28" height="28" rx="9" fill="#6B5CE7"/>
+              <path d="M8 9.5h12M14 9.5v9.5M9.5 19h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="20.5" cy="18.5" r="2.5" fill="#FCD364"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>토플해보카</strong>
+            <small>45분 · TOEFL 2026</small>
+          </span>
+        </button>
+
+        <!-- Desktop Clean Horizontal Pill Navigation -->
+        <nav class="top-nav" id="sideNav" aria-label="주요 메뉴">
+          <button class="nav-item active" data-tab="dashboard">홈</button>
+          <button class="nav-item" data-tab="vocab">어휘 <span class="nav-pill" id="duePill">0</span></button>
+          <button class="nav-item" data-tab="bridge">기초 12강</button>
+          <button class="nav-item" data-tab="reading">리딩</button>
+          <button class="nav-item" data-tab="listening">리스닝</button>
+          <button class="nav-item" data-tab="writing">라이팅</button>
+          <button class="nav-item" data-tab="speaking">스피킹</button>
+          <button class="nav-item" data-tab="mock">모의고사</button>
+          <button class="nav-item" data-tab="mistakes">오답 <span class="nav-pill warn" id="mistakePill">0</span></button>
+        </nav>
+
+        <!-- Clean Right Utility Actions -->
+        <div class="topbar-actions">
+          <button class="util-pill" id="fontSizeBtn" title="글자 크기 조절 (보통/크게/특대)">가+</button>
+          <button class="util-pill" id="themeToggle" title="라이트/다크 모드 전환" aria-label="테마 전환">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M10 3a7 7 0 1 0 7 7 5.5 5.5 0 0 1-7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="util-pill" id="mobileMoreBtn" title="전체 메뉴 및 진도 백업" aria-label="더보기">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-Over Sheet / Menu & Sync Drawer (Desktop + Mobile) -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-card">
+        <div class="drawer-head">
+          <div>
+            <strong>전체 학습 메뉴 & 진도 동기화</strong>
+            <div class="drawer-sub">어휘 정복 <strong id="sideVocabPct">0 / 1500</strong></div>
+          </div>
+          <button class="btn-icon" id="closeDrawerBtn" aria-label="닫기">✕</button>
+        </div>
+        <div class="drawer-progress-bar"><div class="drawer-progress-fill" id="sideVocabBar" style="width:0%"></div></div>
+        <div class="drawer-grid">
+          <button class="drawer-btn" data-tab="dashboard">홈 대시보드</button>
+          <button class="drawer-btn" data-tab="vocab">1,500 어휘 퀴즈</button>
+          <button class="drawer-btn" data-tab="bridge">V-원리 기초 12강</button>
+          <button class="drawer-btn" data-tab="reading">Reading Lab</button>
+          <button class="drawer-btn" data-tab="listening">Listening Lab</button>
+          <button class="drawer-btn" data-tab="writing">Writing Lab</button>
+          <button class="drawer-btn" data-tab="speaking">Speaking Lab</button>
+          <button class="drawer-btn" data-tab="mock">실전 모의고사</button>
+          <button class="drawer-btn" data-tab="mistakes">오답·북마크</button>
+        </div>
+        <div class="drawer-sync">
+          <button class="btn-secondary btn-sm" id="exportBtn">진도 백업 (.json)</button>
+          <button class="btn-secondary btn-sm" id="importBtn">진도 복원</button>
+          <button class="btn-ghost btn-sm" id="mobileFontBtn" style="display:none">가+</button>
+          <button class="btn-ghost btn-sm" id="mobileThemeBtn" style="display:none">테마</button>
+          <button class="btn-ghost btn-sm" id="mobileExportBtn" style="display:none">백업</button>
+          <button class="btn-ghost btn-sm" id="mobileImportBtn" style="display:none">복원</button>
+        </div>
+        <div class="drawer-code-sync">
+          <button class="btn-primary btn-sm" id="copyCodeBtn">진도 코드 복사 (카톡용)</button>
+          <button class="btn-secondary btn-sm" id="pasteCodeBtn">진도 코드 복원</button>
+        </div>
+        <p class="drawer-hint">아이폰 ↔ 맥 진도 옮길 때 ‘진도 코드 복사’ 후 카톡 나에게 보내기로 옮기시면 간편합니다.</p>
+      </div>
+    </div>
+
+    <!-- Main Centered Consumer App Content -->
+    <main class="content" id="appMain">
+      <div class="loading-box">학습 데이터를 불러오는 중입니다…</div>
+    </main>
+
+    <!-- Authentic iOS 5-Tab Bottom Bar (Mobile / iPhone Safari) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="하단 탭">
+      <button class="bnav-item active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        <small>홈</small>
+      </button>
+      <button class="bnav-item" data-tab="vocab">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.9"/><path d="M9 15.5 12 8.5l3 7M10 13.5h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <small>어휘</small>
+      </button>
+      <button class="bnav-item" data-tab="bridge">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v17H7.5A2.5 2.5 0 0 0 5 22V5.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <small>기초</small>
+      </button>
+      <button class="bnav-item" data-tab="reading">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v4l2.8 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <small>실전랩</small>
+      </button>
+      <button class="bnav-item" data-tab="mistakes">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 20.5s-7-4.5-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.7-7 10.2-7 10.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        <small>오답</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Diagram Zoom Lightbox -->
+  <div class="lightbox" id="diagramLightbox" aria-hidden="true">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle">시각 도해 확대</strong>
+        <button class="btn-icon" id="lightboxClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" alt="시각 도해 확대 보기" style="display:none" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL CLEAR Celebration Modal -->
+  <div class="q-modal-backdrop" id="questClearModal" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Bundled single-source data & native studio audio manifest (works 100% offline via file:// and http://) -->
+  <script src="data/bundle_data.js?v=20261231"></script>
+  <script src="data/audio_manifest.js?v=20261231"></script>
+  <script src="js/app.js?v=20261231"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js?v=20261231").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

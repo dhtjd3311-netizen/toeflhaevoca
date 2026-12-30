@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 195" width="820" height="195">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="195" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">Part 2 Listening 시각 도해 — 김지영식 '소리 먼저, 스크립트 나중' 4단계 청취 루프</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">안 들리는 이유는 실력 부족이 아니라 연음으로 '훅 지나가는 소리'를 귀로 등록해 두지 않았기 때문입니다.</text>
+
+  <rect x="24" y="76" width="174" height="94" rx="3" fill="#004B8D"/>
+  <text x="111" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#DBEAFE">STEP 1</text>
+  <text x="111" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">자막 없이 청취</text>
+  <text x="111" y="143" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#CBD5E1">기호 노트테이킹하며</text>
+  <text x="111" y="159" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#CBD5E1">흐름·의도 먼저 잡기</text>
+
+  <line x1="198" y1="123" x2="218" y2="123" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <rect x="222" y="76" width="178" height="94" rx="3" fill="#F2F6FA" stroke="#1F2937" stroke-width="1.6"/>
+  <text x="311" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#1F2937">STEP 2</text>
+  <text x="311" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">'훅' 소리 받아적기</text>
+  <text x="311" y="143" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#475569">뭉개진 연음 구간 멈춰서</text>
+  <text x="311" y="159" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#475569">들리는 대로 받아쓰기!</text>
+
+  <line x1="400" y1="123" x2="420" y2="123" stroke="#1F2937" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <rect x="424" y="76" width="178" height="94" rx="3" fill="#F2F6FA" stroke="#004B8D" stroke-width="1.6"/>
+  <text x="513" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">STEP 3</text>
+  <text x="513" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">스크립트 충격 대조</text>
+  <text x="513" y="143" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#475569">"아, 이 쉬운 단어였어?!"</text>
+  <text x="513" y="159" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#475569">소리-철자 오차 즉시 각인</text>
+
+  <line x1="602" y1="123" x2="622" y2="123" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <rect x="626" y="76" width="170" height="94" rx="3" fill="#004B8D"/>
+  <text x="711" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#DBEAFE">STEP 4</text>
+  <text x="711" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">입으로 3회 섀도잉</text>
+  <text x="711" y="143" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#E2E8F0">내 입이 내는 소리는</text>
+  <text x="711" y="159" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#E2E8F0">시험장에서 100% 들린다!</text>
+
+</svg>

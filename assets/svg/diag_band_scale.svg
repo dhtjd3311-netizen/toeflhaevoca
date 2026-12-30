@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="230" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">ETS 1.0–6.0 밴드 스케일 &amp; 90점+ 안전 통과 전략 배분</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">4영역 평균이 4.375 이상이면 Band 4.5(86–94), 4.75 이상이면 Band 5.0(95–106)에 안착합니다.</text>
+
+  <!-- Horizontal Band Bar -->
+  <rect x="24" y="76" width="110" height="46" rx="2" fill="#E2E8F0"/>
+  <text x="79" y="96" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#475569">Band 3.0–3.5</text>
+  <text x="79" y="112" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#555555">44–71점 (B1)</text>
+
+  <rect x="142" y="76" width="128" height="46" rx="2" fill="#CBD5E1"/>
+  <text x="206" y="96" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Band 4.0</text>
+  <text x="206" y="112" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#334155">72–85점 (B2)</text>
+
+  <rect x="278" y="70" width="170" height="58" rx="3" fill="#F2F6FA" stroke="#1F2937" stroke-width="2.2"/>
+  <text x="363" y="94" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#1F2937">★ Band 4.5 (90점선)</text>
+  <text x="363" y="114" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#004B8D">86–94점 · CEFR B2+</text>
+
+  <rect x="456" y="70" width="194" height="58" rx="3" fill="#EBF2F9" stroke="#004B8D" stroke-width="2.5"/>
+  <text x="553" y="94" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">★★ Band 5.0 (안전 통과)</text>
+  <text x="553" y="114" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#004B8D">95–106점 · CEFR C1</text>
+
+  <rect x="658" y="76" width="138" height="46" rx="2" fill="#004B8D"/>
+  <text x="727" y="96" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Band 5.5–6.0</text>
+  <text x="727" y="112" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#DBEAFE">107–120점 (C1–C2)</text>
+
+  <!-- Target Scenario Cards -->
+  <rect x="24" y="146" width="376" height="66" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="168" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="800" fill="#1F2937">전략 A · 90점선 돌파 (Band 4.5)</text>
+  <text x="38" y="188" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">Reading 5.0 + Listening 4.5 + Writing 4.5 + Speaking 4.0</text>
+  <text x="38" y="204" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#555555">평균 4.50 → 말하기가 4.0이어도 읽기·쓰기로 확실히 견인!</text>
+
+  <rect x="418" y="146" width="378" height="66" rx="3" fill="#F2F6FA" stroke="#93B4D4" stroke-width="1"/>
+  <text x="432" y="168" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="800" fill="#004B8D">전략 B · 95점+ 안전권 (Band 5.0)</text>
+  <text x="432" y="188" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">Reading 5.5 + Listening 5.0 + Writing 5.0 + Speaking 4.0</text>
+  <text x="432" y="204" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#555555">평균 4.875 → 반올림 5.0! 어떤 기관 90+ 요강이든 안전 통과!</text>
+
+</svg>

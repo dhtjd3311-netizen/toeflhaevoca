@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="260" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">2026 신형 TOEFL iBT 90분 실전 흐름 &amp; 다단계 적응형(Adaptive) 원리</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">Reading·Listening은 Module 1 초반 정확도가 Module 2 난이도(점수 상한선)를 결정합니다.</text>
+
+  <!-- 4 Section Cards -->
+  <rect x="24" y="74" width="180" height="114" rx="3" fill="#F2F6FA" stroke="#004B8D" stroke-width="1.5"/>
+  <rect x="24" y="74" width="180" height="28" rx="3" fill="#004B8D"/>
+  <text x="114" y="93" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">1. Reading · 약 30분</text>
+  <text x="36" y="122" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">50문항 · 다단계 적응형</text>
+  <text x="36" y="142" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Complete the Words</text>
+  <text x="36" y="158" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Read in Daily Life</text>
+  <text x="36" y="174" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Academic Passage</text>
+
+  <line x1="204" y1="130" x2="224" y2="130" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <rect x="228" y="74" width="180" height="114" rx="3" fill="#F8FAFC" stroke="#004B8D" stroke-width="1.5"/>
+  <rect x="228" y="74" width="180" height="28" rx="3" fill="#004B8D"/>
+  <text x="318" y="93" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">2. Listening · 약 29분</text>
+  <text x="240" y="122" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">47문항 · 다단계 적응형</text>
+  <text x="240" y="142" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Choose a Response</text>
+  <text x="240" y="158" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Conv &amp; Announcement</text>
+  <text x="240" y="174" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Academic Talk</text>
+
+  <line x1="408" y1="130" x2="428" y2="130" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <rect x="432" y="74" width="176" height="114" rx="3" fill="#F8FAFC" stroke="#1F2937" stroke-width="1.5"/>
+  <rect x="432" y="74" width="176" height="28" rx="3" fill="#1F2937"/>
+  <text x="520" y="93" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3. Writing · 약 23분</text>
+  <text x="444" y="122" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">12문항 · 최단기 효자</text>
+  <text x="444" y="142" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Build a Sentence (10)</text>
+  <text x="444" y="158" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Write an Email (1)</text>
+  <text x="444" y="174" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Academic Discussion (1)</text>
+
+  <line x1="608" y1="130" x2="628" y2="130" stroke="#004B8D" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+  <rect x="632" y="74" width="164" height="114" rx="3" fill="#F2F6FA" stroke="#004B8D" stroke-width="1.5"/>
+  <rect x="632" y="74" width="164" height="28" rx="3" fill="#004B8D"/>
+  <text x="714" y="93" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">4. Speaking · 약 8분</text>
+  <text x="644" y="122" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#004B8D">11문항 · 90+ 승부처</text>
+  <text x="644" y="142" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Listen &amp; Repeat (7)</text>
+  <text x="644" y="158" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#334155">• Take an Interview (4)</text>
+  <text x="644" y="174" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#1F2937" font-weight="700">준비 0초 · 답변 45초</text>
+
+  <!-- Bottom Adaptive Callout Strip -->
+  <rect x="24" y="204" width="772" height="38" rx="3" fill="#004B8D"/>
+  <text x="410" y="227" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">총점 = 4영역 1.0–6.0 밴드 평균 (0.5 단위)  |  Band 4.5 = 86–94점(B2)  ·  Band 5.0 = 95–106점(C1 안전권)</text>
+
+</svg>

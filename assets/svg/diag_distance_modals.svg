@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 195" width="820" height="195">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="195" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">Bridge 09강 시각 도해 — 조동사·가정법 '심리적 거리 두기' 원리</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">영어에서 과거형 조동사(could·would·might)는 '옛날'이 아니라 "현실·상대방에서 한 걸음 물러난 거리"를 뜻합니다.</text>
+
+  <rect x="24" y="76" width="236" height="96" rx="3" fill="#F8FAFC" stroke="#004B8D" stroke-width="1.4"/>
+  <text x="142" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">거리 0 · 현실 직설</text>
+  <text x="142" y="122" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#004B8D">can / will / may</text>
+  <text x="142" y="144" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#475569">"Can you send it?"</text>
+  <text x="142" y="160" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#555555">가까운 사이 · 직설적 사실</text>
+
+  <line x1="260" y1="124" x2="288" y2="124" stroke="#004B8D" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+
+  <rect x="294" y="76" width="236" height="96" rx="3" fill="#EBF2F9" stroke="#004B8D" stroke-width="1.8"/>
+  <text x="412" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#004B8D">거리 1 · 정중함 &amp; 완곡함</text>
+  <text x="412" y="122" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#004B8D">could / would / might</text>
+  <text x="412" y="144" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#004B8D">"Could you possibly extend…?"</text>
+  <text x="412" y="160" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#004B8D" font-weight="700">★ Write an Email 고득점 필수!</text>
+
+  <line x1="530" y1="124" x2="558" y2="124" stroke="#1F2937" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+
+  <rect x="564" y="76" width="232" height="96" rx="3" fill="#F2F6FA" stroke="#1F2937" stroke-width="1.8"/>
+  <text x="680" y="100" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="13.5" font-weight="800" fill="#1F2937">거리 2 · 현실 반대(가정법)</text>
+  <text x="680" y="122" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#004B8D">If + 과거 → would + V</text>
+  <text x="680" y="144" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" fill="#004B8D">"If cities banned cars, air would…"</text>
+  <text x="680" y="160" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#374151">현실과 멀어질수록 시제가 한 칸 뒤로!</text>
+
+</svg>

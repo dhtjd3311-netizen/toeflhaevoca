@@ -1,0 +1,11 @@
+{
+  "name": "토플해보카 · 45분 TOEFL iBT 2026",
+  "short_name": "토플해보카",
+  "description": "말해보카 스타일 에빙하우스 자동 복습 주기·오답 재출제·100일 CLEAR 개인 TOEFL 학습 웹사이트",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F5F9",
+  "theme_color": "#6B5CE7",
+  "orientation": "portrait-primary"
+}

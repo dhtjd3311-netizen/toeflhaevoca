@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 200" width="820" height="200">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="200" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">Part 4 Speaking 시각 도해 — 준비시간 0초 · 45초 즉답 3단 타임라인 (목표 95–115단어)</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">완벽한 첫 문장을 고민하며 3초 멈추면 감점! 셀프 통역 습관대로 0초에 바로 결론을 던지고 3단 리듬을 타세요.</text>
+
+  <!-- 3 Proportional Time Blocks -->
+  <rect x="24" y="76" width="160" height="98" rx="3" fill="#004B8D"/>
+  <text x="104" y="100" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#DBEAFE">0–8초 (1문장)</text>
+  <text x="104" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">1. 즉각 결론</text>
+  <text x="104" y="142" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#E2E8F0">"Personally, I strongly</text>
+  <text x="104" y="158" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#E2E8F0">prefer ~ because…"</text>
+
+  <line x1="184" y1="125" x2="202" y2="125" stroke="#004B8D" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+  <rect x="206" y="76" width="424" height="98" rx="3" fill="#EBF2F9" stroke="#004B8D" stroke-width="2"/>
+  <text x="418" y="100" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#004B8D">8–37초 (3–4문장 · 승부 구간!)</text>
+  <text x="418" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="14.5" font-weight="800" fill="#004B8D">2. 핵심 이유 + 나만의 구체적 미니 사례</text>
+  <text x="418" y="143" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11.2" fill="#334155">추상론 2개 나열(X)  →  "For instance, last semester I…" 구체 장면 1개(O)</text>
+  <text x="418" y="161" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11" font-weight="700" fill="#004B8D">★ 시간·장소·결과 1가지만 넣어도 Band 4.0 → 5.0 급상승!</text>
+
+  <line x1="630" y1="125" x2="648" y2="125" stroke="#1F2937" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <rect x="652" y="76" width="144" height="98" rx="3" fill="#F2F6FA" stroke="#1F2937" stroke-width="1.8"/>
+  <text x="724" y="100" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#1F2937">37–45초 (1문장)</text>
+  <text x="724" y="122" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="14" font-weight="800" fill="#004B8D">3. 한 줄 정리</text>
+  <text x="724" y="142" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#475569">"So overall, that's</text>
+  <text x="724" y="158" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.8" fill="#475569">why it works best."</text>
+
+</svg>

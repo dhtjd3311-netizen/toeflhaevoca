@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 225" width="820" height="225">
+
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#004B8D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#007A53"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="225" rx="2" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <text x="24" y="34" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="16" font-weight="800" fill="#004B8D">Bridge 02강 시각 도해 — 원어민의 '시간 카메라' 시제 타임라인</text>
+  <text x="24" y="54" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" fill="#555555">시제는 공식 암기가 아니라 "카메라가 지금 어느 지점과 연결선을 비추고 있는가"의 그림입니다.</text>
+
+  <!-- Main Timeline Axis -->
+  <line x1="56" y1="132" x2="764" y2="132" stroke="#94A3B8" stroke-width="3" marker-end="url(#arr-navy)"/>
+
+  <!-- Past Perfect -->
+  <circle cx="135" cy="132" r="9" fill="#555555"/>
+  <rect x="52" y="72" width="166" height="44" rx="2" fill="#F8FAFC" stroke="#555555"/>
+  <text x="135" y="91" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="800" fill="#004B8D">과거완료 (had + p.p.)</text>
+  <text x="135" y="107" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#475569">기준 과거보다 더 앞선 롤백</text>
+
+  <!-- Simple Past -->
+  <circle cx="325" cy="132" r="10" fill="#004B8D"/>
+  <rect x="246" y="152" width="158" height="46" rx="2" fill="#F8FAFC" stroke="#004B8D"/>
+  <text x="325" y="172" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="800" fill="#004B8D">단순과거 (did)</text>
+  <text x="325" y="188" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#555555">지금과 끊긴 '그때의 한 점'</text>
+
+  <!-- Present Perfect Bridge Arrow (cleanly below label box with zero overlap) -->
+  <path d="M 335 126 Q 455 96 566 124" fill="none" stroke="#004B8D" stroke-width="2.8" marker-end="url(#arr-teal)"/>
+  <rect x="366" y="64" width="196" height="38" rx="2" fill="#EBF2F9" stroke="#004B8D" stroke-width="1.5"/>
+  <text x="464" y="81" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11.8" font-weight="800" fill="#004B8D">현재완료 (have/has + p.p.)</text>
+  <text x="464" y="96" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.2" fill="#004B8D">과거 → 지금까지 이어진 연결선!</text>
+
+  <!-- NOW -->
+  <circle cx="578" cy="132" r="12" fill="#1F2937"/>
+  <text x="578" y="136" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">NOW</text>
+  <rect x="498" y="152" width="162" height="46" rx="2" fill="#F2F6FA" stroke="#1F2937"/>
+  <text x="579" y="172" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="12" font-weight="800" fill="#1F2937">진행형 (be + -ing)</text>
+  <text x="579" y="188" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="10.5" fill="#334155">지금 생생히 움직이는 LIVE 장면</text>
+
+  <!-- Future -->
+  <circle cx="725" cy="132" r="8" fill="#004B8D"/>
+  <text x="725" y="114" text-anchor="middle" font-family="KoPubWorldDotum_Pro, Apple SD Gothic Neo, Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#004B8D">미래 (will / going to)</text>
+
+</svg>
