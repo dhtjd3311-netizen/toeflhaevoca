@@ -86,6 +86,7 @@
     mvFeedback: "",
     mvDetailTab: "core", // core | acad | syn | audio
     mvListening: false,
+    _activeRec: null,
     mvSession: null, // MalhaeVoca session queue + auto-retry + stats
     coverEn: false,
     coverKo: false,
@@ -112,7 +113,22 @@
   // --------------------------------------------------------------------------
   // Utilities
   // --------------------------------------------------------------------------
+  function stopVoiceRecognition() {
+    const rec = UI._activeRec;
+    UI._activeRec = null;
+    UI.mvListening = false;
+    if (rec) {
+      try {
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onend = null;
+        rec.abort();
+      } catch (e) {}
+    }
+  }
+
   function resetMvCardState() {
+    stopVoiceRecognition();
     UI.mvInput = "";
     UI.mvHintLevel = 0;
     UI.mvAudioHintUsed = false;
@@ -244,6 +260,7 @@
     queueActive: false,
     playToken: 0,
     player: null,
+    _ctx: null,
     serverStudioReady: false,
     shownFallbackTip: false,
     _seqTimer: null,
@@ -485,9 +502,22 @@
       next();
     },
 
+    _getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!this._ctx || this._ctx.state === "closed") {
+        this._ctx = new AC();
+      }
+      if (this._ctx.state === "suspended") {
+        this._ctx.resume().catch(() => {});
+      }
+      return this._ctx;
+    },
+
     beep(freq = 880, durMs = 220) {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = this._getAudioCtx();
+        if (!ctx) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
@@ -509,48 +539,113 @@
     mr: null,
     chunks: [],
     stream: null,
-    async start(maxSec, onTick, onFinish) {
+    _timerId: null,
+    _clearTimer() {
+      if (this._timerId) {
+        clearInterval(this._timerId);
+        this._timerId = null;
+      }
+    },
+    _releaseStream() {
+      if (this.stream) {
+        try { this.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+        this.stream = null;
+      }
+    },
+    isRecording() {
+      return !!(this.mr && this.mr.state === "recording");
+    },
+    pickMimeType() {
+      if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") return "";
+      const candidates = [
+        "audio/mp4;codecs=mp4a.40.2",
+        "audio/mp4",
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/ogg;codecs=opus",
+      ];
+      return candidates.find((m) => {
+        try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
+      }) || "";
+    },
+    async start(maxSec, onTick, onFinish, onFail) {
       this.stop();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        toast("마이크 접근이 제한되었습니다. start_iphone_server.command로 로컬 서버에서 열어 주세요.");
+      const fail = (msg) => {
+        this._clearTimer();
+        this._releaseStream();
+        toast(msg);
+        if (onFail) onFail(msg);
+      };
+      if (window.location.protocol === "file:") {
+        fail("로컬 파일(file://)에서는 마이크가 제한됩니다. 웹사이트(https) 주소로 열어 주세요.");
+        return false;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        fail("이 브라우저는 마이크 녹음을 지원하지 않습니다. Safari 또는 Chrome 최신 버전을 사용해 주세요.");
         return false;
       }
       try {
         this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         this.chunks = [];
-        this.mr = new MediaRecorder(this.stream);
-        this.mr.ondataavailable = (e) => {
+        const mimeType = this.pickMimeType();
+        const opts = mimeType ? { mimeType } : undefined;
+        const mr = opts ? new MediaRecorder(this.stream, opts) : new MediaRecorder(this.stream);
+        this.mr = mr;
+        mr.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) this.chunks.push(e.data);
         };
-        this.mr.onstop = () => {
-          const blob = new Blob(this.chunks, { type: this.mr.mimeType || "audio/webm" });
+        mr.onerror = () => {
+          fail("마이크 녹음 중 오류가 발생했습니다. 다시 시도해 주세요.");
+        };
+        mr.onstop = () => {
+          this._clearTimer();
+          const finalType = mr.mimeType || mimeType || "audio/webm";
+          const hasData = this.chunks.length > 0;
+          const blob = hasData ? new Blob(this.chunks, { type: finalType }) : null;
+          this.chunks = [];
+          this._releaseStream();
+          if (this.mr === mr) this.mr = null;
+          if (!blob || blob.size === 0) {
+            const msg = "녹음된 소리가 없습니다. 마이크 입력을 확인한 뒤 다시 시도해 주세요.";
+            toast(msg);
+            if (onFail) onFail(msg);
+            return;
+          }
           const url = URL.createObjectURL(blob);
-          if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
-          this.stream = null;
           if (onFinish) onFinish(url);
         };
-        this.mr.start();
+        mr.start();
         let left = maxSec;
         if (onTick) onTick(left);
-        clearActiveTimer();
-        activeTimerId = setInterval(() => {
+        this._clearTimer();
+        this._timerId = setInterval(() => {
           left--;
-          if (onTick) onTick(left);
           if (left <= 0) {
-            clearActiveTimer();
+            this._clearTimer();
             this.stop();
+            return;
           }
+          if (onTick) onTick(left);
         }, 1000);
         return true;
       } catch (err) {
-        toast("마이크 권한을 허용하거나 start_iphone_server.command(localhost)로 실행해 주세요.");
+        const name = (err && err.name) || "";
+        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+          fail("마이크 권한이 거부되었습니다. 브라우저 주소창 또는 기기 설정에서 마이크를 허용해 주세요.");
+        } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+          fail("연결된 마이크를 찾을 수 없습니다. 마이크 연결을 확인해 주세요.");
+        } else {
+          fail("마이크 녹음을 시작할 수 없습니다. 권한과 연결 상태를 확인해 주세요.");
+        }
         return false;
       }
     },
     stop() {
-      clearActiveTimer();
+      this._clearTimer();
       if (this.mr && this.mr.state !== "inactive") {
-        this.mr.stop();
+        try { this.mr.stop(); } catch (e) { this._releaseStream(); }
+      } else {
+        this._releaseStream();
       }
     },
   };
@@ -588,9 +683,19 @@
     });
   }
 
+  function nextDueTimestamp(days) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + Math.max(1, days));
+    return d.getTime();
+  }
+
   function getMemoryStats() {
     const now = Date.now();
     const DAY = 86400000;
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const base = todayStart.getTime();
     let lvNew = 0, lvShort = 0, lvMid = 0, lvMaster = 0;
     let dueToday = 0, dueTomorrow = 0, due3d = 0, due7d = 0, due30d = 0;
     for (const w of (DATA.vocab || [])) {
@@ -602,8 +707,8 @@
       else if (n.lv <= 4) lvMid++;
       else lvMaster++;
       if (n.due) {
-        const diff = n.due - now;
-        if (diff <= 0) dueToday++;
+        const diff = n.due - base;
+        if (n.due <= now) dueToday++;
         else if (diff <= DAY) dueTomorrow++;
         else if (diff <= 3 * DAY) due3d++;
         else if (diff <= 7 * DAY) due7d++;
@@ -690,7 +795,7 @@
       reps: outcome === "wrong" ? 0 : prev.reps + 1,
       streak: outcome === "wrong" ? 0 : prev.streak + 1,
       wrongCount: outcome === "wrong" ? prev.wrongCount + 1 : prev.wrongCount,
-      due: now + days * DAY,
+      due: nextDueTimestamp(days),
       lastReviewed: now,
       status,
     };
@@ -774,6 +879,7 @@
   function setTab(tab) {
     AudioEngine.stop();
     MicRecorder.stop();
+    stopVoiceRecognition();
     clearActiveTimer();
     currentTab = tab;
     document.querySelectorAll(".nav-item").forEach((b) => {
@@ -1001,6 +1107,7 @@
         const obj = JSON.parse(reader.result);
         STATE = Object.assign(defaultState(), obj);
         applyTheme();
+        applyFontScale();
         saveState();
         render();
         toast("학습 진도를 복원했습니다!");
@@ -1051,9 +1158,8 @@
   function playClearChime(isAllClear = false) {
     if (!STATE.soundFx) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
+      const ctx = AudioEngine._getAudioCtx();
+      if (!ctx) return;
       const notes = isAllClear ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880.0];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
@@ -2577,6 +2683,8 @@
                 if (sb) sb.onclick = () => MicRecorder.stop();
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:34px"></audio>`;
+              }, (msg) => {
+                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
               });
             },
           });
@@ -2606,6 +2714,8 @@
                 if (sb) sb.onclick = () => MicRecorder.stop();
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio>`;
+              }, (msg) => {
+                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
               });
             },
           });
@@ -3101,44 +3211,105 @@
         nextBtn.focus({ preventScroll: true });
       }
 
-      // Voice Recognition Mode (with graceful TTS fallback)
+      // Voice Recognition Mode (with graceful TTS fallback & multi-alternative matching)
       container.querySelector("#mvVoiceBtn").onclick = () => {
+        if (isGraded) {
+          AudioEngine.speak(enSentence);
+          toast("채점 완료된 단어입니다. 원어민 발음을 재생합니다.");
+          return;
+        }
+        if (UI.mvListening) {
+          stopVoiceRecognition();
+          renderVocabBody(container, words, dayTheme);
+          return;
+        }
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
           AudioEngine.speak(enSentence);
           toast("이 브라우저는 음성 인식을 지원하지 않아 원어민 발음을 재생합니다.");
           return;
         }
+        AudioEngine.stop();
         try {
           const rec = new SR();
           rec.lang = "en-US";
           rec.interimResults = false;
           rec.maxAlternatives = 3;
+          UI._activeRec = rec;
           UI.mvListening = true;
           renderVocabBody(container, words, dayTheme);
           rec.onresult = (ev) => {
+            if (UI._activeRec !== rec) return;
+            UI._activeRec = null;
             UI.mvListening = false;
-            const spoken = (ev.results[0][0].transcript || "").trim().toLowerCase();
-            const clean = spoken.replace(/[^a-z\s-]/g, "").trim();
-            toast(`음성 인식: "${clean}"`);
-            // Match either whole word or word inside spoken phrase
-            const tokens = clean.split(/\s+/);
-            const hit = tokens.find((t) => t === exactAnswer.toLowerCase() || t === w.word.toLowerCase());
-            checkAnswer(hit || clean);
+            const resList = ev.results && ev.results[0];
+            const alts = [];
+            if (resList) {
+              for (let ai = 0; ai < resList.length; ai++) {
+                const raw = (resList[ai] && resList[ai].transcript) || "";
+                const cleaned = raw.trim().toLowerCase().replace(/[^a-z\s-]/g, "").trim();
+                if (cleaned) alts.push(cleaned);
+              }
+            }
+            const accepted = new Set([exactAnswer.toLowerCase(), (w.word || "").toLowerCase(), (w.ctw_target || "").toLowerCase()].filter(Boolean));
+            const synSet = new Set((w.synonyms || []).map((s) => String(s).trim().toLowerCase()));
+            let picked = "";
+            for (const alt of alts) {
+              const tokens = alt.split(/\s+/);
+              const exactHit = accepted.has(alt) ? alt : tokens.find((t) => accepted.has(t));
+              if (exactHit) { picked = exactHit; break; }
+            }
+            if (!picked) {
+              for (const alt of alts) {
+                const tokens = alt.split(/\s+/);
+                const synHit = synSet.has(alt) ? alt : tokens.find((t) => synSet.has(t));
+                if (synHit) { picked = synHit; break; }
+              }
+            }
+            if (!picked && exactAnswer.length >= 5) {
+              for (const alt of alts) {
+                const tokens = alt.split(/\s+/);
+                const nearHit = tokens.find((t) => levenshtein(t, exactAnswer) <= 2);
+                if (nearHit) { picked = nearHit; break; }
+              }
+            }
+            if (!picked) picked = alts[0] || "";
+            if (!picked) {
+              toast("음성이 인식되지 않았습니다. 다시 눌러 말해 주세요.");
+              renderVocabBody(container, words, dayTheme);
+              return;
+            }
+            toast(`음성 인식: "${picked}"`);
+            checkAnswer(picked);
           };
-          rec.onerror = () => {
+          rec.onerror = (ev) => {
+            if (UI._activeRec !== rec) return;
+            UI._activeRec = null;
             UI.mvListening = false;
-            toast("음성이 인식되지 않았습니다. 다시 눌러 말해 주세요.");
+            const code = (ev && ev.error) || "";
+            if (code !== "aborted") {
+              if (code === "not-allowed" || code === "service-not-allowed") {
+                toast("마이크/음성 인식 권한이 필요합니다. 브라우저 설정에서 허용해 주세요.");
+              } else if (code === "no-speech") {
+                toast("목소리가 들리지 않았습니다. 마이크에 가까이 대고 다시 말해 주세요.");
+              } else if (code === "network") {
+                toast("음성 인식 서버 연결이 원활하지 않습니다. 네트워크 확인 후 다시 시도해 주세요.");
+              } else {
+                toast("음성이 인식되지 않았습니다. 다시 눌러 말해 주세요.");
+              }
+            }
             renderVocabBody(container, words, dayTheme);
           };
           rec.onend = () => {
-            if (UI.mvListening) {
+            if (UI._activeRec === rec) {
+              UI._activeRec = null;
               UI.mvListening = false;
               renderVocabBody(container, words, dayTheme);
             }
           };
           rec.start();
         } catch (err) {
+          UI._activeRec = null;
           UI.mvListening = false;
           AudioEngine.speak(enSentence);
         }
@@ -3169,6 +3340,8 @@
                 if (sb) sb.onclick = () => MicRecorder.stop();
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio>`;
+              }, (msg) => {
+                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
               });
             },
           });
@@ -3247,6 +3420,10 @@
         const st = container.querySelector("#spRecStatus");
         const out = container.querySelector("#spAudioOut");
         const micBtn = container.querySelector("#spListenRec");
+        if (MicRecorder.isRecording()) {
+          MicRecorder.stop();
+          return;
+        }
         st.innerHTML = `🔊 원어민 발음 재생 중… 비프음 뒤 10초간 따라 말하세요!`;
         AudioEngine.speak(convText, {
           onend: () => {
@@ -3261,6 +3438,9 @@
                 if (micBtn) micBtn.classList.remove("recording");
                 st.innerHTML = `✓ 녹음 완료! 원어민 음성과 비교해 보세요.`;
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:38px"></audio>`;
+              }, (msg) => {
+                if (micBtn) micBtn.classList.remove("recording");
+                st.innerHTML = `<span style="color:var(--danger,#dc2626)">${esc(msg)}</span>`;
               });
             }, 220);
           },
@@ -4532,6 +4712,8 @@
                   st.innerHTML = `✓ 녹음 완료! 원문과 내 녹음을 비교해 보세요.`;
                   wrap.innerHTML = `<audio controls src="${url}" style="width:100%;height:38px;margin-top:4px"></audio>`;
                   body.querySelector(`#lrText_${i}`).style.display = "block";
+                }, (msg) => {
+                  st.innerHTML = `<span style="color:var(--danger,#dc2626)">${esc(msg)}</span>`;
                 });
               }, 260);
             },
@@ -4616,6 +4798,8 @@
               }, (url) => {
                 st.innerHTML = `✓ 45초 녹음 완료! 내 녹음을 들으며 ① 결론이 첫 문장에 나왔는지 ② 구체 사례가 있었는지 ③ 3초 이상 멈추지 않았는지 점검하세요.`;
                 wrap.innerHTML = `<audio controls src="${url}" style="width:100%;height:38px;margin-top:6px"></audio>`;
+              }, (msg) => {
+                st.innerHTML = `<span style="color:var(--danger,#dc2626)">${esc(msg)}</span>`;
               });
             }, 260);
           },
@@ -4906,8 +5090,14 @@
             audioId: `mk_lr_${String(i + 1).padStart(2, "0")}`,
             onend: () => {
               AudioEngine.beep();
-              MicRecorder.start(10, (sec) => { out.innerHTML = `<span class="rec-dot"></span> 녹음 중 (${sec}초)…`; }, (url) => {
+              MicRecorder.start(10, (sec) => {
+                out.innerHTML = `<span class="rec-dot"></span> 녹음 중 (${sec}초)… <button class="btn-danger btn-sm" id="stopMsLr_${i}" style="margin-left:6px">완료</button>`;
+                const sb = body.querySelector(`#stopMsLr_${i}`);
+                if (sb) sb.onclick = () => MicRecorder.stop();
+              }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio><div style="font-size:12.5px;color:var(--teal)">원문: ${esc(lr.sentences[i].text)}</div>`;
+              }, (msg) => {
+                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
               });
             },
           });
@@ -4921,8 +5111,14 @@
             audioId: `mk_ti_q${String(i + 1).padStart(2, "0")}`,
             onend: () => {
               AudioEngine.beep();
-              MicRecorder.start(45, (sec) => { out.innerHTML = `<span class="rec-dot"></span> 녹음 중 (${sec}초)…`; }, (url) => {
+              MicRecorder.start(45, (sec) => {
+                out.innerHTML = `<span class="rec-dot"></span> 녹음 중 (${sec}초)… <button class="btn-danger btn-sm" id="stopMsTi_${i}" style="margin-left:6px">완료</button>`;
+                const sb = body.querySelector(`#stopMsTi_${i}`);
+                if (sb) sb.onclick = () => MicRecorder.stop();
+              }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio>`;
+              }, (msg) => {
+                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
               });
             },
           });

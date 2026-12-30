@@ -1,13 +1,13 @@
 /* 토플해보카 PWA Service Worker — Offline shell + cache-first audio/images */
-const CACHE_NAME = "toeflhaevoca-v20261231-4";
+const CACHE_NAME = "toeflhaevoca-v20261231-5";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/styles.css?v=20261231-4",
-  "./js/app.js?v=20261231-4",
-  "./data/bundle_data.js?v=20261231-4",
-  "./data/audio_manifest.js?v=20261231-4",
+  "./css/styles.css?v=20261231-5",
+  "./js/app.js?v=20261231-5",
+  "./data/bundle_data.js?v=20261231-5",
+  "./data/audio_manifest.js?v=20261231-5",
 ];
 
 self.addEventListener("install", (event) => {
