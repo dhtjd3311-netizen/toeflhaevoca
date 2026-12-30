@@ -112,6 +112,15 @@
   // --------------------------------------------------------------------------
   // Utilities
   // --------------------------------------------------------------------------
+  function resetMvCardState() {
+    UI.mvInput = "";
+    UI.mvHintLevel = 0;
+    UI.mvAudioHintUsed = false;
+    UI.mvNearMissUsed = false;
+    UI.mvStatus = "idle";
+    UI.mvFeedback = "";
+  }
+
   function levenshtein(a, b) {
     const s = String(a || "").toLowerCase();
     const t = String(b || "").toLowerCase();
@@ -1111,10 +1120,7 @@
         UI.vocabMode = "malhae";
         UI.mvIdx = 0;
         UI.mvSession = null;
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
-        UI.mvStatus = "idle";
-        UI.mvFeedback = "";
+        resetMvCardState();
         UI.activeQuest = { day: d, mission: 1, label: m1.title, unitId: m1.unitId };
         setTab("vocab");
       },
@@ -2001,10 +2007,7 @@
       startDueBtn.onclick = () => {
         UI.mvSession = null;
         UI.mvIdx = 0;
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
-        UI.mvStatus = "idle";
-        UI.mvFeedback = "";
+        resetMvCardState();
         if (mem.dueToday > 0) {
           UI.vocabFilter = "due";
           UI.vocabMode = "malhae";
@@ -2076,9 +2079,7 @@
         UI.vocabFilter = "day";
         UI.vocabMode = "malhae";
         UI.mvIdx = 0;
-        UI.mvStatus = "idle";
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
+        resetMvCardState();
         setTab("vocab");
       };
     });
@@ -2396,10 +2397,7 @@
         UI.vocabMode = b.dataset.vmode;
         UI.mvIdx = 0;
         UI.mvSession = null;
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
-        UI.mvStatus = "idle";
-        UI.mvFeedback = "";
+        resetMvCardState();
         UI.fcIndex = 0;
         UI.fcFlipped = false;
         UI.speakIdx = 0;
@@ -2414,9 +2412,7 @@
         UI.vocabFilter = e.target.value;
         UI.mvIdx = 0;
         UI.mvSession = null;
-        UI.mvStatus = "idle";
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
+        resetMvCardState();
         UI.fcIndex = 0;
         UI.speakIdx = 0;
         UI.ctwVocabIdx = 0;
@@ -2429,9 +2425,7 @@
         UI.vocabDay = parseInt(e.target.value, 10);
         UI.mvIdx = 0;
         UI.mvSession = null;
-        UI.mvStatus = "idle";
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
+        resetMvCardState();
         UI.fcIndex = 0;
         UI.speakIdx = 0;
         UI.ctwVocabIdx = 0;
@@ -2674,9 +2668,7 @@
         container.querySelector("#thvRepAgain").onclick = () => {
           UI.mvSession = null;
           UI.mvIdx = 0;
-          UI.mvStatus = "idle";
-          UI.mvInput = "";
-          UI.mvHintLevel = 0;
+          resetMvCardState();
           renderVocabBody(container, words, dayTheme);
         };
         return;
@@ -2939,24 +2931,14 @@
           } else {
             playClearChime(true);
           }
-          UI.mvInput = "";
-          UI.mvHintLevel = 0;
-          UI.mvAudioHintUsed = false;
-          UI.mvNearMissUsed = false;
-          UI.mvStatus = "idle";
-          UI.mvFeedback = "";
+          resetMvCardState();
           UI.mvDetailTab = "core";
           renderVocabBody(container, words, dayTheme);
           return;
         }
         sess.idx += 1;
         UI.mvIdx = sess.idx;
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
-        UI.mvAudioHintUsed = false;
-        UI.mvNearMissUsed = false;
-        UI.mvStatus = "idle";
-        UI.mvFeedback = "";
+        resetMvCardState();
         UI.mvDetailTab = "core";
         renderVocabBody(container, words, dayTheme);
       };
@@ -3030,18 +3012,12 @@
         UI.vocabFilter = "day";
         UI.mvIdx = 0;
         UI.mvSession = null;
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
-        UI.mvStatus = "idle";
-        UI.mvFeedback = "";
+        resetMvCardState();
         renderVocab(document.getElementById("appMain"));
       };
       container.querySelector("#mvToggleCtx").onclick = () => {
         UI.mvCtx = isAcad ? "conv" : "acad";
-        UI.mvStatus = "idle";
-        UI.mvInput = "";
-        UI.mvHintLevel = 0;
-        UI.mvFeedback = "";
+        resetMvCardState();
         renderVocabBody(container, words, dayTheme);
       };
       container.querySelector("#mvHeartBtn").onclick = () => {
@@ -5100,8 +5076,8 @@
       </div>
     `;
 
-    el.querySelector("#drillMisVocab").onclick = () => { UI.vocabFilter = "mistakes"; UI.vocabMode = "malhae"; UI.mvIdx = 0; UI.mvStatus = "idle"; UI.mvInput = ""; UI.mvHintLevel = 0; setTab("vocab"); };
-    el.querySelector("#drillBmVocab").onclick = () => { UI.vocabFilter = "bookmarks"; UI.vocabMode = "malhae"; UI.mvIdx = 0; UI.mvStatus = "idle"; UI.mvInput = ""; UI.mvHintLevel = 0; setTab("vocab"); };
+    el.querySelector("#drillMisVocab").onclick = () => { UI.vocabFilter = "mistakes"; UI.vocabMode = "malhae"; UI.mvIdx = 0; UI.mvSession = null; resetMvCardState(); setTab("vocab"); };
+    el.querySelector("#drillBmVocab").onclick = () => { UI.vocabFilter = "bookmarks"; UI.vocabMode = "malhae"; UI.mvIdx = 0; UI.mvSession = null; resetMvCardState(); setTab("vocab"); };
     const gv = el.querySelector("#goVocabFromMis");
     if (gv) gv.onclick = () => { UI.vocabFilter = "day"; UI.vocabMode = "malhae"; setTab("vocab"); };
     const gl = el.querySelector("#goListFromBm");
