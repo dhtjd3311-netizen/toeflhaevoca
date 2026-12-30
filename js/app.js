@@ -79,8 +79,10 @@
     mvIdx: 0,
     mvCtx: "conv", // conv | acad
     mvInput: "",
-    mvHintLevel: 0, // 0: none, 1: V-core yellow banner + prefix, 2: answer revealed
-    mvStatus: "idle", // idle | correct | wrong | synonym
+    mvHintLevel: 0, // 0: none, 1: first letter+len, 2: V-core+syn, 3: half letters, 4: answer revealed
+    mvAudioHintUsed: false,
+    mvNearMissUsed: false,
+    mvStatus: "idle", // idle | correct | wrong | synonym | nearmiss
     mvFeedback: "",
     mvDetailTab: "core", // core | acad | syn | audio
     mvListening: false,
@@ -110,6 +112,24 @@
   // --------------------------------------------------------------------------
   // Utilities
   // --------------------------------------------------------------------------
+  function levenshtein(a, b) {
+    const s = String(a || "").toLowerCase();
+    const t = String(b || "").toLowerCase();
+    if (s === t) return 0;
+    if (!s.length) return t.length;
+    if (!t.length) return s.length;
+    const prev = Array.from({ length: t.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= s.length; i++) {
+      let cur = [i];
+      for (let j = 1; j <= t.length; j++) {
+        const cost = s[i - 1] === t[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      for (let j = 0; j <= t.length; j++) prev[j] = cur[j];
+    }
+    return prev[t.length];
+  }
+
   function esc(str) {
     if (str == null) return "";
     return String(str)
@@ -886,6 +906,10 @@
       book: `<path d="M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/>`,
       layers: `<path d="M12 4l-8 4 8 4 8-4-8-4"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>`,
       chart: `<path d="M3 12h4l3-7 4 14 3-7h4"/>`,
+      sound: `<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`,
+      bulb: `<path d="M3 12h1m8-9v1m8 8h1m-15.4-6.4l.7.7m12.1-.7l-.7.7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/>`,
+      eye: `<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6-2-9-6c2.4-4 5.4-6 9-6c3.6 0 6.6 2 9 6"/>`,
+      spark: `<path d="M12 3l1.9 5.8L20 10.5l-5.3 3.2L16 20l-4-3.7L8 20l1.3-6.3L4 10.5l6.1-1.7z"/>`,
       grid: `<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>`,
     };
     return `<span class="thv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p[name] || ""}</svg></span>`;
@@ -2708,29 +2732,40 @@
       };
       const koRendered = renderKoWithGreen(koSentence, w.meaning_ko);
 
+      // Safe half-prefix length helper (avoids awkward substrings like "anal")
+      const getHalfHintLen = (s) => {
+        let len = Math.min(Math.max(2, Math.ceil(s.length / 2)), Math.max(1, s.length - 1));
+        if (s.slice(0, len).toLowerCase() === "anal") len = 3;
+        return len;
+      };
+
       // Build blank pill inside English sentence
       const buildBlankDisplay = () => {
         if (UI.mvStatus === "correct") return esc(exactAnswer);
-        if (UI.mvStatus === "wrong" || UI.mvHintLevel >= 2) return esc(exactAnswer);
+        if (UI.mvStatus === "wrong" || UI.mvHintLevel >= 4) return esc(exactAnswer);
         if (UI.mvInput.trim()) return esc(UI.mvInput);
-        if (UI.mvHintLevel === 1) {
-          const prefLen = Math.min(Math.max(2, (w.ctw_prefix || "").length), Math.max(1, exactAnswer.length - 1));
-          return esc(exactAnswer.slice(0, prefLen) + "·".repeat(Math.max(1, exactAnswer.length - prefLen)));
+        if (UI.mvHintLevel >= 3) {
+          const halfLen = getHalfHintLen(exactAnswer);
+          return esc(exactAnswer.slice(0, halfLen) + "·".repeat(Math.max(1, exactAnswer.length - halfLen)));
+        }
+        if (UI.mvHintLevel >= 1) {
+          return esc(exactAnswer.slice(0, 1) + "·".repeat(Math.max(1, exactAnswer.length - 1)));
         }
         return "\u00A0".repeat(Math.min(10, Math.max(5, exactAnswer.length)));
       };
 
-      const blankCls = UI.mvStatus === "correct" ? "ok" : UI.mvStatus === "wrong" ? "bad" : "";
+      const blankCls = UI.mvStatus === "correct" ? "ok" : UI.mvStatus === "wrong" ? "bad" : UI.mvHintLevel >= 1 ? "hinted" : "";
       let enBlankHtml = "";
       if (targetInfo.index >= 0) {
         const before = esc(enSentence.slice(0, targetInfo.index));
         const after = esc(enSentence.slice(targetInfo.index + exactAnswer.length));
-        enBlankHtml = `${before}<span class="mv-blank-box ${blankCls}" id="mvLiveBlank">${buildBlankDisplay()}</span>${after}`;
+        enBlankHtml = `${before}<span class="mv-blank-box ${blankCls}" id="mvLiveBlank" title="${isGraded ? "" : "탭해서 다음 힌트 보기"}">${buildBlankDisplay()}</span>${after}`;
       } else {
-        enBlankHtml = `${esc(enSentence)} <span class="mv-blank-box ${blankCls}" id="mvLiveBlank">${buildBlankDisplay()}</span>`;
+        enBlankHtml = `${esc(enSentence)} <span class="mv-blank-box ${blankCls}" id="mvLiveBlank" title="${isGraded ? "" : "탭해서 다음 힌트 보기"}">${buildBlankDisplay()}</span>`;
       }
 
-      const showYellowBanner = UI.mvHintLevel >= 1 || UI.mvStatus === "synonym" || UI.mvStatus === "wrong";
+      const showYellowBanner = UI.mvHintLevel >= 1 || UI.mvStatus === "synonym" || UI.mvStatus === "nearmiss" || UI.mvStatus === "wrong";
+      const showCoreDetail = UI.mvHintLevel >= 2 || UI.mvStatus === "synonym" || UI.mvStatus === "wrong";
       const pct = Math.round(((sess.idx + (isGraded ? 1 : 0)) / Math.max(1, sess.queue.length)) * 100);
       const maskTargetForHint = (txt) => {
         let s = String(txt || "");
@@ -2820,18 +2855,33 @@
               <div class="mv-ko-prompt">${koRendered.html}</div>
             </div>
 
-            <!-- Floating Warm Golden-Yellow V-Core Nuance Banner -->
+            <!-- Floating Warm Golden-Yellow Hint & Near-Miss Banner -->
             ${showYellowBanner ? `
               <div class="mv-nuance-banner">
-                ${UI.mvFeedback ? `<div>${esc(UI.mvFeedback)}</div>` : ""}
-                <div>★ V-코어: ${esc(bannerCoreText)}</div>
-                <small>힌트: ${esc(w.pos)} · 첫 글자 <strong>${esc(exactAnswer.slice(0, Math.min(3, exactAnswer.length)))}</strong> (${exactAnswer.length}글자)${w.synonyms?.length ? ` · 동의어 ${esc(w.synonyms.slice(0, 2).join(", "))}` : ""}</small>
+                ${UI.mvFeedback ? `<div class="thv-hint-fb">${esc(UI.mvFeedback)}</div>` : ""}
+                ${showCoreDetail ? `<div>${svgIcon("bulb", 13)} V-코어: ${esc(bannerCoreText)}</div>` : ""}
+                <small>
+                  품사 ${esc(w.pos)} · ${exactAnswer.length}글자 ·
+                  ${UI.mvHintLevel >= 3
+                    ? `앞 절반 <strong>${esc(exactAnswer.slice(0, getHalfHintLen(exactAnswer)))}</strong>`
+                    : `첫 글자 <strong>${esc(exactAnswer.slice(0, 1))}</strong>`}
+                  ${showCoreDetail && w.synonyms?.length ? ` · 동의어 ${esc(w.synonyms.slice(0, 2).join(", "))}` : ""}
+                </small>
               </div>
             ` : ""}
 
             <!-- Lower English Blank Zone -->
             <div class="mv-card-bottom">
               <div class="mv-en-prompt ${isAcad ? "acad" : ""}">${enBlankHtml}</div>
+
+              ${!isGraded ? `
+                <div class="thv-hint-strip" role="group" aria-label="힌트 도구">
+                  <button type="button" class="thv-hchip ${UI.mvHintLevel >= 1 ? "used" : ""}" id="mvHFirst">${svgIcon("spark", 12)} 첫 글자</button>
+                  <button type="button" class="thv-hchip ${UI.mvHintLevel >= 2 ? "used" : ""}" id="mvHCore">${svgIcon("bulb", 12)} 코어 힌트</button>
+                  <button type="button" class="thv-hchip ${UI.mvAudioHintUsed ? "used" : ""}" id="mvHAudio">${svgIcon("sound", 12)} 발음 듣기</button>
+                  <button type="button" class="thv-hchip ${UI.mvHintLevel >= 3 ? "used" : ""}" id="mvHHalf">${svgIcon("eye", 12)} 절반 공개</button>
+                </div>
+              ` : ""}
 
               ${isGraded ? `
                 <div class="mv-answer-reveal">
@@ -2857,8 +2907,8 @@
           <!-- Fixed Crisp White MalhaeVoca Bottom Action Dock -->
           <div class="mv-dock">
             <button class="mv-dock-side" id="mvHintBtn">
-              <span class="mv-dock-ico">${isGraded ? "🔊" : "?"}</span>
-              <span>${isGraded ? "다시 듣기" : UI.mvHintLevel === 0 ? "힌트 보기" : "정답 보기"}</span>
+              <span class="mv-dock-ico">${isGraded ? svgIcon("sound", 17) : svgIcon("bulb", 17)}</span>
+              <span>${isGraded ? "다시 듣기" : UI.mvHintLevel < 3 ? `힌트 ${UI.mvHintLevel + 1}/3` : "정답 보기"}</span>
             </button>
 
             ${!isGraded ? `
@@ -2891,6 +2941,8 @@
           }
           UI.mvInput = "";
           UI.mvHintLevel = 0;
+          UI.mvAudioHintUsed = false;
+          UI.mvNearMissUsed = false;
           UI.mvStatus = "idle";
           UI.mvFeedback = "";
           UI.mvDetailTab = "core";
@@ -2901,6 +2953,8 @@
         UI.mvIdx = sess.idx;
         UI.mvInput = "";
         UI.mvHintLevel = 0;
+        UI.mvAudioHintUsed = false;
+        UI.mvNearMissUsed = false;
         UI.mvStatus = "idle";
         UI.mvFeedback = "";
         UI.mvDetailTab = "core";
@@ -2909,7 +2963,7 @@
 
       const recordWrongAndRetry = (feedbackMsg) => {
         UI.mvStatus = "wrong";
-        UI.mvHintLevel = 2;
+        UI.mvHintLevel = 4;
         UI.mvFeedback = feedbackMsg;
         sess.combo = 0;
         const res = autoRateVocab(w.id, "wrong", 0);
@@ -2938,7 +2992,7 @@
             sess.retriesCleared++;
             sess.combo++;
             outcome = "hint";
-          } else if (UI.mvHintLevel === 0) {
+          } else if (UI.mvHintLevel === 0 && !UI.mvAudioHintUsed) {
             sess.firstTryRight++;
             sess.combo++;
             outcome = "perfect";
@@ -2956,8 +3010,14 @@
           renderVocabBody(container, words, dayTheme);
         } else if (synSet.has(val)) {
           UI.mvStatus = "synonym";
-          UI.mvHintLevel = 1;
+          UI.mvHintLevel = Math.max(UI.mvHintLevel, 2);
           UI.mvFeedback = `'${val}'도 비슷한 뜻이에요! 이번 문맥에서는 아래 코어 이미지에 맞는 단어를 써 볼까요?`;
+          renderVocabBody(container, words, dayTheme);
+        } else if (!UI.mvNearMissUsed && exactAnswer.length >= 5 && levenshtein(val, exactAnswer) <= 2) {
+          UI.mvStatus = "nearmiss";
+          UI.mvNearMissUsed = true;
+          UI.mvHintLevel = Math.max(UI.mvHintLevel, 1);
+          UI.mvFeedback = `스펠링이 거의 맞았어요! 입력한 '${val}'에서 철자 1–2글자만 다시 확인해 보세요.`;
           renderVocabBody(container, words, dayTheme);
         } else {
           recordWrongAndRetry(`입력한 '${val}' 대신 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 각인하세요!`);
@@ -2990,12 +3050,43 @@
       };
       container.querySelector("#mvHintBtn").onclick = () => {
         if (isGraded) { AudioEngine.speak(enSentence); return; }
-        if (UI.mvHintLevel === 0) {
-          UI.mvHintLevel = 1;
+        if (UI.mvHintLevel < 3) {
+          UI.mvHintLevel += 1;
           renderVocabBody(container, words, dayTheme);
         } else {
           recordWrongAndRetry(`정답은 '${exactAnswer}'입니다. 소리 내어 한 번 따라 읽어 보세요!`);
         }
+      };
+      const liveBlankEl = container.querySelector("#mvLiveBlank");
+      if (liveBlankEl && !isGraded) {
+        liveBlankEl.onclick = () => {
+          if (UI.mvHintLevel < 3) {
+            UI.mvHintLevel += 1;
+            renderVocabBody(container, words, dayTheme);
+          }
+        };
+      }
+      const hFirst = container.querySelector("#mvHFirst");
+      if (hFirst) hFirst.onclick = () => {
+        UI.mvHintLevel = Math.max(UI.mvHintLevel, 1);
+        renderVocabBody(container, words, dayTheme);
+      };
+      const hCore = container.querySelector("#mvHCore");
+      if (hCore) hCore.onclick = () => {
+        UI.mvHintLevel = Math.max(UI.mvHintLevel, 2);
+        renderVocabBody(container, words, dayTheme);
+      };
+      const hAudio = container.querySelector("#mvHAudio");
+      if (hAudio) hAudio.onclick = () => {
+        UI.mvAudioHintUsed = true;
+        AudioEngine.speak(exactAnswer);
+        toast("목표 단어 발음을 재생했습니다! (힌트 사용 기록)");
+        renderVocabBody(container, words, dayTheme);
+      };
+      const hHalf = container.querySelector("#mvHHalf");
+      if (hHalf) hHalf.onclick = () => {
+        UI.mvHintLevel = Math.max(UI.mvHintLevel, 3);
+        renderVocabBody(container, words, dayTheme);
       };
 
       const skipMasterBtn = container.querySelector("#mvSkipMasterBtn");
@@ -3581,6 +3672,7 @@
           <div class="ctw-passage">${htmlPassage}</div>
           <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
             <button class="btn-primary" id="rCtwGrade">채점하기</button>
+            <button class="btn-secondary" id="rCtwHint">힌트 (1칸)</button>
             <button class="btn-secondary" id="rCtwFill">정답 보기</button>
             <button class="btn-ghost" id="rCtwReset">초기화</button>
           </div>
@@ -3591,6 +3683,30 @@
       body.querySelector("#rCtwSel").onchange = (e) => { UI.readingIdx.ctw = parseInt(e.target.value, 10); renderReading(el); };
       body.querySelector("#rCtwTimerBtn").onclick = () => startCountdown(body.querySelector("#rCtwTimer"), 300, () => toast("5분 제한 시간이 종료되었습니다!"));
       body.querySelector("#rCtwReset").onclick = () => renderReading(el);
+      body.querySelector("#rCtwHint").onclick = () => {
+        const target = item.blanks.find((b) => {
+          const inp = body.querySelector(`[data-binp="${b.num}"]`);
+          const v = (inp?.value || "").trim().toLowerCase();
+          return v !== b.missing.toLowerCase() && v !== b.full_word.toLowerCase();
+        });
+        if (!target) { toast("모든 빈칸이 정답으로 채워져 있습니다!"); return; }
+        const inp = body.querySelector(`[data-binp="${target.num}"]`);
+        const cur = (inp?.value || "").trim();
+        let matchLen = 0;
+        while (matchLen < cur.length && matchLen < target.missing.length && cur[matchLen].toLowerCase() === target.missing[matchLen].toLowerCase()) {
+          matchLen++;
+        }
+        const revealLen = Math.min(target.missing.length, matchLen + 1);
+        inp.value = target.missing.slice(0, revealLen);
+        inp.focus();
+        const safeClue = String(target.clue_ko || "").replace(new RegExp(target.full_word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "이 단어");
+        body.querySelector("#rCtwResult").innerHTML = `
+          <div class="callout amber">
+            <div class="callout-head">힌트 · (${target.num})번 빈칸 (${esc(target.pos)} · 남은 ${target.missing.length}글자 중 ${revealLen}글자 공개)</div>
+            ${esc(safeClue)}
+          </div>
+        `;
+      };
       body.querySelector("#rCtwFill").onclick = () => {
         item.blanks.forEach((b) => {
           const inp = body.querySelector(`[data-binp="${b.num}"]`);
@@ -4238,8 +4354,9 @@
         <div class="chip-pool" id="bsPool_${idx}">
           ${bs.chunks.map((c, ci) => `<button class="word-chip" data-bs="${idx}" data-ci="${ci}">${esc(c)}</button>`).join("")}
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px">
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
           <button class="btn-primary btn-sm" data-bs-chk="${idx}">정답 확인</button>
+          <button class="btn-secondary btn-sm" data-bs-hint="${idx}">다음 조각 힌트</button>
           <button class="btn-ghost btn-sm" data-bs-rst="${idx}">다시 배열</button>
         </div>
         <div id="bsFb_${idx}" style="margin-top:8px"></div>
@@ -4285,6 +4402,26 @@
         placed[idx] = [];
         container.querySelector(`#bsFb_${idx}`).innerHTML = "";
         redraw(idx);
+      };
+    });
+    container.querySelectorAll("[data-bs-hint]").forEach((b) => {
+      b.onclick = () => {
+        const idx = parseInt(b.dataset.bsHint, 10);
+        const bs = items[idx];
+        // Keep correct prefix, then place the next right chunk
+        let keep = 0;
+        while (keep < placed[idx].length && keep < bs.correct_order.length && bs.chunks[placed[idx][keep]].toLowerCase() === bs.correct_order[keep].toLowerCase()) {
+          keep++;
+        }
+        if (keep >= bs.correct_order.length) { toast("이미 모든 조각이 올바른 순서입니다! 정답 확인을 눌러 보세요."); return; }
+        const kept = placed[idx].slice(0, keep);
+        const targetText = bs.correct_order[keep].toLowerCase();
+        const nextCi = bs.chunks.findIndex((c, ci) => !kept.includes(ci) && c.toLowerCase() === targetText);
+        if (nextCi >= 0) {
+          placed[idx] = [...kept, nextCi];
+          redraw(idx);
+          toast(`힌트: ${keep + 1}번째 조각 "${bs.chunks[nextCi]}"을(를) 배치했습니다.`);
+        }
       };
     });
     container.querySelectorAll("[data-bs-chk]").forEach((b) => {

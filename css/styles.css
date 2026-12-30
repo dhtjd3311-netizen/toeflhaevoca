@@ -3135,3 +3135,42 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Progressive Hint Chips & Interactive Blank */
+.mv-blank-box { cursor: pointer; }
+.mv-blank-box.hinted {
+  background: var(--amber-soft);
+  border-color: #F59E0B;
+  color: #B45309;
+}
+[data-theme="dark"] .mv-blank-box.hinted { color: #FBBF24; border-color: #F59E0B; }
+
+.thv-hint-fb { font-weight: 800; margin-bottom: 4px; }
+.thv-hint-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.thv-hchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.thv-hchip:hover { border-color: var(--mv-violet); color: var(--mv-violet); }
+.thv-hchip.used {
+  background: var(--amber-soft);
+  border-color: #F59E0B;
+  color: #B45309;
+}
+[data-theme="dark"] .thv-hchip.used { color: #FBBF24; border-color: #F59E0B; }
