@@ -1,13 +1,13 @@
 /* 토플해보카 PWA Service Worker — Offline shell + cache-first audio/images */
-const CACHE_NAME = "toeflhaevoca-v20261231";
+const CACHE_NAME = "toeflhaevoca-v20261231-2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/styles.css?v=20261231",
-  "./js/app.js?v=20261231",
-  "./data/bundle_data.js?v=20261231",
-  "./data/audio_manifest.js?v=20261231",
+  "./css/styles.css?v=20261231-2",
+  "./js/app.js?v=20261231-2",
+  "./data/bundle_data.js?v=20261231-2",
+  "./data/audio_manifest.js?v=20261231-2",
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,7 +31,6 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/")) return;
 
-  // Cache-first for static shell, audio, and images
   const isMedia = /\.(mp3|svg|png|jpg|jpeg|webp|woff2?)$/i.test(url.pathname);
   if (isMedia) {
     event.respondWith(
@@ -49,7 +48,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first with cache fallback for HTML/JS/CSS/data
   event.respondWith(
     fetch(req)
       .then((res) => {
