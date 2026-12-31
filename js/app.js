@@ -203,7 +203,7 @@
     }, 1000);
   }
 
-  function copyText(txt, okMsg = "클립보드에 복사되었습니다!") {
+  function copyText(txt, okMsg = "클립보드에 복사되었습니다.") {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
     } else {
@@ -758,7 +758,7 @@
       days = SRS_INTERVAL_DAYS[7];
       deltaXp = 10;
       bucket = "master";
-      msg = `✓ Lv.${prevLv} → Lv.7 · 이미 아는 단어 (120일 뒤 확인)`;
+      msg = `Lv.${prevLv} → Lv.7 · 이미 아는 단어 (120일 뒤 확인)`;
       badgeCls = "master";
       STATE.vocabMistakes = STATE.vocabMistakes.filter((id) => id !== wordId);
     } else if (outcome === "perfect") {
@@ -766,7 +766,7 @@
       days = SRS_INTERVAL_DAYS[nextLv];
       deltaXp = 10 + Math.min(10, Math.max(0, comboNow - 1) * 2);
       bucket = days <= 1 ? "d1" : days <= 3 ? "d3" : days <= 7 ? "d7" : "d14p";
-      msg = `✓ Lv.${prevLv} → Lv.${nextLv} · ${days}일 뒤 자동 복습 예약 (+${deltaXp} XP)`;
+      msg = `Lv.${prevLv} → Lv.${nextLv} · ${days}일 뒤 자동 복습 예약 (+${deltaXp} XP)`;
       badgeCls = "ok";
       STATE.vocabMistakes = STATE.vocabMistakes.filter((id) => id !== wordId);
     } else if (outcome === "hint") {
@@ -930,29 +930,28 @@
         </div>
         <div class="diagram-caption">
           <span>${tag ? `<span class="badge teal" style="margin-right:6px">${esc(tag)}</span>` : ""}${esc(title)}</span>
-          <small>🔍 클릭해 확대</small>
+          <small>${svgIcon("search", 13)} 클릭해 확대</small>
         </div>
       </div>
     `;
   }
 
   function heroBannerHtml(eyebrow, title, desc, imgSrc, actionsHtml = "") {
-    // Clean MalhaeVoca-Style Consumer Section Header (ZERO AI illustrations!)
+    // Clean academic workbook section header (single ink-blue monogram badge)
     const key = String(eyebrow || "").toUpperCase();
-    let bg = "#6B5CE7";
     let code = "V";
-    if (key.includes("BRIDGE")) { bg = "#3B9EFF"; code = "BR"; }
-    else if (key.includes("READING")) { bg = "#2563EB"; code = "R"; }
-    else if (key.includes("LISTENING")) { bg = "#FF7A45"; code = "L"; }
-    else if (key.includes("WRITING")) { bg = "#E8437F"; code = "W"; }
-    else if (key.includes("SPEAKING")) { bg = "#34B36B"; code = "S"; }
-    else if (key.includes("MOCK")) { bg = "#1E293B"; code = "M1"; }
-    else if (key.includes("REVIEW") || key.includes("MISTAKE")) { bg = "#EF4444"; code = "♥"; }
-    else if (key.includes("VOCAB")) { bg = "#6B5CE7"; code = "Aa"; }
+    if (key.includes("BRIDGE")) code = "BR";
+    else if (key.includes("READING")) code = "R";
+    else if (key.includes("LISTENING")) code = "L";
+    else if (key.includes("WRITING")) code = "W";
+    else if (key.includes("SPEAKING")) code = "S";
+    else if (key.includes("MOCK")) code = "M1";
+    else if (key.includes("REVIEW") || key.includes("MISTAKE")) code = svgIcon("heart", 18);
+    else if (key.includes("VOCAB")) code = "Aa";
     return `
       <section class="mv-section-header">
         <div class="mv-sec-left">
-          <div class="mv-sec-badge" style="background:${bg}">${code}</div>
+          <div class="mv-sec-badge">${code}</div>
           <div>
             <div class="mv-sec-eyebrow">${esc(eyebrow)}</div>
             <h2>${esc(title)}</h2>
@@ -1004,7 +1003,7 @@
     if (sb) sb.textContent = labelMap[scale] || "가+";
   }
 
-  // Tabler-style 1.8px stroke inline SVG icon helper (Zero emojis in UI chrome)
+  // Monochrome 1.5px stroke inline SVG icon helper (Academic Workbook UI)
   function svgIcon(name, size = 16) {
     const p = {
       flame: `<path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/>`,
@@ -1013,21 +1012,26 @@
       chevL: `<path d="M15 6l-6 6 6 6"/>`,
       chevR: `<path d="M9 6l6 6-6 6"/>`,
       check: `<path d="M5 12l5 5L20 7"/>`,
+      x: `<path d="M18 6L6 18M6 6l12 12"/>`,
       play: `<path d="M7 4v16l13-8z"/>`,
+      mic: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>`,
+      search: `<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>`,
+      star: `<path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/>`,
       map: `<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7"/><path d="M9 4v13M15 7v13"/>`,
       repeat: `<path d="M4 12v-3a3 3 0 0 1 3-3h13m-3-3 3 3-3 3"/><path d="M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/>`,
       heart: `<path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/>`,
+      heartFill: `<path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572" fill="currentColor"/>`,
       alert: `<path d="M12 9v4M12 17h.01"/><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/>`,
       book: `<path d="M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/>`,
       layers: `<path d="M12 4l-8 4 8 4 8-4-8-4"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>`,
       chart: `<path d="M3 12h4l3-7 4 14 3-7h4"/>`,
       sound: `<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`,
-      bulb: `<path d="M3 12h1m8-9v1m8 8h1m-15.4-6.4l.7.7m12.1-.7l-.7.7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/>`,
+      bulb: `<path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/>`,
       eye: `<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6-2-9-6c2.4-4 5.4-6 9-6c3.6 0 6.6 2 9 6"/>`,
       spark: `<path d="M12 3l1.9 5.8L20 10.5l-5.3 3.2L16 20l-4-3.7L8 20l1.3-6.3L4 10.5l6.1-1.7z"/>`,
       grid: `<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>`,
     };
-    return `<span class="thv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p[name] || ""}</svg></span>`;
+    return `<span class="thv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p[name] || ""}</svg></span>`;
   }
 
   function openCodeRestoreDialog() {
@@ -1067,7 +1071,7 @@
         saveState();
         close();
         render();
-        toast("진도 코드로 학습 기록을 복원했습니다!");
+        toast("진도 코드로 학습 기록을 복원했습니다.");
       } catch (e) {
         toast("올바른 진도 코드가 아닙니다. 전체 문자열을 다시 확인해 주세요.");
       }
@@ -1110,7 +1114,7 @@
         applyFontScale();
         saveState();
         render();
-        toast("학습 진도를 복원했습니다!");
+        toast("학습 진도를 복원했습니다.");
       } catch (e) {
         toast("올바른 JSON 백업 파일이 아닙니다.");
       }
@@ -1125,7 +1129,7 @@
       let bin = "";
       bytes.forEach((b) => { bin += String.fromCharCode(b); });
       const code = "TQ1:" + btoa(bin);
-      copyText(code, "진도 코드가 복사되었습니다! 카톡 나에게 보내기로 옮겨 쓰세요.");
+      copyText(code, "진도 코드가 복사되었습니다. 카톡 나에게 보내기로 옮겨 쓰세요.");
     } catch (e) {
       toast("진도 코드 생성에 실패했습니다.");
     }
@@ -1538,7 +1542,7 @@
       showQuestClearModal(day);
     } else if (!wasDone) {
       playClearChime(false);
-      toast(`✓ Day ${day} 미션 CLEAR! 홈으로 돌아가 다음 미션을 이어가세요.`);
+      toast(`Day ${day} 미션 완료. 홈으로 돌아가 다음 미션을 이어가세요.`);
     } else {
       toast(`Day ${day} 미션이 이미 CLEAR 상태입니다.`);
     }
@@ -1555,8 +1559,8 @@
     modal.innerHTML = `
       <div class="q-modal-card">
         <div class="q-modal-stamp">ALL CLEAR!</div>
-        <h2>Day ${day} 완주를 축하합니다!</h2>
-        <p>${STATE.questMode === "25m" ? "바쁜 날 25분 라이트 미션(어휘+스피킹)" : "오늘의 45분 표준 3미션(어휘+핵심+스피킹)"}을 모두 마쳤습니다.<br/>이제 말해보카 30분만 채우면 오늘 영어 공부 끝!</p>
+        <h2>Day ${day} 완료</h2>
+        <p>${STATE.questMode === "25m" ? "바쁜 날 25분 라이트 미션(어휘+스피킹)" : "오늘의 45분 표준 3미션(어휘+핵심+스피킹)"}을 모두 마쳤습니다.<br/>말해보카 30분까지 마치면 오늘 학습이 완료됩니다.</p>
         <div class="q-modal-stats">
           <div class="q-modal-stat"><strong>${streak}일</strong><small>연속 학습</small></div>
           <div class="q-modal-stat"><strong>${clearedCnt}/100</strong><small>클리어 일수</small></div>
@@ -1601,7 +1605,7 @@
     bar.className = `q-active-banner ${isCleared ? "cleared" : ""}`;
     bar.innerHTML = `
       <div class="q-active-info">
-        <small>Day ${aq.day} · 미션 ${aq.mission} ${isCleared ? "· CLEAR 완료!" : "· 학습 중"}</small>
+        <small>Day ${aq.day} · 미션 ${aq.mission} ${isCleared ? "· 완료" : "· 학습 중"}</small>
         <strong>${esc(aq.label)}</strong>
       </div>
       <div class="q-active-btns">
@@ -1688,7 +1692,7 @@
       const dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       const isDone = studiedSet.has(dk);
       const isToday = idx === dow;
-      return `<div class="mv-day-dot ${isDone ? "done" : ""} ${isToday ? "today" : ""}" title="${dk}">${isDone ? "✓" : lbl}</div>`;
+      return `<div class="mv-day-dot ${isDone ? "done" : ""} ${isToday ? "today" : ""}" title="${dk}">${isDone ? svgIcon("check", 13) : lbl}</div>`;
     }).join("");
 
     // Current Day progress ring
@@ -1725,7 +1729,7 @@
         eyebrow: `DAY ${String(UI.vocabDay).padStart(2, "0")} · ${curDayTheme}`,
         title: "오늘의 어휘 학습",
         desc: `하루 목표 30단어 · 말해보카 스타일 빈칸 퀴즈 & V-원리 코어 복습${due > 0 ? ` (SRS 복습 대기 ${due}개)` : ""}`,
-        cta: "▶ 오늘의 어휘 시작하기",
+        cta: "오늘의 어휘 시작하기",
         pct: curDayPct,
         ringSub: `${curDayDone}/30`,
         go: () => { UI.vocabMode = "malhae"; UI.vocabFilter = "day"; setTab("vocab"); },
@@ -1735,7 +1739,7 @@
         eyebrow: "BRIDGE · 김지영 V-원리 12강",
         title: "기초→토플 핵심 12강",
         desc: "괄호 역독해를 끊어 내고 동사 기점 A/B 뼈대·관계사 직진·시각 도해 12선으로 토플 90+ 문장력을 세웁니다.",
-        cta: "▶ 기초 12강 이어서 학습",
+        cta: "기초 12강 이어서 학습",
         pct: bridgePct,
         ringSub: `${bridgeDone}/12강`,
         go: () => { UI.bridgeSub = "lessons"; setTab("bridge"); },
@@ -1745,7 +1749,7 @@
         eyebrow: "PART 1 · READING (30분 50문항)",
         title: "리딩 실전 트레이닝",
         desc: "2026 신형 Complete the Words 8세트 · 일상 실용 독해 8세트 · 학술 지문 8세트 근거 회수 훈련.",
-        cta: "▶ 리딩 랩 시작하기",
+        cta: "리딩 랩 시작하기",
         pct: Math.min(100, Math.round((Object.keys(STATE.completed).filter((k) => /^R|CTW|DL|AC/i.test(k)).length / 24) * 100)),
         ringSub: "24세트",
         go: () => setTab("reading"),
@@ -1755,7 +1759,7 @@
         eyebrow: "PART 2 · LISTENING (29분 47문항)",
         title: "리스닝 '소리 먼저' 훈련",
         desc: "즉각 응답 20문항 · 캠퍼스 대화·공지·학술 미니 강의 18세트 원어민 음성 & 받아쓰기.",
-        cta: "▶ 리스닝 랩 시작하기",
+        cta: "리스닝 랩 시작하기",
         pct: Math.min(100, Math.round((Object.keys(STATE.completed).filter((k) => /^L|CR|CV|AN|AT/i.test(k)).length / 18) * 100)),
         ringSub: "38문항+",
         go: () => setTab("listening"),
@@ -1765,7 +1769,7 @@
         eyebrow: "PART 3 · WRITING (23분 12문항)",
         title: "라이팅 Band 5.0+ 완성",
         desc: "Build a Sentence 36문항 · Write an Email 8과제 · 학술 토론 8과제 Band 4.5 vs 5.5 정밀 대조.",
-        cta: "▶ 라이팅 랩 시작하기",
+        cta: "라이팅 랩 시작하기",
         pct: Math.min(100, Math.round((Object.keys(STATE.drafts).length / 16) * 100)),
         ringSub: `답안 ${Object.keys(STATE.drafts).length}건`,
         go: () => setTab("writing"),
@@ -1775,7 +1779,7 @@
         eyebrow: "PART 4 · SPEAKING (준비 0초 · 45초)",
         title: "스피킹 즉답 & 따라말하기",
         desc: "Listen & Repeat 42문장 섀도잉 + Take an Interview 24문항 라이브 마이크 녹음·셀프 통역 훈련.",
-        cta: "▶ 스피킹 랩 시작하기",
+        cta: "스피킹 랩 시작하기",
         pct: speakingPct,
         ringSub: `${speakingDone}/${speakingUnits.length}세트`,
         go: () => setTab("speaking"),
@@ -1785,7 +1789,7 @@
         eyebrow: "PART 5 · FULL-FORMAT MOCK TEST",
         title: "2026 신형 실전 모의고사",
         desc: "실제 시험과 동일한 90분 · 4영역 12유형 통합 응시 + 자동 채점 & 1–6 밴드 추정.",
-        cta: "▶ 실전 모의고사 응시",
+        cta: "실전 모의고사 응시",
         pct: STATE.mockHistory.length ? 100 : 0,
         ringSub: `${STATE.mockHistory.length}회 응시`,
         go: () => setTab("mock"),
@@ -1984,35 +1988,35 @@
         </button>
         <button class="thv-menu-item" id="mvMenuBm">
           <div class="thv-mi-left">
-            <span class="thv-mi-icon" style="color:#E11D48">${svgIcon("heart", 16)}</span>
+            <span class="thv-mi-icon">${svgIcon("heart", 16)}</span>
             <div><strong>북마크한 단어</strong><small>하트를 눌러 모아 둔 핵심 어휘</small></div>
           </div>
           <span class="thv-mi-right">${STATE.bookmarks.length}개 ${svgIcon("chevR", 14)}</span>
         </button>
         <button class="thv-menu-item" id="mvMenuMis">
           <div class="thv-mi-left">
-            <span class="thv-mi-icon" style="color:#D97706">${svgIcon("alert", 16)}</span>
+            <span class="thv-mi-icon">${svgIcon("alert", 16)}</span>
             <div><strong>오답노트 집중 복습</strong><small>틀린 어휘와 독해·듣기 문제 자동 수집</small></div>
           </div>
           <span class="thv-mi-right">${mistakesTotal}건 ${svgIcon("chevR", 14)}</span>
         </button>
         <button class="thv-menu-item" id="mvMenuMapTog">
           <div class="thv-mi-left">
-            <span class="thv-mi-icon" style="color:var(--mv-emerald)">${svgIcon("grid", 16)}</span>
+            <span class="thv-mi-icon">${svgIcon("grid", 16)}</span>
             <div><strong>50일 1,500단어 지도</strong><small>원하는 Day를 눌러 바로 빈칸 퀴즈 시작</small></div>
           </div>
           <span class="thv-mi-right">${UI.homeShowMap ? "접기" : "펼치기"} ${svgIcon("chevR", 14)}</span>
         </button>
         <button class="thv-menu-item" id="mvMenuDiag">
           <div class="thv-mi-left">
-            <span class="thv-mi-icon" style="color:#2563EB">${svgIcon("layers", 16)}</span>
+            <span class="thv-mi-icon">${svgIcon("layers", 16)}</span>
             <div><strong>V-원리 시각 도해 12선</strong><small>선형 독해·문장 뼈대 개념 도해 전체 보기</small></div>
           </div>
           <span class="thv-mi-right">12개 ${svgIcon("chevR", 14)}</span>
         </button>
         <button class="thv-menu-item" id="thvToolsTog">
           <div class="thv-mi-left">
-            <span class="thv-mi-icon" style="color:var(--text)">${svgIcon("chart", 16)}</span>
+            <span class="thv-mi-icon">${svgIcon("chart", 16)}</span>
             <div><strong>자유 학습 랩 &amp; 2026 밴드 시뮬레이터</strong><small>1차 90+ · TUA 101+ 목표 배분 및 영역별 바로가기</small></div>
           </div>
           <span class="thv-mi-right">${UI.homeShowTools ? "접기" : "열기"} ${svgIcon("chevR", 14)}</span>
@@ -2051,7 +2055,7 @@
           <div class="sim-result" id="simResultBox">
             <div>
               <div style="font-size:0.78rem;color:var(--muted)">예상 총점 (4영역 평균 ${avg.toFixed(3)})</div>
-              <div style="font-size:1.25rem;font-weight:800;color:var(--text)">Band ${est.band} <span style="font-size:0.86rem;color:var(--mv-violet)">≈ ${est.legacy}</span></div>
+              <div style="font-size:1.25rem;font-weight:700;color:var(--text)">Band ${est.band} <span style="font-size:0.86rem;color:var(--mv-violet)">≈ ${est.legacy}</span></div>
             </div>
             <span class="badge ${parseFloat(est.band) >= 5.0 ? "success" : parseFloat(est.band) >= 4.5 ? "teal" : "amber"}">
               ${parseFloat(est.band) >= 5.5 ? "TUA 101+ 안정" : parseFloat(est.band) >= 5.0 ? "90+ 안전권" : parseFloat(est.band) >= 4.5 ? "90점선 진입" : "보강 필요"}
@@ -2098,7 +2102,7 @@
           saveState();
           renderDashboard(el);
         } else {
-          toast("100일 퀘스트를 모두 완주하셨습니다! 축하합니다.");
+          toast("100일 학습을 모두 마쳤습니다.");
         }
       } else {
         nextMission.launch();
@@ -2149,12 +2153,12 @@
     });
     el.querySelector("#mvMenuDue").onclick = () => {
       UI.mvSession = null;
-      if (due === 0) { toast("현재 복습 대기 단어가 없습니다! Day 퀴즈를 시작합니다."); UI.vocabFilter = "day"; }
+      if (due === 0) { toast("현재 복습 대기 단어가 없습니다. Day 퀴즈를 시작합니다."); UI.vocabFilter = "day"; }
       else UI.vocabFilter = "due";
       UI.vocabMode = "malhae"; UI.mvIdx = 0; setTab("vocab");
     };
     el.querySelector("#mvMenuBm").onclick = () => {
-      if (!STATE.bookmarks.length) { toast("북마크한 단어가 아직 없습니다. 학습 중 하트를 눌러 보세요!"); return; }
+      if (!STATE.bookmarks.length) { toast("북마크한 단어가 아직 없습니다. 학습 중 북마크를 눌러 보세요."); return; }
       UI.mvSession = null;
       UI.vocabFilter = "bookmarks"; UI.vocabMode = "malhae"; UI.mvIdx = 0; setTab("vocab");
     };
@@ -2208,7 +2212,7 @@
       <div class="subtabs">
         <button class="subtab ${UI.bridgeSub === "lessons" ? "active" : ""}" data-bsub="lessons">기초 브릿지 12강</button>
         <button class="subtab ${UI.bridgeSub === "guide" ? "active" : ""}" data-bsub="guide">Part 0 · 신형 해부 & 로드맵</button>
-        <button class="subtab ${UI.bridgeSub === "gallery" ? "active" : ""}" data-bsub="gallery">🎨 V-원리 시각 도해 12선</button>
+        <button class="subtab ${UI.bridgeSub === "gallery" ? "active" : ""}" data-bsub="gallery">V-원리 시각 도해 12선</button>
       </div>
       <div id="bridgeBody"></div>
     `;
@@ -2311,9 +2315,9 @@
       body.innerHTML = `
         <div class="toolbar">
           <select id="bridgeSel" style="flex:1;max-width:520px">
-            ${lessons.map((x, i) => `<option value="${i}" ${i === UI.bridgeLessonIdx ? "selected" : ""}>${STATE.completed[x.id] ? "✓ " : ""}${String(x.number).padStart(2, "0")}강. ${esc(x.title)}</option>`).join("")}
+            ${lessons.map((x, i) => `<option value="${i}" ${i === UI.bridgeLessonIdx ? "selected" : ""}>${STATE.completed[x.id] ? "[완료] " : ""}${String(x.number).padStart(2, "0")}강. ${esc(x.title)}</option>`).join("")}
           </select>
-          <button class="${isDone ? "btn-teal" : "btn-secondary"}" id="bridgeDoneBtn">${isDone ? "✓ 학습 완료됨" : "이 강의 완료 표시"}</button>
+          <button class="${isDone ? "btn-teal" : "btn-secondary"}" id="bridgeDoneBtn">${isDone ? `${svgIcon("check", 14)} 학습 완료됨` : "이 강의 완료 표시"}</button>
         </div>
 
         <div class="card">
@@ -2339,19 +2343,19 @@
             <div style="padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);margin-bottom:10px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <strong style="color:var(--navy)">예문 ${i + 1}. ${esc(ex.en)}</strong>
-                <button class="btn-ghost btn-sm" data-speak="${esc(ex.en)}">🔊 듣기</button>
+                <button class="btn-ghost btn-sm" data-speak="${esc(ex.en)}">${svgIcon("sound", 14)} 듣기</button>
               </div>
               <div style="color:var(--teal);font-size:13.5px;margin-top:4px;font-weight:600">끊어읽기: ${esc(ex.chunked)}</div>
               <div style="font-size:13px;color:var(--muted);margin-top:3px">직역: ${esc(ex.literal_ko)}</div>
               <div style="font-size:13.5px;margin-top:2px">의역: ${esc(ex.natural_ko)}</div>
-              <div style="font-size:12.5px;color:var(--amber);margin-top:4px">▸ ${esc(ex.grammar_note)}</div>
+              <div style="font-size:12.5px;color:var(--amber);margin-top:4px">· ${esc(ex.grammar_note)}</div>
             </div>
           `).join("")}
 
           <div class="callout amber">
             <div class="callout-head">한국인 자주 틀리는 함정</div>
-            <div style="color:var(--danger)"><strong>✗ Wrong:</strong> ${esc(ls.korean_trap.wrong)}</div>
-            <div style="color:var(--teal)"><strong>✓ Right:</strong> ${esc(ls.korean_trap.right)}</div>
+            <div style="color:var(--danger)"><strong>오답:</strong> ${esc(ls.korean_trap.wrong)}</div>
+            <div style="color:var(--teal)"><strong>정답:</strong> ${esc(ls.korean_trap.right)}</div>
             <div style="margin-top:4px">${esc(ls.korean_trap.why_ko)}</div>
           </div>
 
@@ -2409,7 +2413,7 @@
         const isRight = oi === q.answer;
         expEl.style.display = "block";
         expEl.innerHTML = `
-          <strong style="color:${isRight ? "var(--success)" : "var(--danger)"}">${isRight ? "✓ 정답입니다!" : `✗ 오답 — 정답은 (${OPT_LABELS[q.answer]})입니다.`}</strong>
+          <strong style="color:${isRight ? "var(--success)" : "var(--danger)"}">${isRight ? `${svgIcon("check", 14)} 정답입니다` : `${svgIcon("x", 14)} 오답 · 정답은 (${OPT_LABELS[q.answer]})입니다`}</strong>
           ${q.evidence_quote ? `<div style="margin:4px 0;font-size:12.5px;color:var(--navy)">근거 문장: "${esc(q.evidence_quote)}"</div>` : ""}
           <div style="margin-top:4px">${esc(q.explanation_ko)}</div>
         `;
@@ -2591,7 +2595,7 @@
               <div style="font-size:13px;color:var(--muted)">${esc(dlg.title_ko)}</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button class="btn-teal btn-sm" id="dlgPlayAll">▶ 전체 대화 듣기</button>
+              <button class="btn-teal btn-sm" id="dlgPlayAll">${svgIcon("play", 13)} 전체 대화 듣기</button>
               <button class="btn-secondary btn-sm" id="dlgStop">■ 정지</button>
               <button class="btn-ghost btn-sm" id="dlgTogKo">한국어 번역 토글</button>
             </div>
@@ -2605,8 +2609,8 @@
           </div>
 
           <div class="callout teal" style="margin-bottom:14px">
-            <div class="callout-head">🎭 역할극 연습 팁</div>
-            각 대사 오른쪽의 <strong>🔊 듣기</strong> 또는 <strong>🎤 따라 말하기</strong>로 입에 익힌 뒤, <strong>${esc(speakers[1] || "두 번째 화자")}</strong> 역할을 맡아 상대방 대사를 듣고 직접 소리 내어 이어 말해 보세요!
+            <div class="callout-head">역할극 연습 팁</div>
+            각 대사 오른쪽의 <strong>듣기</strong> 또는 <strong>따라 말하기</strong>로 입에 익힌 뒤, <strong>${esc(speakers[1] || "두 번째 화자")}</strong> 역할을 맡아 상대방 대사를 듣고 직접 소리 내어 이어 말해 보세요.
           </div>
 
           <div style="display:flex;flex-direction:column;gap:8px" id="dlgTurns">
@@ -2615,8 +2619,8 @@
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
                   <strong style="color:${i % 2 === 0 ? "var(--navy)" : "var(--teal)"}">${esc(t.speaker)}</strong>
                   <div style="display:flex;gap:5px">
-                    <button class="btn-ghost btn-sm" data-dlg-say="${i}">🔊</button>
-                    <button class="btn-secondary btn-sm" data-dlg-rec="${i}">🎤 따라 말하기</button>
+                    <button class="btn-ghost btn-sm" data-dlg-say="${i}" aria-label="문장 듣기">${svgIcon("sound", 15)}</button>
+                    <button class="btn-secondary btn-sm" data-dlg-rec="${i}">${svgIcon("mic", 14)} 따라 말하기</button>
                   </div>
                 </div>
                 <div style="font-size:14.6px;line-height:1.6">${highlightWordsInText(t.en, dlg.target_words)}</div>
@@ -2634,14 +2638,14 @@
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <strong style="color:var(--navy)">Q${i + 1}. ${esc(sp.prompt_en)}</strong>
                 <div style="display:flex;gap:6px">
-                  <button class="btn-primary btn-sm" data-dsp-rec="${i}">▶ 질문 듣고 30초 즉답 녹음</button>
+                  <button class="btn-primary btn-sm" data-dsp-rec="${i}">${svgIcon("play", 13)} 질문 듣고 30초 즉답 녹음</button>
                   <button class="btn-ghost btn-sm" data-dsp-ans="${i}">모범 답변</button>
                 </div>
               </div>
               <div style="font-size:12.8px;color:var(--muted);margin-top:3px">${esc(sp.prompt_ko)}</div>
               <div id="dspRec_${i}" style="margin-top:6px"></div>
               <div id="dspAns_${i}" style="display:none;margin-top:8px" class="callout teal">
-                <div><strong>모범 답변:</strong> ${highlightWordsInText(sp.sample_answer, dlg.target_words)} <button class="btn-ghost btn-sm" data-dsp-say="${i}">🔊</button></div>
+                <div><strong>모범 답변:</strong> ${highlightWordsInText(sp.sample_answer, dlg.target_words)} <button class="btn-ghost btn-sm" data-dsp-say="${i}" aria-label="모범 답변 듣기">${svgIcon("sound", 15)}</button></div>
                 <div style="font-size:12.5px;color:var(--muted);margin-top:3px">${esc(sp.sample_ko)}</div>
               </div>
             </div>
@@ -2672,7 +2676,7 @@
           const i = +b.dataset.dlgRec;
           const t = dlg.turns[i];
           const out = container.querySelector(`#dlgRecOut_${i}`);
-          out.innerHTML = `<small style="color:var(--teal)">🔊 먼저 원어민 문장을 듣고 비프음 뒤 따라 말하세요…</small>`;
+          out.innerHTML = `<small style="color:var(--teal)">${svgIcon("sound", 14)} 먼저 원어민 문장을 듣고 비프음 뒤 따라 말하세요…</small>`;
           AudioEngine.speak(t.en, {
             gender: t.voice || "female",
             onend: () => {
@@ -2684,7 +2688,7 @@
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:34px"></audio>`;
               }, (msg) => {
-                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
+                out.innerHTML = `<small style="color:var(--danger)">${esc(msg)}</small>`;
               });
             },
           });
@@ -2704,7 +2708,7 @@
           const i = +b.dataset.dspRec;
           const sp = dlg.speaking_prompts[i];
           const out = container.querySelector(`#dspRec_${i}`);
-          out.innerHTML = `<small style="color:var(--teal)">🔊 질문 재생 중… 끝나면 비프음 후 30초 녹음이 시작됩니다.</small>`;
+          out.innerHTML = `<small style="color:var(--teal)">${svgIcon("sound", 14)} 질문 재생 중… 끝나면 비프음 후 30초 녹음이 시작됩니다.</small>`;
           AudioEngine.speak(sp.prompt_en, {
             onend: () => {
               AudioEngine.beep();
@@ -2715,7 +2719,7 @@
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio>`;
               }, (msg) => {
-                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
+                out.innerHTML = `<small style="color:var(--danger)">${esc(msg)}</small>`;
               });
             },
           });
@@ -2725,7 +2729,7 @@
     }
 
     if (!words.length) {
-      container.innerHTML = `<div class="card"><p style="color:var(--muted)">해당 조건에 맞는 단어가 없습니다. Day별 학습을 선택해 공부를 시작해 보세요!</p></div>`;
+      container.innerHTML = `<div class="card"><p style="color:var(--muted)">해당 조건에 맞는 단어가 없습니다. Day별 학습을 선택해 공부를 시작해 보세요.</p></div>`;
       return;
     }
 
@@ -2747,7 +2751,7 @@
         container.innerHTML = `
           <section class="thv-report-card">
             <div class="thv-report-stamp">${isQuestM1 ? "MISSION 1 CLEAR!" : "SESSION CLEAR!"}</div>
-            <h2>${isQuestM1 ? `Day ${qd} 어휘 퀘스트 완주!` : "오늘의 단어 학습 완료!"}</h2>
+            <h2>${isQuestM1 ? `Day ${qd} 어휘 학습 완료` : "오늘의 단어 학습 완료"}</h2>
             <p>틀린 단어까지 모두 다시 맞혀서 에빙하우스 복습 주기에 자동 등록했습니다.</p>
             <div class="thv-report-grid">
               <div class="thv-rep-stat"><strong>${acc}%</strong><small>첫 시도 정답률 (${sess.firstTryRight}/${sess.totalInitial})</small></div>
@@ -2765,7 +2769,7 @@
               </div>
             </div>
             <div class="thv-report-btns">
-              <button class="q-modal-next" id="thvRepHome">${isQuestM1 ? "홈으로 돌아가 다음 미션 시작 ▶" : "홈에서 기억력 분포 보기 ▶"}</button>
+              <button class="q-modal-next" id="thvRepHome">${isQuestM1 ? "홈으로 돌아가 다음 미션 시작" : "홈에서 기억력 분포 보기"}</button>
               <button class="q-modal-stay" id="thvRepAgain">한 번 더 풀기</button>
             </div>
           </section>
@@ -2885,17 +2889,17 @@
       if (isGraded) {
         if (UI.mvDetailTab === "core") {
           detailPanelHtml = `
-            <div><strong style="color:var(--mv-emerald)">${esc(w.word)}</strong> <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--muted)">${esc(w.ipa)}</span> · <span class="badge teal">${esc(w.pos)}</span></div>
-            <div style="font-weight:800;margin:4px 0 6px">${esc(w.meaning_ko)}</div>
+            <div><strong >${esc(w.word)}</strong> <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--muted)">${esc(w.ipa)}</span> · <span class="badge teal">${esc(w.pos)}</span></div>
+            <div style="font-weight:700;margin:4px 0 6px">${esc(w.meaning_ko)}</div>
             ${w.core_image_ko ? `<div style="margin-bottom:5px"><strong>V-원리 코어:</strong> ${esc(w.core_image_ko)}</div>` : ""}
-            ${w.self_interp_ko ? `<div style="color:var(--mv-violet);font-weight:700">▸ 말하기: ${esc(w.self_interp_ko)}</div>` : ""}
+            ${w.self_interp_ko ? `<div style="color:var(--mv-violet);font-weight:700">· 말하기: ${esc(w.self_interp_ko)}</div>` : ""}
             ${w.tip_ko ? `<div style="font-size:0.83rem;color:var(--muted);margin-top:5px">출제 포인트 · ${esc(w.tip_ko)}</div>` : ""}
           `;
         } else if (UI.mvDetailTab === "acad") {
           detailPanelHtml = `
             <div style="font-family:var(--font-serif);font-size:0.98rem;margin-bottom:4px">${highlightWordsInText(w.example_acad || w.example_en, [w.ctw_target, w.word])}</div>
             <div style="font-size:0.85rem;color:var(--muted)">${esc(w.example_acad_ko || w.example_ko)}</div>
-            <div style="margin-top:8px"><button class="btn-secondary btn-sm" id="mvPlayAcad">🔊 토플 예문 듣기</button></div>
+            <div style="margin-top:8px"><button class="btn-secondary btn-sm" id="mvPlayAcad">${svgIcon("sound", 14)} 토플 예문 듣기</button></div>
           `;
         } else if (UI.mvDetailTab === "syn") {
           detailPanelHtml = `
@@ -2906,8 +2910,8 @@
         } else {
           detailPanelHtml = `
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <button class="btn-primary btn-sm" id="mvPlayConv">🔊 문장 다시 듣기</button>
-              <button class="btn-teal btn-sm" id="mvRecShadow">🎤 따라 말하기 (8초)</button>
+              <button class="btn-primary btn-sm" id="mvPlayConv">${svgIcon("sound", 14)} 문장 다시 듣기</button>
+              <button class="btn-teal btn-sm" id="mvRecShadow">${svgIcon("mic", 14)} 따라 말하기 (8초)</button>
             </div>
             <div id="mvRecOut" style="margin-top:8px"></div>
           `;
@@ -2920,7 +2924,7 @@
           <!-- Stage Top Bar (Back · Trophy · Progress Bar · Combo/Day) -->
           <div class="mv-stage-top">
             <button class="mv-back-btn" id="mvBackHome" title="홈으로">‹</button>
-            <div class="mv-trophy" aria-hidden="true">★</div>
+            <div class="mv-trophy" aria-hidden="true">${svgIcon("star", 20)}</div>
             <div class="mv-prog-wrap">
               <div class="mv-prog-meta">
                 <span>${UI.vocabFilter === "quest15" ? `토플해보카 Day ${UI.activeQuest?.day || STATE.questDay}` : UI.vocabFilter === "day" ? `Day ${String(UI.vocabDay).padStart(2, "0")}` : UI.vocabFilter === "due" ? "오늘 자동 복습" : UI.vocabFilter === "bookmarks" ? "북마크" : "오답 복습"}${sess.combo >= 2 ? ` <b class="thv-combo-pill">${svgIcon("flame", 11)} ${sess.combo}콤보</b>` : ""}</span>
@@ -2935,7 +2939,7 @@
 
           <!-- Single Centered MalhaeVoca White Card -->
           <div class="mv-card ${UI.mvStatus === "correct" ? "is-correct" : UI.mvStatus === "wrong" ? "is-wrong is-shake" : ""}">
-            ${UI.mvStatus === "correct" ? `<div class="mv-check-pop" aria-label="정답">✓</div>` : ""}
+            ${UI.mvStatus === "correct" ? `<div class="mv-check-pop" aria-label="정답">${svgIcon("check", 18)}</div>` : ""}
 
             <!-- Upper Korean Prompt Zone -->
             <div class="mv-card-top">
@@ -2946,13 +2950,13 @@
                   <button class="mv-ctx-btn" id="mvToggleCtx">${isAcad ? "토플 학술 문맥 ⇄" : "일상 회화 문맥 ⇄"}</button>
                 </div>
                 <div class="mv-card-right-meta">
-                  <button class="mv-heart-btn ${isBook ? "on" : ""}" id="mvHeartBtn" title="북마크">${isBook ? "♥" : "♡"}</button>
+                  <button class="mv-heart-btn ${isBook ? "on" : ""}" id="mvHeartBtn" title="북마크">${isBook ? svgIcon("heartFill", 18) : svgIcon("heart", 18)}</button>
                   <span class="mv-srs-pill">${srsBadge}</span>
                 </div>
               </div>
 
               <div class="mv-ko-sub">
-                ${koRendered.matched ? (isAcad ? "토플 학술 문맥에서 알맞은 단어를 넣어 보세요" : "초록색 뜻에 맞는 영단어를 빈칸에 입력하세요") : `목표 뜻: <span class="mv-ko-target" style="font-weight:900">${esc(w.meaning_ko)}</span>`}
+                ${koRendered.matched ? (isAcad ? "토플 학술 문맥에서 알맞은 단어를 넣어 보세요" : "초록색 뜻에 맞는 영단어를 빈칸에 입력하세요") : `목표 뜻: <span class="mv-ko-target" style="font-weight:700">${esc(w.meaning_ko)}</span>`}
               </div>
               <div class="mv-ko-prompt">${koRendered.html}</div>
             </div>
@@ -2998,7 +3002,7 @@
                     <button class="mv-dtab ${UI.mvDetailTab === "core" ? "active" : ""}" data-mdtab="core">핵심 뜻·코어</button>
                     <button class="mv-dtab ${UI.mvDetailTab === "acad" ? "active" : ""}" data-mdtab="acad">토플 예문</button>
                     <button class="mv-dtab ${UI.mvDetailTab === "syn" ? "active" : ""}" data-mdtab="syn">유의어·파생</button>
-                    <button class="mv-dtab ${UI.mvDetailTab === "audio" ? "active" : ""}" data-mdtab="audio">🔊 듣기·녹음</button>
+                    <button class="mv-dtab ${UI.mvDetailTab === "audio" ? "active" : ""}" data-mdtab="audio">${svgIcon("sound", 14)} 듣기·녹음</button>
                   </div>
                   <div class="mv-detail-panel">${detailPanelHtml}</div>
                 </div>
@@ -3103,16 +3107,16 @@
         } else if (synSet.has(val)) {
           UI.mvStatus = "synonym";
           UI.mvHintLevel = Math.max(UI.mvHintLevel, 2);
-          UI.mvFeedback = `'${val}'도 비슷한 뜻이에요! 이번 문맥에서는 아래 코어 이미지에 맞는 단어를 써 볼까요?`;
+          UI.mvFeedback = `'${val}'도 비슷한 뜻입니다. 이번 문맥에서는 아래 코어 이미지에 맞는 단어를 써 볼까요?`;
           renderVocabBody(container, words, dayTheme);
         } else if (!UI.mvNearMissUsed && exactAnswer.length >= 5 && levenshtein(val, exactAnswer) <= 2) {
           UI.mvStatus = "nearmiss";
           UI.mvNearMissUsed = true;
           UI.mvHintLevel = Math.max(UI.mvHintLevel, 1);
-          UI.mvFeedback = `스펠링이 거의 맞았어요! 입력한 '${val}'에서 철자 1–2글자만 다시 확인해 보세요.`;
+          UI.mvFeedback = `철자가 거의 맞았습니다. 입력한 '${val}'에서 철자 1–2글자만 다시 확인해 보세요.`;
           renderVocabBody(container, words, dayTheme);
         } else {
-          recordWrongAndRetry(`입력한 '${val}' 대신 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 각인하세요!`);
+          recordWrongAndRetry(`입력한 '${val}' 대신 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 확인하세요.`);
         }
       };
 
@@ -3140,7 +3144,7 @@
           UI.mvHintLevel += 1;
           renderVocabBody(container, words, dayTheme);
         } else {
-          recordWrongAndRetry(`정답은 '${exactAnswer}'입니다. 소리 내어 한 번 따라 읽어 보세요!`);
+          recordWrongAndRetry(`정답은 '${exactAnswer}'입니다. 소리 내어 한 번 따라 읽어 보세요.`);
         }
       };
       const liveBlankEl = container.querySelector("#mvLiveBlank");
@@ -3166,7 +3170,7 @@
       if (hAudio) hAudio.onclick = () => {
         UI.mvAudioHintUsed = true;
         AudioEngine.speak(exactAnswer);
-        toast("목표 단어 발음을 재생했습니다! (힌트 사용 기록)");
+        toast("목표 단어 발음을 재생했습니다. (힌트 사용 기록)");
         renderVocabBody(container, words, dayTheme);
       };
       const hHalf = container.querySelector("#mvHHalf");
@@ -3181,7 +3185,7 @@
           const res = autoRateVocab(w.id, "skip_master", sess.combo);
           sess.scheduled.master = (sess.scheduled.master || 0) + 1;
           sess.xpEarned += res.deltaXp;
-          toast(`✓ '${w.word}' 장기 마스터(Lv.7 · 120일)로 등록했습니다!`);
+          toast(`'${w.word}' 장기 마스터(Lv.7 · 120일)로 등록했습니다.`);
           goNextWord();
         };
       }
@@ -3330,7 +3334,7 @@
       if (recSh) {
         recSh.onclick = () => {
           const out = container.querySelector("#mvRecOut");
-          out.innerHTML = `<small style="color:var(--mv-violet)">🔊 듣고 비프음 뒤 따라 말하세요…</small>`;
+          out.innerHTML = `<small style="color:var(--mv-violet)">${svgIcon("sound", 14)} 듣고 비프음 뒤 따라 말하세요…</small>`;
           AudioEngine.speak(enSentence, {
             onend: () => {
               AudioEngine.beep();
@@ -3341,7 +3345,7 @@
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio>`;
               }, (msg) => {
-                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
+                out.innerHTML = `<small style="color:var(--danger)">${esc(msg)}</small>`;
               });
             },
           });
@@ -3376,7 +3380,7 @@
           <!-- Soft Lime-Green Coaching Box (exact malhaevoca_7.jpg!) -->
           <div class="mv-coach-box">
             <div><strong>V-원리 코어:</strong> ${esc(w.core_image_ko || w.nuance_ko || "")}</div>
-            ${w.self_interp_ko ? `<div style="margin-top:4px">▸ 셀프 통역 팁: ${esc(w.self_interp_ko)}</div>` : ""}
+            ${w.self_interp_ko ? `<div style="margin-top:4px">· 셀프 통역 팁: ${esc(w.self_interp_ko)}</div>` : ""}
           </div>
 
           <!-- Target English Sentence -->
@@ -3398,7 +3402,7 @@
             </button>
 
             <button class="mv-dock-side" id="spListenOnly">
-              <span class="mv-dock-ico">🔊</span>
+              <span class="mv-dock-ico">${svgIcon("sound", 16)}</span>
               <span>원어민 듣기</span>
             </button>
           </div>
@@ -3424,7 +3428,7 @@
           MicRecorder.stop();
           return;
         }
-        st.innerHTML = `🔊 원어민 발음 재생 중… 비프음 뒤 10초간 따라 말하세요!`;
+        st.innerHTML = `${svgIcon("sound", 14)} 원어민 발음 재생 중… 비프음 뒤 10초간 따라 말하세요`;
         AudioEngine.speak(convText, {
           onend: () => {
             AudioEngine.beep(880, 200);
@@ -3436,11 +3440,11 @@
                 if (sb) sb.onclick = () => MicRecorder.stop();
               }, (url) => {
                 if (micBtn) micBtn.classList.remove("recording");
-                st.innerHTML = `✓ 녹음 완료! 원어민 음성과 비교해 보세요.`;
+                st.innerHTML = `${svgIcon("check", 14)} 녹음 완료 · 원어민 음성과 비교해 보세요`;
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:38px"></audio>`;
               }, (msg) => {
                 if (micBtn) micBtn.classList.remove("recording");
-                st.innerHTML = `<span style="color:var(--danger,#dc2626)">${esc(msg)}</span>`;
+                st.innerHTML = `<span style="color:var(--danger)">${esc(msg)}</span>`;
               });
             }, 220);
           },
@@ -3483,7 +3487,7 @@
                     <div class="${UI.coverEn ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">
                       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">
                         <span>${String(idx + 1).padStart(2, "0")}</span>
-                        <span style="color:var(--teal);font-weight:800;margin-left:6px">${esc(w.pos)}</span>
+                        <span style="color:var(--teal);font-weight:700;margin-left:6px">${esc(w.pos)}</span>
                       </div>
                       <div class="vocab-word">${esc(w.word)}</div>
                     </div>
@@ -3501,7 +3505,7 @@
                         <div><strong style="color:var(--navy);margin-right:6px">코어 이미지</strong>${esc(w.core_image_ko)}</div>
                         ${w.meaning_shift_ko ? `<div style="font-size:13.3px;color:var(--muted);margin-top:3px">↳ ${esc(w.meaning_shift_ko)}</div>` : ""}
                       </div>
-                    ` : (w.nuance_ko ? `<div style="font-size:13.8px;color:var(--muted);margin:6px 0">▸ ${esc(w.nuance_ko)}</div>` : "")}
+                    ` : (w.nuance_ko ? `<div style="font-size:13.8px;color:var(--muted);margin:6px 0">· ${esc(w.nuance_ko)}</div>` : "")}
                     ${UI.showEx ? `
                       <div class="vocab-grid-lines">
                         <div class="vocab-lbl teal">회화</div>
@@ -3519,7 +3523,7 @@
                         <div class="vocab-lbl muted">참고</div>
                         <div style="font-size:13px;color:var(--muted);line-height:1.7">
                           ${w.family?.length ? `<div>파생 · ${esc(w.family.join(" · "))}</div>` : ""}
-                          ${w.tip_ko ? `<div style="color:var(--amber)">▸ ${esc(w.tip_ko)}</div>` : ""}
+                          ${w.tip_ko ? `<div style="color:var(--amber)">· ${esc(w.tip_ko)}</div>` : ""}
                         </div>
                       </div>
                     ` : `<div style="font-size:13px;color:var(--muted);margin-top:6px">파생 · ${esc(w.family.join(" · "))}</div>`}
@@ -3528,8 +3532,8 @@
                     <button class="btn-secondary btn-sm" data-say="${esc(w.word)}" title="단어 발음">발음</button>
                     <button class="btn-teal btn-sm" data-say="${esc(convEx)}" title="회화 예문 듣기">회화</button>
                     <button class="btn-ghost btn-sm" data-say="${esc(acadEx)}" title="토플 예문 듣기">토플</button>
-                    <button class="btn-sm ${isBook ? "btn-amber" : "btn-ghost"}" data-bm="${w.id}" title="북마크">${isBook ? "♥ 저장" : "♡ 저장"}</button>
-                    <button class="btn-sm ${isMastered ? "btn-primary" : "btn-secondary"}" data-mst="${w.id}">${isMastered ? "✓ 외움" : "외움"}</button>
+                    <button class="btn-sm ${isBook ? "btn-amber" : "btn-ghost"}" data-bm="${w.id}" title="북마크">${isBook ? `${svgIcon("heartFill", 13)} 저장` : `${svgIcon("heart", 13)} 저장`}</button>
+                    <button class="btn-sm ${isMastered ? "btn-primary" : "btn-secondary"}" data-mst="${w.id}">${isMastered ? `${svgIcon("check", 13)} 외움` : "외움"}</button>
                   </div>
                 </div>
               `;
@@ -3542,7 +3546,7 @@
       container.querySelector("#togEx").onclick = () => { UI.showEx = !UI.showEx; renderVocabBody(container, words, dayTheme); };
       container.querySelector("#markAllDayBtn").onclick = () => {
         words.forEach((w) => rateVocab(w.id, 2));
-        toast(`${words.length}개 단어를 마스터 처리했습니다!`);
+        toast(`${words.length}개 단어를 마스터 처리했습니다.`);
         renderVocabBody(container, words, dayTheme);
       };
       container.querySelectorAll("[data-say]").forEach((b) => { b.onclick = () => AudioEngine.speak(b.dataset.say); });
@@ -3566,7 +3570,7 @@
             <span>카드 ${UI.fcIndex + 1} / ${words.length} (Day ${w.day})</span>
             <div style="display:flex;gap:6px">
               <button class="btn-sm ${UI.fcContextFront ? "btn-teal" : "btn-secondary"}" id="fcCtxTog">${UI.fcContextFront ? "앞면: 예문 문맥" : "앞면: 표제어"}</button>
-              <button class="btn-ghost btn-sm" id="fcSpeakBtn">🔊 듣기</button>
+              <button class="btn-ghost btn-sm" id="fcSpeakBtn">${svgIcon("sound", 14)} 듣기</button>
             </div>
           </div>
           <div class="flashcard" id="fcCard">
@@ -3580,17 +3584,17 @@
             `}
             ${UI.fcFlipped ? `
               <div class="fc-back">
-                <div style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:4px">${esc(w.meaning_ko)}</div>
-                ${w.core_image_ko ? `<div style="font-size:13px;padding:6px 9px;background:var(--surface-alt);border-left:3px solid var(--navy);border-radius:0 6px 6px 0;margin-bottom:6px"><strong>💡 V-원리:</strong> ${esc(w.core_image_ko)}${w.meaning_shift_ko ? `<br><small style="color:var(--muted)">확장: ${esc(w.meaning_shift_ko)}</small>` : ""}</div>` : (w.nuance_ko ? `<div style="font-size:13.2px;color:var(--navy);margin-bottom:6px">▸ ${esc(w.nuance_ko)}</div>` : "")}
-                ${w.self_interp_ko ? `<div style="font-size:12.5px;color:var(--amber);margin-bottom:6px"><strong>⚡ 셀프 통역:</strong> ${esc(w.self_interp_ko)}</div>` : ""}
+                <div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px">${esc(w.meaning_ko)}</div>
+                ${w.core_image_ko ? `<div style="font-size:13px;padding:6px 9px;background:var(--surface-alt);border-left:3px solid var(--navy);border-radius:0 6px 6px 0;margin-bottom:6px"><strong>V-원리:</strong> ${esc(w.core_image_ko)}${w.meaning_shift_ko ? `<br><small style="color:var(--muted)">확장: ${esc(w.meaning_shift_ko)}</small>` : ""}</div>` : (w.nuance_ko ? `<div style="font-size:13.2px;color:var(--navy);margin-bottom:6px">· ${esc(w.nuance_ko)}</div>` : "")}
+                ${w.self_interp_ko ? `<div style="font-size:12.5px;color:var(--amber);margin-bottom:6px"><strong>셀프 통역:</strong> ${esc(w.self_interp_ko)}</div>` : ""}
                 <div style="font-size:12.8px;color:var(--teal);margin-bottom:8px">유의어: ${esc(w.synonyms.join(", "))} | 짝꿍: ${esc((w.collocations || []).join(" / "))}</div>
                 <div style="padding:10px 12px;background:var(--teal-soft);border-radius:8px;margin-bottom:10px">
-                  <div class="vocab-en-conv">🗣 ${highlightWordsInText(convFront, [w.ctw_target, w.word])}</div>
+                  <div class="vocab-en-conv">회화: ${highlightWordsInText(convFront, [w.ctw_target, w.word])}</div>
                   <div class="vocab-ex-ko">${esc(w.example_conv_ko || "")}</div>
                 </div>
-                <div class="vocab-en-acad" style="margin-bottom:3px">📖 ${highlightWordsInText(w.example_acad || w.example_en, [w.ctw_target, w.word])}</div>
+                <div class="vocab-en-acad" style="margin-bottom:3px">학술: ${highlightWordsInText(w.example_acad || w.example_en, [w.ctw_target, w.word])}</div>
                 <div class="vocab-ex-ko" style="margin-bottom:8px">${esc(w.example_acad_ko || w.example_ko)}</div>
-                <div style="font-size:12.3px;color:var(--amber)">★ ${esc(w.tip_ko)}</div>
+                <div style="font-size:12.3px;color:var(--amber)">팁: ${esc(w.tip_ko)}</div>
               </div>
             ` : `<p style="color:var(--muted);margin-top:22px;font-size:13.3px">카드를 탭하면 뉘앙스와 2중 예문이 표시됩니다</p>`}
           </div>
@@ -3649,7 +3653,7 @@
         <div class="card" style="max-width:740px;margin:0 auto">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <span class="badge amber">Complete the Words 실전 스펠링 드릴 (${UI.ctwVocabIdx + 1} / ${words.length})</span>
-            <button class="btn-ghost btn-sm" id="ctwSayBtn">🔊 문장 듣기</button>
+            <button class="btn-ghost btn-sm" id="ctwSayBtn">${svgIcon("sound", 14)} 문장 듣기</button>
           </div>
           <div class="ctw-passage" style="margin:14px 0">${sentenceHtml}</div>
           <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px">
@@ -3676,10 +3680,10 @@
         slot.classList.add(ok ? "correct" : "wrong");
         if (ok) {
           rateVocab(w.id, 2);
-          fb.innerHTML = `<div class="callout teal"><strong>✓ 정확합니다! (${esc(w.ctw_target)})</strong><br>${esc(exAcadKo)}<br><small>🗣 회화 예문: ${esc(w.example_conv || "")}</small></div>`;
+          fb.innerHTML = `<div class="callout teal"><strong>${svgIcon("check", 14)} 정확합니다 (${esc(w.ctw_target)})</strong><br>${esc(exAcadKo)}<br><small>회화 예문: ${esc(w.example_conv || "")}</small></div>`;
         } else {
           if (!STATE.vocabMistakes.includes(w.id)) { STATE.vocabMistakes.push(w.id); saveState(); }
-          fb.innerHTML = `<div class="callout amber"><strong>✗ 정답: ${esc(w.ctw_target)}</strong> (입력해야 할 부분: <code>${esc(missing)}</code>)<br>${esc(exAcadKo)}</div>`;
+          fb.innerHTML = `<div class="callout amber"><strong>${svgIcon("x", 14)} 정답: ${esc(w.ctw_target)}</strong> (입력해야 할 부분: <code>${esc(missing)}</code>)<br>${esc(exAcadKo)}</div>`;
         }
       };
 
@@ -3722,8 +3726,8 @@
       const pct = Math.round((qs.score / qs.items.length) * 100);
       container.innerHTML = `
         <div class="card" style="max-width:560px;margin:0 auto;text-align:center">
-          <h3>퀴즈 완료!</h3>
-          <div style="font-size:38px;font-weight:800;color:var(--teal);margin:10px 0">${qs.score} / ${qs.items.length} (${pct}%)</div>
+          <h3>퀴즈 완료</h3>
+          <div style="font-size:38px;font-weight:700;color:var(--teal);margin:10px 0">${qs.score} / ${qs.items.length} (${pct}%)</div>
           <p style="color:var(--muted)">틀린 단어는 자동으로 오답노트에 저장되었습니다.</p>
           <button class="btn-primary" id="quizRetry">새 퀴즈 다시 풀기</button>
         </div>
@@ -3740,7 +3744,7 @@
           <span>현재 점수: ${qs.score}</span>
         </div>
         <div style="text-align:center;margin:14px 0 20px">
-          <div style="font-size:28px;font-weight:800;color:var(--navy)">${esc(cur.word.word)}</div>
+          <div style="font-size:28px;font-weight:700;color:var(--navy)">${esc(cur.word.word)}</div>
           <div style="font-size:13.5px;color:var(--muted)">${esc(cur.word.ipa)} · ${esc(cur.word.pos)}</div>
         </div>
         ${cur.opts.map((o, i) => `<button class="mcq-opt" data-qo="${i}"><strong>(${OPT_LABELS[i]})</strong><span>${esc(o)}</span></button>`).join("")}
@@ -3818,7 +3822,7 @@
       body.innerHTML = `
         <div class="toolbar">
           <select id="rCtwSel" style="flex:1;max-width:460px">
-            ${list.map((x, i) => `<option value="${i}" ${i === UI.readingIdx.ctw ? "selected" : ""}>${STATE.completed[x.id] ? "✓ " : ""}CTW ${String(i + 1).padStart(2, "0")} · ${esc(x.title)} (${esc(x.topic)})</option>`).join("")}
+            ${list.map((x, i) => `<option value="${i}" ${i === UI.readingIdx.ctw ? "selected" : ""}>${STATE.completed[x.id] ? "[완료] " : ""}CTW ${String(i + 1).padStart(2, "0")} · ${esc(x.title)} (${esc(x.topic)})</option>`).join("")}
           </select>
           <span class="timer-badge" id="rCtwTimer">05:00</span>
           <button class="btn-secondary btn-sm" id="rCtwTimerBtn">타이머 시작</button>
@@ -3837,7 +3841,7 @@
       `;
 
       body.querySelector("#rCtwSel").onchange = (e) => { UI.readingIdx.ctw = parseInt(e.target.value, 10); renderReading(el); };
-      body.querySelector("#rCtwTimerBtn").onclick = () => startCountdown(body.querySelector("#rCtwTimer"), 300, () => toast("5분 제한 시간이 종료되었습니다!"));
+      body.querySelector("#rCtwTimerBtn").onclick = () => startCountdown(body.querySelector("#rCtwTimer"), 300, () => toast("5분 제한 시간이 종료되었습니다."));
       body.querySelector("#rCtwReset").onclick = () => renderReading(el);
       body.querySelector("#rCtwHint").onclick = () => {
         const target = item.blanks.find((b) => {
@@ -3845,7 +3849,7 @@
           const v = (inp?.value || "").trim().toLowerCase();
           return v !== b.missing.toLowerCase() && v !== b.full_word.toLowerCase();
         });
-        if (!target) { toast("모든 빈칸이 정답으로 채워져 있습니다!"); return; }
+        if (!target) { toast("모든 빈칸이 정답으로 채워져 있습니다."); return; }
         const inp = body.querySelector(`[data-binp="${target.num}"]`);
         const cur = (inp?.value || "").trim();
         let matchLen = 0;
@@ -3991,7 +3995,7 @@
     `;
 
     body.querySelector("#rAcSel").onchange = (e) => { UI.readingIdx.academic = parseInt(e.target.value, 10); renderReading(el); };
-    body.querySelector("#rAcTimerBtn").onclick = () => startCountdown(body.querySelector("#rAcTimer"), 420, () => toast("7분 제한 시간이 종료되었습니다!"));
+    body.querySelector("#rAcTimerBtn").onclick = () => startCountdown(body.querySelector("#rAcTimer"), 420, () => toast("7분 제한 시간이 종료되었습니다."));
     body.querySelector("#rAcStudyBtn").onclick = () => {
       const dr = body.querySelector("#acStudyDrawer");
       dr.style.display = dr.style.display === "none" ? "block" : "none";
@@ -4018,7 +4022,7 @@
         "Listening Lab — 소리 먼저 · 받아쓰기 · 4대 유형",
         ls.section_intro.time_budget,
         "assets/img/part_listening.jpg",
-        `<span style="font-size:0.78rem;font-weight:800;color:var(--muted)">재생 속도</span>
+        `<span style="font-size:0.78rem;font-weight:700;color:var(--muted)">재생 속도</span>
          <div class="speed-group" aria-label="재생 속도">
            ${[0.85, 1.0, 1.15].map((spd) => `<button class="speed-chip ${(STATE.audioRate || 1.0) === spd ? "active" : ""}" data-spd="${spd}">${spd === 1.0 ? "1.0x" : spd + "x"}</button>`).join("")}
          </div>`
@@ -4073,7 +4077,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
             <span class="badge teal">CR-${String(i + 1).padStart(2, "0")} · ${esc(item.context)}</span>
             <div style="display:flex;gap:6px">
-              <button class="btn-teal btn-sm" data-cr-play="${i}">▶ 질문 듣기</button>
+              <button class="btn-teal btn-sm" data-cr-play="${i}">${svgIcon("play", 13)} 질문 듣기</button>
               <button class="btn-ghost btn-sm" data-cr-txt="${i}">대본 보기</button>
             </div>
           </div>
@@ -4111,7 +4115,7 @@
           body.querySelector(`#crTxt_${i}`).style.display = "block";
           const exp = body.querySelector(`#crExp_${i}`);
           exp.style.display = "block";
-          exp.innerHTML = `<strong>${oi === item.answer ? "✓ 정답!" : `✗ 오답 — 정답 (${OPT_LABELS[item.answer]})`}</strong> <span class="badge amber">${esc(item.pragmatic_point)}</span><div style="margin-top:4px">${esc(item.explanation_ko)}</div>`;
+          exp.innerHTML = `<strong>${oi === item.answer ? `${svgIcon("check", 14)} 정답` : `${svgIcon("x", 14)} 오답 · 정답 (${OPT_LABELS[item.answer]})`}</strong> <span class="badge amber">${esc(item.pragmatic_point)}</span><div style="margin-top:4px">${esc(item.explanation_ko)}</div>`;
         };
       });
       return;
@@ -4154,7 +4158,7 @@
           }));
 
     const firstMeta = AudioEngine.lookupManifest(segments[0]?.text, { audioId: segments[0]?.audioId });
-    const studioBadgeText = firstMeta ? `🎙️ 원어민 스튜디오 · ${firstMeta.l}` : "🎙️ 원어민 스튜디오 음성";
+    const studioBadgeText = firstMeta ? `원어민 스튜디오 · ${firstMeta.l}` : "원어민 스튜디오 음성";
 
     body.innerHTML = `
       <div class="toolbar">
@@ -4166,7 +4170,7 @@
       <div class="card">
         <h3 class="card-title">${esc(item.title)} <span class="badge teal">${esc(item.setting || item.discipline || "")}</span></h3>
         <div class="audio-bar">
-          <button class="btn-teal" id="lPlayBtn">▶ 실전 오디오 재생</button>
+          <button class="btn-teal" id="lPlayBtn">${svgIcon("play", 13)} 실전 오디오 재생</button>
           <button class="btn-secondary" id="lStopBtn">■ 정지</button>
           <span class="audio-studio-pill" id="lVoiceBadge">${esc(studioBadgeText)}</span>
           <span id="lNowPlaying" style="font-size:13px;color:var(--muted)">먼저 스크립트를 보지 않고 들으면서 메모해 보세요.</span>
@@ -4194,7 +4198,7 @@
               <div style="margin:8px 0;padding:8px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px">
                   <span style="font-size:13.8px">${esc(dl.masked_text)}</span>
-                  <button class="btn-ghost btn-sm" data-dict-play="${di}">🔊 문장 듣기</button>
+                  <button class="btn-ghost btn-sm" data-dict-play="${di}">${svgIcon("sound", 14)} 문장 듣기</button>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
                   ${dl.answers.map((ans, ai) => `<input type="text" data-dict-inp="${di}_${ai}" placeholder="빈칸 ${ai + 1}" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;width:130px;font-family:var(--font-mono);background:var(--surface-alt);color:var(--text)" />`).join("")}
@@ -4220,8 +4224,8 @@
       AudioEngine.speakSequence(segments, (step, meta) => {
         const status = body.querySelector("#lNowPlaying");
         const badge = body.querySelector("#lVoiceBadge");
-        if (meta && badge) badge.textContent = `🎙️ ${meta.label || meta.l || "원어민 스튜디오"}`;
-        if (status) status.textContent = step >= 0 ? `재생 중: ${segments[step].label} (${step + 1}/${segments.length})` : "재생 완료!";
+        if (meta && badge) badge.textContent = `${meta.label || meta.l || "원어민 스튜디오"}`;
+        if (status) status.textContent = step >= 0 ? `재생 중: ${segments[step].label} (${step + 1}/${segments.length})` : "재생 완료";
         segments.forEach((_, idx) => {
           const segEl = body.querySelector(`#lSeg_${idx}`);
           if (segEl) segEl.style.background = idx === step ? "var(--teal-soft)" : "transparent";
@@ -4266,7 +4270,7 @@
           if (ok) okCnt++;
         });
         body.querySelector(`#dictFb_${di}`).innerHTML = okCnt === dl.answers.length
-          ? `<strong style="color:var(--success)">✓ 완벽합니다!</strong>`
+          ? `<strong style="color:var(--success)">${svgIcon("check", 14)} 완벽합니다</strong>`
           : `<strong style="color:var(--amber)">정답: ${esc(dl.answers.join(", "))}</strong>`;
       };
     });
@@ -4309,8 +4313,8 @@
           ${si.top_korean_mistakes.map((m) => `
             <div class="callout amber">
               <div class="callout-head">${esc(m.mistake)}</div>
-              <div style="color:var(--danger)">✗ ${esc(m.wrong)}</div>
-              <div style="color:var(--teal)">✓ ${esc(m.right)}</div>
+              <div style="color:var(--danger)">${svgIcon("x", 13)} ${esc(m.wrong)}</div>
+              <div style="color:var(--teal)">${svgIcon("check", 13)} ${esc(m.right)}</div>
               <div style="font-size:12.8px;margin-top:3px">${esc(m.tip_ko)}</div>
             </div>
           `).join("")}
@@ -4400,13 +4404,13 @@
           </div>
           <div class="callout amber">
             <div class="callout-head">Band 4.5 → 5.5 도약 포인트</div>
-            ${item.upgrade_analysis_ko.map((u) => `<div>▸ ${esc(u)}</div>`).join("")}
+            ${item.upgrade_analysis_ko.map((u) => `<div>· ${esc(u)}</div>`).join("")}
           </div>
         </div>
       `;
 
       body.querySelector("#wEmSel").onchange = (e) => { UI.writingIdx.email = parseInt(e.target.value, 10); renderWriting(el); };
-      body.querySelector("#emStartTimer").onclick = () => startCountdown(body.querySelector("#emTimer"), item.time_limit_min * 60, () => toast("7분 이메일 작성 시간이 종료되었습니다!"));
+      body.querySelector("#emStartTimer").onclick = () => startCountdown(body.querySelector("#emTimer"), item.time_limit_min * 60, () => toast("7분 이메일 작성 시간이 종료되었습니다."));
       const saveDraft = () => {
         const s = body.querySelector("#emSubj").value;
         const b = body.querySelector("#emBody").value;
@@ -4423,7 +4427,7 @@
       };
       body.querySelector("#emCopyAi").onclick = () => {
         const d = STATE.drafts[item.id] || { subject: "", body: "" };
-        copyText(`[TOEFL 2026 Write an Email 첨삭 요청]\n과제: ${item.title}\nPrompt: ${item.prompt_en}\n\n[내 답안]\nSubject: ${d.subject}\n${d.body}\n\n2026 신형 1-6 밴드 기준으로 점수 판정 + 문법/톤/구성 교정 + Band 5.5 수정본을 알려주세요.`, "AI 첨삭용 프롬프트가 복사되었습니다! 채팅창에 바로 붙여넣으세요.");
+        copyText(`[TOEFL 2026 Write an Email 첨삭 요청]\n과제: ${item.title}\nPrompt: ${item.prompt_en}\n\n[내 답안]\nSubject: ${d.subject}\n${d.body}\n\n2026 신형 1-6 밴드 기준으로 점수 판정 + 문법/톤/구성 교정 + Band 5.5 수정본을 알려주세요.`, "AI 첨삭용 프롬프트가 복사되었습니다. 채팅창에 바로 붙여넣으세요.");
       };
       return;
     }
@@ -4445,9 +4449,9 @@
       <div class="split-pane">
         <div class="card">
           <h3 class="card-title">${esc(item.title)} <span class="badge teal">${esc(item.topic_area)}</span></h3>
-          <div class="callout"><div class="callout-head">👨‍🏫 ${esc(item.professor.name)}</div>${esc(item.professor.prompt)}</div>
-          <div class="callout teal"><div class="callout-head">💬 ${esc(item.student_a.name)}</div>${esc(item.student_a.post)}</div>
-          <div class="callout amber"><div class="callout-head">💬 ${esc(item.student_b.name)}</div>${esc(item.student_b.post)}</div>
+          <div class="callout"><div class="callout-head">교수 · ${esc(item.professor.name)}</div>${esc(item.professor.prompt)}</div>
+          <div class="callout teal"><div class="callout-head">학생 A · ${esc(item.student_a.name)}</div>${esc(item.student_a.post)}</div>
+          <div class="callout amber"><div class="callout-head">학생 B · ${esc(item.student_b.name)}</div>${esc(item.student_b.post)}</div>
           <div style="font-size:12.8px;color:var(--muted);margin-top:8px">${esc(item.prompt_ko)}</div>
         </div>
         <div class="card">
@@ -4474,13 +4478,13 @@
         </div>
         <div class="callout amber">
           <div class="callout-head">Band 4.5 → 5.5 업그레이드 분석</div>
-          ${item.upgrade_analysis_ko.map((u) => `<div>▸ ${esc(u)}</div>`).join("")}
+          ${item.upgrade_analysis_ko.map((u) => `<div>· ${esc(u)}</div>`).join("")}
         </div>
       </div>
     `;
 
     body.querySelector("#wAdSel").onchange = (e) => { UI.writingIdx.disc = parseInt(e.target.value, 10); renderWriting(el); };
-    body.querySelector("#adStartTimer").onclick = () => startCountdown(body.querySelector("#adTimer"), item.time_limit_min * 60, () => toast("10분 토론 작성 시간이 종료되었습니다!"));
+    body.querySelector("#adStartTimer").onclick = () => startCountdown(body.querySelector("#adTimer"), item.time_limit_min * 60, () => toast("10분 토론 작성 시간이 종료되었습니다."));
     body.querySelector("#adBody").oninput = () => {
       const b = body.querySelector("#adBody").value;
       STATE.drafts[item.id] = { body: b, updatedAt: new Date().toISOString() };
@@ -4494,7 +4498,7 @@
     };
     body.querySelector("#adCopyAi").onclick = () => {
       const d = STATE.drafts[item.id] || { body: "" };
-      copyText(`[TOEFL 2026 Academic Discussion 첨삭 요청]\n주제: ${item.title}\nProfessor: ${item.professor.prompt}\n\n[내 답안]\n${d.body}\n\n2026 신형 1-6 밴드 기준으로 채점 + 논리/어휘/문법 교정 + Band 5.5 수정본을 알려주세요.`, "AI 첨삭용 프롬프트가 복사되었습니다!");
+      copyText(`[TOEFL 2026 Academic Discussion 첨삭 요청]\n주제: ${item.title}\nProfessor: ${item.professor.prompt}\n\n[내 답안]\n${d.body}\n\n2026 신형 1-6 밴드 기준으로 채점 + 논리/어휘/문법 교정 + Band 5.5 수정본을 알려주세요.`, "AI 첨삭용 프롬프트가 복사되었습니다.");
     };
   }
 
@@ -4569,7 +4573,7 @@
         while (keep < placed[idx].length && keep < bs.correct_order.length && bs.chunks[placed[idx][keep]].toLowerCase() === bs.correct_order[keep].toLowerCase()) {
           keep++;
         }
-        if (keep >= bs.correct_order.length) { toast("이미 모든 조각이 올바른 순서입니다! 정답 확인을 눌러 보세요."); return; }
+        if (keep >= bs.correct_order.length) { toast("이미 모든 조각이 올바른 순서입니다. 정답 확인을 눌러 보세요."); return; }
         const kept = placed[idx].slice(0, keep);
         const targetText = bs.correct_order[keep].toLowerCase();
         const nextCi = bs.chunks.findIndex((c, ci) => !kept.includes(ci) && c.toLowerCase() === targetText);
@@ -4588,7 +4592,7 @@
         const ok = userOrder.join(" ").trim().toLowerCase() === bs.correct_order.join(" ").trim().toLowerCase();
         const fb = container.querySelector(`#bsFb_${idx}`);
         fb.innerHTML = `<div class="callout ${ok ? "teal" : "amber"}">
-          <strong>${ok ? "✓ 완벽합니다!" : "✗ 순서가 다릅니다."}</strong><br>
+          <strong>${ok ? `${svgIcon("check", 14)} 완벽합니다` : `${svgIcon("x", 14)} 순서가 다릅니다`}</strong><br>
           정답: <strong>${esc(bs.full_sentence)}</strong><br>
           <span style="font-size:12.8px">${esc(bs.translation_ko)} — ${esc(bs.explanation_ko)}</span>
         </div>`;
@@ -4662,8 +4666,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
               <div><span class="badge teal">#${s.num} · ${esc(s.level)}</span> <span class="badge">${s.word_count} words</span></div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn-teal btn-sm" data-lr-sim="${i}">▶ 듣고 바로 녹음(10초)</button>
-                <button class="btn-secondary btn-sm" data-lr-play="${i}">🔊 듣기만</button>
+                <button class="btn-teal btn-sm" data-lr-sim="${i}">${svgIcon("play", 13)} 듣고 바로 녹음(10초)</button>
+                <button class="btn-secondary btn-sm" data-lr-play="${i}">${svgIcon("sound", 14)} 듣기만</button>
                 <button class="btn-ghost btn-sm" data-lr-tog="${i}">문장·청크 보기</button>
               </div>
             </div>
@@ -4698,7 +4702,7 @@
           const s = setObj.sentences[i];
           const st = body.querySelector(`#lrRecStatus_${i}`);
           const wrap = body.querySelector(`#lrAudioWrap_${i}`);
-          st.innerHTML = `🔊 원어민 문장 재생 중… 끝나면 비프음 후 자동 녹음됩니다.`;
+          st.innerHTML = `${svgIcon("sound", 14)} 원어민 문장 재생 중… 끝나면 비프음 후 자동 녹음됩니다`;
           AudioEngine.speak(s.text, {
             audioId: `s_lr_${lrSetPad}_${String(i + 1).padStart(2, "0")}`,
             onend: () => {
@@ -4709,11 +4713,11 @@
                   const sb = body.querySelector(`#stopLr_${i}`);
                   if (sb) sb.onclick = () => MicRecorder.stop();
                 }, (url) => {
-                  st.innerHTML = `✓ 녹음 완료! 원문과 내 녹음을 비교해 보세요.`;
+                  st.innerHTML = `${svgIcon("check", 14)} 녹음 완료 · 원문과 내 녹음을 비교해 보세요`;
                   wrap.innerHTML = `<audio controls src="${url}" style="width:100%;height:38px;margin-top:4px"></audio>`;
                   body.querySelector(`#lrText_${i}`).style.display = "block";
                 }, (msg) => {
-                  st.innerHTML = `<span style="color:var(--danger,#dc2626)">${esc(msg)}</span>`;
+                  st.innerHTML = `<span style="color:var(--danger)">${esc(msg)}</span>`;
                 });
               }, 260);
             },
@@ -4731,7 +4735,7 @@
         <select id="sTiSel" style="flex:1;max-width:460px">
           ${list.map((x, i) => `<option value="${i}" ${i === UI.speakingIdx.ti ? "selected" : ""}>Interview ${String(i + 1).padStart(2, "0")} · ${esc(x.theme)} (${esc(x.theme_ko)})</option>`).join("")}
         </select>
-        <button class="btn-secondary btn-sm" id="tiIntroPlay">🔊 인터뷰 도입 듣기</button>
+        <button class="btn-secondary btn-sm" id="tiIntroPlay">${svgIcon("sound", 14)} 인터뷰 도입 듣기</button>
       </div>
       <div class="callout teal"><div class="callout-head">Interviewer Intro</div>${esc(setObj.researcher_intro)}</div>
       ${setObj.questions.map((q, i) => `
@@ -4739,7 +4743,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
             <span class="badge teal">Q${q.num} · ${esc(q.difficulty)}</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button class="btn-primary btn-sm" data-ti-sim="${i}">▶ 질문 듣고 0초 즉답 녹음 (45초)</button>
+              <button class="btn-primary btn-sm" data-ti-sim="${i}">${svgIcon("play", 13)} 질문 듣고 0초 즉답 녹음 (45초)</button>
               <button class="btn-secondary btn-sm" data-ti-model="${i}">모범 스크립트 보기</button>
             </div>
           </div>
@@ -4751,12 +4755,12 @@
           <div id="tiModel_${i}" style="display:none;margin-top:12px">
             <div class="grid-2">
               <div class="callout">
-                <div class="callout-head">Band 4.5 모범 스크립트 (${q.model_band45.word_count}w) <button class="btn-ghost btn-sm" data-say-ti="${esc(q.model_band45.script)}">🔊</button></div>
+                <div class="callout-head">Band 4.5 모범 스크립트 (${q.model_band45.word_count}w) <button class="btn-ghost btn-sm" data-say-ti="${esc(q.model_band45.script)}" aria-label="음성 듣기">${svgIcon("sound", 15)}</button></div>
                 <div>${esc(q.model_band45.script)}</div>
                 <div style="font-size:12.5px;color:var(--muted);margin-top:5px">${esc(q.model_band45.ko)}</div>
               </div>
               <div class="callout teal">
-                <div class="callout-head">Band 5.5 고득점 스크립트 (${q.model_band55.word_count}w) <button class="btn-ghost btn-sm" data-say-ti="${esc(q.model_band55.script)}">🔊</button></div>
+                <div class="callout-head">Band 5.5 고득점 스크립트 (${q.model_band55.word_count}w) <button class="btn-ghost btn-sm" data-say-ti="${esc(q.model_band55.script)}" aria-label="음성 듣기">${svgIcon("sound", 15)}</button></div>
                 <div>${esc(q.model_band55.script)}</div>
                 <div style="font-size:12.5px;color:var(--muted);margin-top:5px">${esc(q.model_band55.ko)}</div>
               </div>
@@ -4785,7 +4789,7 @@
         const q = setObj.questions[i];
         const st = body.querySelector(`#tiRecStatus_${i}`);
         const wrap = body.querySelector(`#tiAudioWrap_${i}`);
-        st.innerHTML = `🔊 인터뷰어 질문 재생 중… 준비시간 0초, 끝나자마자 비프음 후 45초 녹음이 시작됩니다.`;
+        st.innerHTML = `${svgIcon("sound", 14)} 인터뷰어 질문 재생 중… 준비시간 0초, 끝나자마자 비프음 후 45초 녹음이 시작됩니다`;
         AudioEngine.speak(q.prompt, {
           audioId: `s_ti_${tiSetPad}_q${String(i + 1).padStart(2, "0")}`,
           onend: () => {
@@ -4796,10 +4800,10 @@
                 const sb = body.querySelector(`#stopTi_${i}`);
                 if (sb) sb.onclick = () => MicRecorder.stop();
               }, (url) => {
-                st.innerHTML = `✓ 45초 녹음 완료! 내 녹음을 들으며 ① 결론이 첫 문장에 나왔는지 ② 구체 사례가 있었는지 ③ 3초 이상 멈추지 않았는지 점검하세요.`;
+                st.innerHTML = `${svgIcon("check", 14)} 45초 녹음 완료 · 내 녹음을 들으며 ① 결론이 첫 문장에 나왔는지 ② 구체 사례가 있었는지 ③ 3초 이상 멈추지 않았는지 점검하세요.`;
                 wrap.innerHTML = `<audio controls src="${url}" style="width:100%;height:38px;margin-top:6px"></audio>`;
               }, (msg) => {
-                st.innerHTML = `<span style="color:var(--danger,#dc2626)">${esc(msg)}</span>`;
+                st.innerHTML = `<span style="color:var(--danger)">${esc(msg)}</span>`;
               });
             }, 260);
           },
@@ -4843,22 +4847,22 @@
           <p style="margin-top:0">실제 시험과 동일하게 <strong>Reading(30분) → Listening(29분) → Writing(23분) → Speaking(8분)</strong> 순서로 진행하거나, 아래 카드에서 원하는 영역만 바로 선택해 응시할 수 있습니다. 리스닝·스피킹은 모두 <strong>원어민 스튜디오 음성(US·UK)</strong>으로 재생됩니다.</p>
           <div class="grid-2" style="margin:16px 0">
             <button class="mv-quick-tile" data-mjump="reading">
-              <span class="mv-tile-dot" style="background:#2563EB">1R</span>
+              <span class="mv-tile-dot" >1R</span>
               <strong>Section 1 · Reading (30분)</strong>
               <span>CTW 2세트 · 일상 2세트 · 학술 2세트</span>
             </button>
             <button class="mv-quick-tile" data-mjump="listening">
-              <span class="mv-tile-dot" style="background:#FF7A45">2L</span>
+              <span class="mv-tile-dot" >2L</span>
               <strong>Section 2 · Listening (29분)</strong>
               <span>응답 8 · 대화 2 · 공지 2 · 학술강의 2 (원어민 음성)</span>
             </button>
             <button class="mv-quick-tile" data-mjump="writing">
-              <span class="mv-tile-dot" style="background:#E8437F">3W</span>
+              <span class="mv-tile-dot" >3W</span>
               <strong>Section 3 · Writing (23분)</strong>
               <span>문장배열 10문항 · 이메일 1 · 학술토론 1</span>
             </button>
             <button class="mv-quick-tile" data-mjump="speaking">
-              <span class="mv-tile-dot" style="background:#34B36B">4S</span>
+              <span class="mv-tile-dot" >4S</span>
               <strong>Section 4 · Speaking (8분)</strong>
               <span>따라 말하기 7문항 · 0초 즉답 인터뷰 4문항</span>
             </button>
@@ -4921,7 +4925,7 @@
           </div>
         `).join("")}
       `;
-      body.querySelector("#mRTimerBtn").onclick = () => startCountdown(body.querySelector("#mRTimer"), 1800, () => toast("Reading 30분 종료!"));
+      body.querySelector("#mRTimerBtn").onclick = () => startCountdown(body.querySelector("#mRTimer"), 1800, () => toast("Reading 30분 종료."));
       body.querySelector("#mRNext").onclick = () => { UI.mockSec = "listening"; renderMock(el); };
       body.querySelectorAll("[data-mctw]").forEach((inp) => {
         inp.oninput = () => { UI.mockAns.ctw[inp.dataset.mctw] = inp.value; };
@@ -4944,7 +4948,7 @@
             <div class="mcq-card">
               <div style="display:flex;justify-content:space-between;margin-bottom:8px">
                 <strong>Q${i + 1}. (${esc(it.context)})</strong>
-                <button class="btn-teal btn-sm" data-ml-cr="${i}">▶ 질문 듣기</button>
+                <button class="btn-teal btn-sm" data-ml-cr="${i}">${svgIcon("play", 13)} 질문 듣기</button>
               </div>
               ${it.options.map((o, oi) => `<button class="mcq-opt ${UI.mockAns.mcq[it.id] === oi ? "selected" : ""}" data-mmcq="${esc(it.id)}" data-mo="${oi}"><strong>(${OPT_LABELS[oi]})</strong><span>${esc(o)}</span></button>`).join("")}
             </div>
@@ -4952,24 +4956,24 @@
         </div>
         ${ml.conversations.map((cv, i) => `
           <div class="card">
-            <h3 class="card-title">Conversation ${i + 1} · ${esc(cv.title)} <button class="btn-teal btn-sm" data-ml-cv="${i}">▶ 대화 재생</button></h3>
+            <h3 class="card-title">Conversation ${i + 1} · ${esc(cv.title)} <button class="btn-teal btn-sm" data-ml-cv="${i}">${svgIcon("play", 13)} 대화 재생</button></h3>
             ${renderMockMcqsHtml(cv.questions)}
           </div>
         `).join("")}
         ${ml.announcements.map((an, i) => `
           <div class="card">
-            <h3 class="card-title">Announcement ${i + 1} · ${esc(an.title)} <button class="btn-teal btn-sm" data-ml-an="${i}">▶ 공지 재생</button></h3>
+            <h3 class="card-title">Announcement ${i + 1} · ${esc(an.title)} <button class="btn-teal btn-sm" data-ml-an="${i}">${svgIcon("play", 13)} 공지 재생</button></h3>
             ${renderMockMcqsHtml(an.questions)}
           </div>
         `).join("")}
         ${ml.academic_talks.map((at, i) => `
           <div class="card">
-            <h3 class="card-title">Academic Talk ${i + 1} · ${esc(at.title)} <button class="btn-teal btn-sm" data-ml-at="${i}">▶ 강의 재생</button></h3>
+            <h3 class="card-title">Academic Talk ${i + 1} · ${esc(at.title)} <button class="btn-teal btn-sm" data-ml-at="${i}">${svgIcon("play", 13)} 강의 재생</button></h3>
             ${renderMockMcqsHtml(at.questions)}
           </div>
         `).join("")}
       `;
-      body.querySelector("#mLTimerBtn").onclick = () => startCountdown(body.querySelector("#mLTimer"), 1740, () => toast("Listening 29분 종료!"));
+      body.querySelector("#mLTimerBtn").onclick = () => startCountdown(body.querySelector("#mLTimer"), 1740, () => toast("Listening 29분 종료."));
       body.querySelector("#mLNext").onclick = () => { UI.mockSec = "writing"; renderMock(el); };
       body.querySelectorAll("[data-ml-cr]").forEach((b) => {
         b.onclick = () => {
@@ -5037,7 +5041,7 @@
           </div>
         `).join("")}
       `;
-      body.querySelector("#mWTimerBtn").onclick = () => startCountdown(body.querySelector("#mWTimer"), 1380, () => toast("Writing 23분 종료!"));
+      body.querySelector("#mWTimerBtn").onclick = () => startCountdown(body.querySelector("#mWTimer"), 1380, () => toast("Writing 23분 종료."));
       body.querySelector("#mWNext").onclick = () => { UI.mockSec = "speaking"; renderMock(el); };
       renderBuildSentenceList(body.querySelector("#mBsList"), mw.build_sentence);
       const emTa = body.querySelector("#mockEmBody");
@@ -5062,7 +5066,7 @@
           ${lr.sentences.map((s, i) => `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px">
               <span><strong>#${s.num}</strong> (${s.word_count} words)</span>
-              <button class="btn-teal btn-sm" data-ms-lr="${i}">▶ 듣고 녹음(10초)</button>
+              <button class="btn-teal btn-sm" data-ms-lr="${i}">${svgIcon("play", 13)} 듣고 녹음(10초)</button>
             </div>
             <div id="msLrOut_${i}"></div>
           `).join("")}
@@ -5073,14 +5077,14 @@
             <div style="padding:10px 0;border-bottom:1px solid var(--border)">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <strong>Q${q.num}. ${esc(q.prompt)}</strong>
-                <button class="btn-primary btn-sm" data-ms-ti="${i}">▶ 0초 즉답 녹음(45초)</button>
+                <button class="btn-primary btn-sm" data-ms-ti="${i}">${svgIcon("play", 13)} 0초 즉답 녹음(45초)</button>
               </div>
               <div id="msTiOut_${i}" style="margin-top:6px"></div>
             </div>
           `).join("")}
         </div>
       `;
-      body.querySelector("#mSTimerBtn").onclick = () => startCountdown(body.querySelector("#mSTimer"), 480, () => toast("Speaking 8분 종료!"));
+      body.querySelector("#mSTimerBtn").onclick = () => startCountdown(body.querySelector("#mSTimer"), 480, () => toast("Speaking 8분 종료."));
       body.querySelector("#mSFinish").onclick = () => { UI.mockSec = "result"; renderMock(el); };
       body.querySelectorAll("[data-ms-lr]").forEach((b) => {
         b.onclick = () => {
@@ -5097,7 +5101,7 @@
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio><div style="font-size:12.5px;color:var(--teal)">원문: ${esc(lr.sentences[i].text)}</div>`;
               }, (msg) => {
-                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
+                out.innerHTML = `<small style="color:var(--danger)">${esc(msg)}</small>`;
               });
             },
           });
@@ -5118,7 +5122,7 @@
               }, (url) => {
                 out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio>`;
               }, (msg) => {
-                out.innerHTML = `<small style="color:var(--danger,#dc2626)">${esc(msg)}</small>`;
+                out.innerHTML = `<small style="color:var(--danger)">${esc(msg)}</small>`;
               });
             },
           });
@@ -5175,7 +5179,7 @@
     body.querySelector("#saveMockBtn").onclick = () => {
       STATE.mockHistory.unshift({ date: todayKey(), rPct, rBand, lPct, lBand, wPct, estBand: est.band, estLegacy: est.legacy });
       saveState();
-      toast("모의고사 성적이 기록되었습니다!");
+      toast("모의고사 성적이 기록되었습니다.");
       UI.mockSec = "overview";
       renderMock(el);
     };
@@ -5224,9 +5228,9 @@
           <h3 class="card-title">틀린 단어 <span class="badge danger">${misWords.length}</span></h3>
           ${misWords.length ? misWords.map((w) => `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:10px">
-              <div><strong style="color:var(--mv-emerald)">${esc(w.word)}</strong> <span class="badge" style="margin-left:4px">Day ${w.day}</span><div style="font-size:0.86rem;color:var(--muted)">${esc(w.meaning_ko)}</div></div>
+              <div><strong >${esc(w.word)}</strong> <span class="badge" style="margin-left:4px">Day ${w.day}</span><div style="font-size:0.86rem;color:var(--muted)">${esc(w.meaning_ko)}</div></div>
               <div style="display:flex;gap:5px">
-                <button class="btn-ghost btn-sm" data-mis-say="${esc(w.example_conv || w.word)}">🔊</button>
+                <button class="btn-ghost btn-sm" data-mis-say="${esc(w.example_conv || w.word)}" aria-label="음성 듣기">${svgIcon("sound", 15)}</button>
                 <button class="btn-secondary btn-sm" data-clr-vw="${w.id}">해결됨</button>
               </div>
             </div>
@@ -5242,12 +5246,12 @@
             <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:10px">
               <div><strong style="color:var(--mv-violet)">${esc(w.word)}</strong> <span class="badge teal" style="margin-left:4px">Day ${w.day}</span><div style="font-size:0.86rem;color:var(--muted)">${esc(w.meaning_ko)}</div></div>
               <div style="display:flex;gap:5px">
-                <button class="btn-ghost btn-sm" data-mis-say="${esc(w.example_conv || w.word)}">🔊</button>
+                <button class="btn-ghost btn-sm" data-mis-say="${esc(w.example_conv || w.word)}" aria-label="음성 듣기">${svgIcon("sound", 15)}</button>
                 <button class="btn-ghost btn-sm" data-clr-bm="${w.id}">해제</button>
               </div>
             </div>
           `).join("") : `
-            <p style="color:var(--muted);margin-bottom:12px">하트(♡)를 눌러 저장한 핵심 단어가 이곳에 모입니다.</p>
+            <p style="color:var(--muted);margin-bottom:12px">북마크를 눌러 저장한 핵심 단어가 이곳에 모입니다.</p>
             <button class="btn-secondary btn-sm" id="goListFromBm">단어장 둘러보기 →</button>
           `}
         </div>
