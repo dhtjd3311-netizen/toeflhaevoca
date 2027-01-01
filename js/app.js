@@ -3629,6 +3629,7 @@
             <!-- Lower English Blank Zone -->
             <div class="mv-card-bottom">
               <div class="mv-en-prompt ${isAcad ? "acad" : ""}">${enBlankHtml}</div>
+              <div class="mv-tap-tip">예문 속 다른 영단어를 누르면 바로 사전 학습·내 단어장 저장</div>
 
               ${!isGraded ? `
                 <div class="thv-hint-strip" role="group" aria-label="힌트 도구">
@@ -6216,6 +6217,12 @@
       meaning_ko: c.meaning_ko || "",
       example_en: c.example_en || "",
       example_ko: c.example_ko || "",
+      context_en: c.context_en || c.example_en || "",
+      dictSenses: Array.isArray(c.dictSenses) ? c.dictSenses : [],
+      examples: Array.isArray(c.examples) ? c.examples : [],
+      synonyms: Array.isArray(c.synonyms) ? c.synonyms : [],
+      antonyms: Array.isArray(c.antonyms) ? c.antonyms : [],
+      core_image_ko: c.core_image_ko || "",
       source: c.source || "문제에서 추가",
       addedAt: c.addedAt || 0,
       quizWord: customToQuizWord(c),
@@ -6270,9 +6277,83 @@
     return (STATE.customVocab || []).find((c) => c.word && c.word.toLowerCase() === clean) || null;
   }
 
+  function renderDictSensesHtml(senses, synonyms, antonyms) {
+    const groups = Array.isArray(senses) ? senses : [];
+    const synHtml = (Array.isArray(synonyms) && synonyms.length)
+      ? `<div style="font-size:0.8rem;color:var(--mv-emerald);margin-top:8px;font-weight:600">유의어: ${esc(synonyms.join(" · "))}</div>`
+      : "";
+    const antHtml = (Array.isArray(antonyms) && antonyms.length)
+      ? `<div style="font-size:0.8rem;color:var(--danger);margin-top:4px;font-weight:600">반의어: ${esc(antonyms.join(" · "))}</div>`
+      : "";
+    if (!groups.length) return synHtml + antHtml;
+    const html = groups.map((g) => {
+      const posLabel = g.pos_ko || g.pos || "뜻";
+      const terms = Array.isArray(g.ko_terms) && g.ko_terms.length ? g.ko_terms.join(", ") : "";
+      const defs = Array.isArray(g.defs) ? g.defs : [];
+      return `
+        <div class="ws-sense-group">
+          <div class="ws-sense-head">
+            <span class="badge teal">${esc(posLabel)}</span>
+            ${terms ? `<span class="ws-sense-terms">${esc(terms)}</span>` : ""}
+          </div>
+          ${defs.length ? `
+            <ol class="ws-def-list">
+              ${defs.map((d) => `
+                <li class="ws-def-item">
+                  ${d.ko ? `<div class="ws-def-ko">${esc(d.ko)}</div>` : ""}
+                  ${d.en ? `<div class="ws-def-en">${esc(d.en)}</div>` : ""}
+                  ${d.example ? `<div class="ws-def-ex">예: ${esc(d.example)}</div>` : ""}
+                </li>
+              `).join("")}
+            </ol>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+    return html + synHtml + antHtml;
+  }
+
   async function lookupWordExternal(word) {
-    const out = { ipa: "", pos: "", def_en: "", example_en: "", synonyms: [], meaning_ko: "" };
+    const out = {
+      baseWord: word.toLowerCase(),
+      ipa: "",
+      pos: "",
+      def_en: "",
+      example_en: "",
+      examples: [],
+      synonyms: [],
+      antonyms: [],
+      meaning_ko: "",
+      dictSenses: [],
+    };
     const safe = encodeURIComponent(word.toLowerCase());
+    // 1st priority: Cloudflare Worker rich dictionary endpoint (/api/dict)
+    try {
+      const r = await fetch(`${CLOUD_API_BASE}/api/dict?word=${safe}`);
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.ok) {
+          out.baseWord = j.baseWord || out.baseWord;
+          out.ipa = j.ipa || "";
+          out.pos = j.pos || "";
+          out.meaning_ko = j.meaning_ko || "";
+          out.dictSenses = Array.isArray(j.dictSenses) ? j.dictSenses : [];
+          out.synonyms = Array.isArray(j.synonyms) ? j.synonyms : [];
+          out.antonyms = Array.isArray(j.antonyms) ? j.antonyms : [];
+          out.examples = Array.isArray(j.examples) ? j.examples : [];
+          const d0 = out.dictSenses[0] && out.dictSenses[0].defs && out.dictSenses[0].defs[0];
+          if (d0) {
+            out.def_en = d0.en || "";
+            out.example_en = d0.example || out.examples[0] || "";
+          } else if (out.examples[0]) {
+            out.example_en = out.examples[0];
+          }
+          if (out.meaning_ko || out.dictSenses.length) return out;
+        }
+      }
+    } catch {}
+
+    // Fallback: direct dictionaryapi.dev + MyMemory
     await Promise.allSettled([
       fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${safe}`)
         .then((r) => (r.ok ? r.json() : null))
@@ -6280,20 +6361,29 @@
           if (!Array.isArray(arr) || !arr[0]) return;
           const entry = arr[0];
           out.ipa = entry.phonetic || (entry.phonetics || []).find((p) => p.text)?.text || "";
-          const m0 = (entry.meanings || [])[0];
-          if (m0) {
-            out.pos = m0.partOfSpeech || "";
-            const d0 = (m0.definitions || [])[0];
-            if (d0) {
-              out.def_en = d0.definition || "";
-              out.example_en = d0.example || "";
+          const senses = [];
+          const syns = [];
+          const ants = [];
+          const exs = [];
+          for (const m of (entry.meanings || []).slice(0, 4)) {
+            const defs = [];
+            for (const d of (m.definitions || []).slice(0, 3)) {
+              if (d.definition) defs.push({ en: d.definition, ko: "", example: d.example || "" });
+              if (d.example && !exs.includes(d.example)) exs.push(d.example);
+              for (const s of (d.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
+              for (const a of (d.antonyms || [])) if (a && !ants.includes(a)) ants.push(a);
             }
-            const syns = [];
-            for (const m of (entry.meanings || [])) {
-              for (const s of (m.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
-            }
-            out.synonyms = syns.slice(0, 5);
+            for (const s of (m.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
+            for (const a of (m.antonyms || [])) if (a && !ants.includes(a)) ants.push(a);
+            if (defs.length) senses.push({ pos: m.partOfSpeech || "", pos_ko: m.partOfSpeech || "", ko_terms: [], defs });
           }
+          out.dictSenses = senses;
+          out.pos = senses[0] ? senses[0].pos : "";
+          out.def_en = senses[0] && senses[0].defs[0] ? senses[0].defs[0].en : "";
+          out.example_en = exs[0] || "";
+          out.examples = exs.slice(0, 5);
+          out.synonyms = syns.slice(0, 8);
+          out.antonyms = ants.slice(0, 6);
         }),
       fetch(`https://api.mymemory.translated.net/get?q=${safe}&langpair=en|ko`)
         .then((r) => (r.ok ? r.json() : null))
@@ -6387,8 +6477,9 @@
         if (!isOptionBtn && !e.altKey) return;
       }
 
-      // Skip ungraded MalhaeVoca blank quiz card prompt so we don't spoil answers
-      if (e.target.closest(".mv-en-prompt") && !e.target.closest(".mv-card.is-correct, .mv-card.is-wrong")) return;
+      // Allow clicking ANY English word in daily-life/academic sentences (even in MalhaeVoca quiz!)
+      // Only skip the ungraded blank box itself so its tap-for-hint behavior stays intact.
+      if (e.target.closest(".mv-blank-box") && !e.target.closest(".mv-card.is-correct, .mv-card.is-wrong")) return;
 
       const hit = extractWordAndSentenceAtPoint(e);
       if (!hit) return;
@@ -6417,8 +6508,13 @@
       core: master ? (master.core_image_ko || master.nuance_ko || "") : (custom ? (custom.core_image_ko || "") : ""),
       example_en: contextSentence || (master ? (master.example_conv || master.example_en) : (custom ? custom.example_en : "")),
       example_ko: master ? (master.example_conv_ko || master.example_ko) : (custom ? custom.example_ko : ""),
+      context_en: contextSentence || (custom ? (custom.context_en || "") : ""),
+      dictSenses: custom && Array.isArray(custom.dictSenses) ? custom.dictSenses : [],
+      examples: custom && Array.isArray(custom.examples) ? custom.examples : [],
       synonyms: master ? (master.synonyms || []) : (custom ? (custom.synonyms || []) : []),
+      antonyms: custom && Array.isArray(custom.antonyms) ? custom.antonyms : [],
     };
+    let masterDictLoaded = false;
 
     const close = () => {
       modal.classList.remove("open");
@@ -6446,18 +6542,32 @@
           </div>
 
           <div class="ws-section">
-            <div class="ws-section-label">핵심 뜻 ${loadingExt ? "(사전 검색 중…)" : ""}</div>
+            <div class="ws-section-label">핵심 뜻 ${loadingExt ? "(사전 전체 의미 불러오는 중…)" : ""}</div>
             ${master
               ? `<div style="font-size:1rem;font-weight:700">${esc(meta.meaning_ko)}</div>`
               : `<input type="text" class="ws-meaning-inp" id="wsMeaningInp" placeholder="${loadingExt ? "한글 뜻을 불러오는 중…" : "한글 뜻을 직접 입력하거나 수정하세요"}" value="${esc(meta.meaning_ko)}" />`}
             ${meta.core ? `<div style="font-size:0.84rem;color:var(--muted);margin-top:6px;line-height:1.5">${esc(meta.core)}</div>` : ""}
-            ${meta.synonyms && meta.synonyms.length ? `<div style="font-size:0.8rem;color:var(--mv-emerald);margin-top:6px;font-weight:600">동의어: ${esc(meta.synonyms.join(" · "))}</div>` : ""}
+            ${master && master.self_interp_ko ? `<div style="font-size:0.82rem;color:var(--mv-violet);margin-top:5px;font-weight:600">· 말하기: ${esc(master.self_interp_ko)}</div>` : ""}
+            ${master && master.collocations && master.collocations.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:5px">짝꿍 표현: ${esc(master.collocations.join(" · "))}</div>` : ""}
+            ${master && master.family && master.family.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:4px">파생어: ${esc(master.family.join(" · "))}</div>` : ""}
+            ${(!meta.dictSenses || !meta.dictSenses.length) && meta.synonyms && meta.synonyms.length ? `<div style="font-size:0.8rem;color:var(--mv-emerald);margin-top:6px;font-weight:600">동의어: ${esc(meta.synonyms.join(" · "))}</div>` : ""}
           </div>
+
+          ${meta.dictSenses && meta.dictSenses.length ? `
+            <div class="ws-section">
+              <div class="ws-section-label">사전 전체 의미 (품사별 뜻 · 영영 풀이 · 예문)</div>
+              ${renderDictSensesHtml(meta.dictSenses, meta.synonyms, meta.antonyms)}
+            </div>
+          ` : master && !loadingExt && !masterDictLoaded ? `
+            <div style="margin-top:10px;text-align:right">
+              <button type="button" class="btn-ghost btn-sm" id="wsLoadMoreDictBtn">사전 전체 뜻·예문 더 보기 ▾</button>
+            </div>
+          ` : ""}
 
           ${meta.example_en ? `
             <div class="ws-section">
               <div class="ws-section-label" style="display:flex;justify-content:space-between;align-items:center">
-                <span>문맥 예문</span>
+                <span>${meta.context_en ? "방금 본 문맥 예문" : "문맥 예문"}</span>
                 <button type="button" class="btn-ghost btn-sm" id="wsSpeakExBtn" style="padding:2px 6px">${svgIcon("sound", 13)} 예문 듣기</button>
               </div>
               <div style="font-family:var(--font-serif);font-size:0.96rem;line-height:1.55">${highlightWordsInText(meta.example_en, [meta.word, cleanWord])}</div>
@@ -6485,6 +6595,20 @@
       modal.querySelector("#wsSpeakBtn").onclick = () => AudioEngine.speak(meta.word);
       const exBtn = modal.querySelector("#wsSpeakExBtn");
       if (exBtn) exBtn.onclick = () => AudioEngine.speak(meta.example_en);
+      const loadMoreDictBtn = modal.querySelector("#wsLoadMoreDictBtn");
+      if (loadMoreDictBtn) {
+        loadMoreDictBtn.onclick = async () => {
+          masterDictLoaded = true;
+          renderSheet(true);
+          const ext = await lookupWordExternal(meta.word);
+          if (!modal.classList.contains("open")) return;
+          meta.dictSenses = ext.dictSenses || [];
+          if (ext.antonyms && ext.antonyms.length) meta.antonyms = ext.antonyms;
+          if (ext.synonyms && ext.synonyms.length) meta.synonyms = Array.from(new Set([...(meta.synonyms || []), ...ext.synonyms])).slice(0, 10);
+          if (ext.examples && ext.examples.length) meta.examples = ext.examples;
+          renderSheet(false);
+        };
+      }
 
       const mInp = modal.querySelector("#wsMeaningInp");
       if (mInp) {
@@ -6547,7 +6671,11 @@
               core_image_ko: meta.core,
               example_en: meta.example_en,
               example_ko: meta.example_ko,
-              synonyms: meta.synonyms,
+              context_en: meta.context_en,
+              dictSenses: meta.dictSenses || [],
+              examples: meta.examples || [],
+              synonyms: meta.synonyms || [],
+              antonyms: meta.antonyms || [],
               source: sourceLabel || "문제에서 추가",
               addedAt: Date.now(),
             });
@@ -6577,7 +6705,8 @@
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
 
-    if (!master && (!custom || !custom.meaning_ko)) {
+    const needsExtLoad = !master && (!custom || !custom.meaning_ko || !Array.isArray(custom.dictSenses) || !custom.dictSenses.length);
+    if (needsExtLoad) {
       renderSheet(true);
       lookupWordExternal(cleanWord).then((ext) => {
         if (!modal.classList.contains("open")) return;
@@ -6585,8 +6714,21 @@
         if (!meta.pos && ext.pos) meta.pos = ext.pos;
         if (!meta.core && ext.def_en) meta.core = ext.def_en;
         if (!meta.example_en && ext.example_en) meta.example_en = ext.example_en;
-        if ((!meta.synonyms || !meta.synonyms.length) && ext.synonyms.length) meta.synonyms = ext.synonyms;
-        if (!meta.meaning_ko && ext.meaning_ko) meta.meaning_ko = ext.meaning_ko;
+        if (ext.examples && ext.examples.length) meta.examples = ext.examples;
+        if (ext.dictSenses && ext.dictSenses.length) meta.dictSenses = ext.dictSenses;
+        if (ext.synonyms && ext.synonyms.length) meta.synonyms = Array.from(new Set([...(meta.synonyms || []), ...ext.synonyms])).slice(0, 8);
+        if (ext.antonyms && ext.antonyms.length) meta.antonyms = ext.antonyms;
+        if ((!meta.meaning_ko || meta.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) meta.meaning_ko = ext.meaning_ko;
+        if (custom) {
+          if (ext.ipa && !custom.ipa) custom.ipa = ext.ipa;
+          if (ext.pos && !custom.pos) custom.pos = ext.pos;
+          if (ext.dictSenses && ext.dictSenses.length) custom.dictSenses = ext.dictSenses;
+          if (ext.examples && ext.examples.length) custom.examples = ext.examples;
+          if (ext.synonyms && ext.synonyms.length) custom.synonyms = meta.synonyms;
+          if (ext.antonyms && ext.antonyms.length) custom.antonyms = ext.antonyms;
+          if ((!custom.meaning_ko || custom.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) custom.meaning_ko = ext.meaning_ko;
+          saveState();
+        }
         renderSheet(false);
       });
     } else {
@@ -6658,8 +6800,11 @@
         <div class="wb-list">
           ${filtered.map((it) => {
             const srs = normalizeSrsEntry(STATE.vocabSrs[it.id]);
+            const posSummary = Array.isArray(it.dictSenses) && it.dictSenses.length
+              ? it.dictSenses.slice(0, 3).map((g) => `<strong>[${esc(g.pos_ko || g.pos)}]</strong> ${esc((g.ko_terms || []).slice(0, 4).join(", ") || (g.defs && g.defs[0] && (g.defs[0].ko || g.defs[0].en)) || "")}`).join(" · ")
+              : "";
             return `
-              <div class="wb-item">
+              <div class="wb-item" data-wb-card="${esc(it.id)}">
                 <div class="wb-item-left">
                   <div class="wb-item-top">
                     <strong>${esc(it.word)}</strong>
@@ -6669,13 +6814,16 @@
                     ${srs.lv > 0 ? `<span class="badge amber">Lv.${srs.lv}</span>` : ""}
                   </div>
                   <div class="wb-item-meaning">${esc(it.meaning_ko || "(뜻 입력 필요)")}</div>
+                  ${posSummary ? `<div class="wb-summary-pos">${posSummary}</div>` : ""}
                   ${it.example_en ? `<div class="wb-item-ex">${esc(it.example_en)}</div>` : ""}
                 </div>
                 <div class="wb-item-actions">
                   <button type="button" class="btn-ghost btn-sm" data-wb-say="${esc(it.word)}" aria-label="발음 듣기">${svgIcon("sound", 15)}</button>
-                  <button type="button" class="btn-secondary btn-sm" data-wb-study="${esc(it.word)}" data-wb-src="${esc(it.source)}">학습</button>
+                  <button type="button" class="btn-secondary btn-sm" data-wb-detail="${esc(it.id)}" data-wb-kind="${it.kind}" data-wb-word="${esc(it.word)}">사전 상세</button>
+                  <button type="button" class="btn-ghost btn-sm" data-wb-study="${esc(it.word)}" data-wb-src="${esc(it.source)}">학습</button>
                   <button type="button" class="btn-ghost btn-sm" data-wb-del="${esc(it.id)}" data-wb-kind="${it.kind}">삭제</button>
                 </div>
+                <div class="wb-detail-box" id="wbDetail_${esc(it.id)}" style="display:none"></div>
               </div>
             `;
           }).join("")}
@@ -6748,7 +6896,10 @@
           core_image_ko: ext.def_en,
           example_en: ext.example_en,
           example_ko: "",
-          synonyms: ext.synonyms,
+          dictSenses: ext.dictSenses || [],
+          examples: ext.examples || [],
+          synonyms: ext.synonyms || [],
+          antonyms: ext.antonyms || [],
           source: "직접 추가",
           addedAt: Date.now(),
         });
@@ -6773,6 +6924,68 @@
     });
     el.querySelectorAll("[data-wb-study]").forEach((b) => {
       b.onclick = () => openWordStudySheet(b.dataset.wbStudy, "", b.dataset.wbSrc);
+    });
+    el.querySelectorAll("[data-wb-detail]").forEach((b) => {
+      b.onclick = async () => {
+        const id = b.dataset.wbDetail;
+        const kind = b.dataset.wbKind;
+        const word = b.dataset.wbWord;
+        const box = el.querySelector(`#wbDetail_${id}`);
+        if (!box) return;
+        if (box.style.display === "block") {
+          box.style.display = "none";
+          b.textContent = "사전 상세";
+          return;
+        }
+        box.style.display = "block";
+        b.textContent = "접기";
+        if (kind === "bookmark") {
+          const wObj = DATA.vocab.find((x) => x.id === id);
+          if (!wObj) return;
+          box.innerHTML = `
+            ${wObj.core_image_ko ? `<div><strong>V-원리 코어:</strong> ${esc(wObj.core_image_ko)}</div>` : ""}
+            ${wObj.nuance_ko ? `<div style="margin-top:4px"><strong>뉘앙스:</strong> ${esc(wObj.nuance_ko)}</div>` : ""}
+            ${wObj.example_conv ? `<div style="margin-top:6px"><strong>일상 예문:</strong> ${esc(wObj.example_conv)}<div style="color:var(--muted);font-size:0.8rem">${esc(wObj.example_conv_ko || "")}</div></div>` : ""}
+            ${wObj.example_acad ? `<div style="margin-top:6px"><strong>학술 예문:</strong> ${esc(wObj.example_acad)}<div style="color:var(--muted);font-size:0.8rem">${esc(wObj.example_acad_ko || "")}</div></div>` : ""}
+            ${wObj.synonyms?.length ? `<div style="margin-top:6px;color:var(--mv-emerald);font-weight:600">유의어: ${esc(wObj.synonyms.join(" · "))}</div>` : ""}
+            ${wObj.family?.length ? `<div style="margin-top:4px"><strong>파생어:</strong> ${esc(wObj.family.join(" · "))}</div>` : ""}
+            ${wObj.collocations?.length ? `<div style="margin-top:4px"><strong>짝꿍 표현:</strong> ${esc(wObj.collocations.join(" · "))}</div>` : ""}
+            <div style="margin-top:8px" id="wbBMExt_${esc(id)}"><button type="button" class="btn-ghost btn-sm" data-load-bmdict="${esc(word)}">사전 전체 뜻·예문 더 불러오기 ▾</button></div>
+          `;
+          const lb = box.querySelector("[data-load-bmdict]");
+          if (lb) {
+            lb.onclick = async () => {
+              const target = box.querySelector(`#wbBMExt_${id}`);
+              target.innerHTML = `<small style="color:var(--muted)">사전 전체 뜻을 불러오는 중…</small>`;
+              const ext = await lookupWordExternal(word);
+              target.innerHTML = renderDictSensesHtml(ext.dictSenses, ext.synonyms, ext.antonyms) || `<small style="color:var(--muted)">추가 사전 정보를 찾지 못했습니다.</small>`;
+            };
+          }
+          return;
+        }
+        // Custom word from passages/daily sentences
+        const cObj = (STATE.customVocab || []).find((x) => x.id === id);
+        if (!cObj) return;
+        const drawCustom = () => {
+          const ctxHtml = cObj.context_en ? `<div class="ws-sense-group"><div class="ws-section-label">원문 문맥 예문</div><div style="font-family:var(--font-serif)">${esc(cObj.context_en)}</div></div>` : "";
+          box.innerHTML = (renderDictSensesHtml(cObj.dictSenses, cObj.synonyms, cObj.antonyms) || `<div style="color:var(--muted)">저장된 상세 뜻이 없습니다.</div>`) + ctxHtml;
+        };
+        if (Array.isArray(cObj.dictSenses) && cObj.dictSenses.length) {
+          drawCustom();
+        } else {
+          box.innerHTML = `<small style="color:var(--muted)">사전 전체 뜻을 불러오는 중…</small>`;
+          const ext = await lookupWordExternal(cObj.word);
+          if (ext.ipa && !cObj.ipa) cObj.ipa = ext.ipa;
+          if (ext.pos && !cObj.pos) cObj.pos = ext.pos;
+          if (ext.dictSenses && ext.dictSenses.length) cObj.dictSenses = ext.dictSenses;
+          if (ext.examples && ext.examples.length) cObj.examples = ext.examples;
+          if (ext.synonyms && ext.synonyms.length) cObj.synonyms = Array.from(new Set([...(cObj.synonyms || []), ...ext.synonyms])).slice(0, 8);
+          if (ext.antonyms && ext.antonyms.length) cObj.antonyms = ext.antonyms;
+          if ((!cObj.meaning_ko || cObj.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) cObj.meaning_ko = ext.meaning_ko;
+          saveState();
+          drawCustom();
+        }
+      };
     });
     el.querySelectorAll("[data-wb-del]").forEach((b) => {
       b.onclick = () => {

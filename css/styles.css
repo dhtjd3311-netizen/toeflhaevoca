@@ -3926,6 +3926,84 @@ body.word-lookup-mode .mcq-opt {
   background: var(--border);
 }
 
+/* ---- 풍부한 사전 의미 & 단어장 상세 보기 ---- */
+.mv-tap-tip {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 8px;
+  text-align: center;
+}
+.ws-sense-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.ws-sense-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.ws-sense-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ws-sense-terms {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.ws-def-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+.ws-def-item {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+.ws-def-ko {
+  font-weight: 600;
+  color: var(--text);
+}
+.ws-def-en {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.ws-def-ex {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: var(--mv-sky-text, var(--mv-violet));
+  margin-top: 2px;
+}
+.wb-detail-box {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.wb-item {
+  flex-wrap: wrap;
+}
+.wb-summary-pos {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.wb-summary-pos strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 /* ---- 6대 공식 디자인 시스템 공통 마감 (M3 · Fluent 2 · IBM Carbon Productive) ---- */
 body {
   word-break: keep-all;
