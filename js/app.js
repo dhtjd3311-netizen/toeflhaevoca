@@ -39,8 +39,13 @@
       unitAnswers: {}, // { [unitKey]: { ... } } + __mock__
       savedSessions: {}, // { [sessionKey]: { queueIds, idx, ... } }
       resume: {}, // last tab/unit/mode position for seamless continue
+      customVocab: [], // user-added words clicked from passages/questions
+      updatedAt: 0, // cloud sync timestamp
     };
   }
+
+  const CLOUD_API_BASE = "https://toeflhaevoca-sync.dhtjd3311.workers.dev";
+  const AUTH_STORAGE_KEY = "toefl2026_cloud_auth_v1";
 
   function loadState() {
     try {
@@ -52,6 +57,8 @@
       merged.unitAnswers = (parsed && typeof parsed.unitAnswers === "object" && parsed.unitAnswers) ? parsed.unitAnswers : {};
       merged.savedSessions = (parsed && typeof parsed.savedSessions === "object" && parsed.savedSessions) ? parsed.savedSessions : {};
       merged.resume = (parsed && typeof parsed.resume === "object" && parsed.resume) ? parsed.resume : {};
+      merged.customVocab = Array.isArray(parsed && parsed.customVocab) ? parsed.customVocab : [];
+      merged.updatedAt = typeof (parsed && parsed.updatedAt) === "number" ? parsed.updatedAt : 0;
       return merged;
     } catch (e) {
       return defaultState();
@@ -59,11 +66,16 @@
   }
 
   let STATE = loadState();
+  let _suppressCloudPush = false;
   function saveState() {
+    if (!_suppressCloudPush) STATE.updatedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
     } catch (e) {}
     updateSidebarStats();
+    if (!_suppressCloudPush && typeof CloudSync !== "undefined" && CloudSync.isLoggedIn()) {
+      CloudSync.schedulePush();
+    }
   }
 
   let DATA = window.TOEFL_DATA || null;
@@ -98,6 +110,9 @@
     mvListening: false,
     mvAnimateEnter: false,
     justClearedMission: null,
+    wordLookupMode: false,
+    wbFilter: "all", // all | custom | bookmark | due
+    wbSearch: "",
     _activeRec: null,
     mvSession: null, // MalhaeVoca session queue + auto-retry + stats
     coverEn: false,
@@ -1084,6 +1099,9 @@
     const saved = STATE.savedSessions && STATE.savedSessions[key];
     if (saved && !saved.finished && Array.isArray(saved.queue) && saved.queue.length > 0 && saved.idx < saved.queue.length) {
       const byId = new Map((DATA.vocab || []).map((w) => [w.id, w]));
+      for (const cw of (STATE.customVocab || [])) {
+        if (cw && cw.id && !byId.has(cw.id)) byId.set(cw.id, customToQuizWord(cw));
+      }
       const restoredQueue = saved.queue
         .map((it) => (byId.has(it.id) ? { word: byId.get(it.id), isRetry: !!it.isRetry, retries: it.retries || 0 } : null))
         .filter(Boolean);
@@ -1356,21 +1374,24 @@
     const mastered = Object.values(STATE.vocabSrs).filter((x) => x.status === "mastered").length;
     const due = getDueVocab().length;
     const mistakes = STATE.vocabMistakes.length + Object.keys(STATE.questionMistakes).length;
+    const wbCount = getMyWordbookItems().length;
 
     const pctEl = document.getElementById("sideVocabPct");
     const barEl = document.getElementById("sideVocabBar");
     const dueEl = document.getElementById("duePill");
     const misEl = document.getElementById("mistakePill");
+    const wbEl = document.getElementById("wordbookPill");
     if (pctEl) pctEl.textContent = `${mastered} / ${DATA.vocab.length}`;
     if (barEl) barEl.style.width = `${Math.min(100, (mastered / DATA.vocab.length) * 100).toFixed(1)}%`;
     if (dueEl) dueEl.textContent = due;
     if (misEl) misEl.textContent = mistakes;
+    if (wbEl) wbEl.textContent = wbCount;
   }
 
   // --------------------------------------------------------------------------
   // Navigation & Theme
   // --------------------------------------------------------------------------
-  const LAB_TABS = ["reading", "listening", "writing", "speaking", "mock"];
+  const LAB_TABS = ["bridge", "reading", "listening", "writing", "speaking", "mock"];
 
   function setTab(tab) {
     AudioEngine.stop();
@@ -2122,6 +2143,7 @@
       case "dashboard": renderDashboard(main); break;
       case "bridge": renderBridge(main); break;
       case "vocab": renderVocab(main); break;
+      case "wordbook": renderWordbook(main); break;
       case "reading": renderReading(main); break;
       case "listening": renderListening(main); break;
       case "writing": renderWriting(main); break;
@@ -2492,9 +2514,9 @@
         <button class="thv-menu-item" id="mvMenuBm">
           <div class="thv-mi-left">
             <span class="thv-mi-icon">${svgIcon("heart", 16)}</span>
-            <div><strong>북마크한 단어</strong><small>하트를 눌러 모아 둔 핵심 어휘</small></div>
+            <div><strong>내 단어장 (문제 클릭 + 북마크)</strong><small>지문에서 눌러 담은 단어와 북마크를 모아 복습</small></div>
           </div>
-          <span class="thv-mi-right">${STATE.bookmarks.length}개 ${svgIcon("chevR", 14)}</span>
+          <span class="thv-mi-right">${getMyWordbookItems().length}개 ${svgIcon("chevR", 14)}</span>
         </button>
         <button class="thv-menu-item" id="mvMenuMis">
           <div class="thv-mi-left">
@@ -2667,11 +2689,7 @@
       else UI.vocabFilter = "due";
       UI.vocabMode = "malhae"; UI.mvIdx = 0; setTab("vocab");
     };
-    el.querySelector("#mvMenuBm").onclick = () => {
-      if (!STATE.bookmarks.length) { toast("북마크한 단어가 아직 없습니다. 학습 중 북마크를 눌러 보세요."); return; }
-      UI.mvSession = null;
-      UI.vocabFilter = "bookmarks"; UI.vocabMode = "malhae"; UI.mvIdx = 0; setTab("vocab");
-    };
+    el.querySelector("#mvMenuBm").onclick = () => setTab("wordbook");
     el.querySelector("#mvMenuMis").onclick = () => setTab("mistakes");
     el.querySelector("#mvMenuMapTog").onclick = () => { UI.homeShowMap = !UI.homeShowMap; renderDashboard(el); };
     el.querySelector("#mvMenuDiag").onclick = () => { UI.bridgeSub = "gallery"; setTab("bridge"); };
@@ -3048,6 +3066,7 @@
   function getFilteredVocab() {
     if (UI.vocabFilter === "quest15") return getQuestVocabSlice(UI.activeQuest?.day || STATE.questDay || 1).combined;
     if (UI.vocabFilter === "due") return getDueVocab();
+    if (UI.vocabFilter === "mywordbook") return getMyWordbookItems().map((it) => it.quizWord);
     if (UI.vocabFilter === "bookmarks") return DATA.vocab.filter((w) => STATE.bookmarks.includes(w.id));
     if (UI.vocabFilter === "mistakes") return DATA.vocab.filter((w) => STATE.vocabMistakes.includes(w.id));
     if (UI.vocabFilter === "search" && UI.vocabSearch.trim()) {
@@ -3082,6 +3101,7 @@
           <select id="vFilterSel">
             <option value="day" ${UI.vocabFilter === "day" ? "selected" : ""}>Day별 학습</option>
             <option value="due" ${UI.vocabFilter === "due" ? "selected" : ""}>오늘 SRS 복습 (${getDueVocab().length})</option>
+            <option value="mywordbook" ${UI.vocabFilter === "mywordbook" ? "selected" : ""}>내 단어장 (${getMyWordbookItems().length})</option>
             <option value="mistakes" ${UI.vocabFilter === "mistakes" ? "selected" : ""}>틀린 단어 (${STATE.vocabMistakes.length})</option>
             <option value="bookmarks" ${UI.vocabFilter === "bookmarks" ? "selected" : ""}>북마크 단어 (${STATE.bookmarks.length})</option>
           </select>
@@ -3556,7 +3576,7 @@
             <div class="mv-trophy" aria-hidden="true">${svgIcon("star", 20)}</div>
             <div class="mv-prog-wrap">
               <div class="mv-prog-meta">
-                <span>${UI.vocabFilter === "quest15" ? `토플해보카 Day ${UI.activeQuest?.day || STATE.questDay}` : UI.vocabFilter === "day" ? `Day ${String(UI.vocabDay).padStart(2, "0")}` : UI.vocabFilter === "due" ? "오늘 자동 복습" : UI.vocabFilter === "bookmarks" ? "북마크" : "오답 복습"}${sess.combo >= 2 ? ` <b class="thv-combo-pill">${svgIcon("flame", 11)} ${sess.combo}콤보</b>` : ""}</span>
+                <span>${UI.vocabFilter === "quest15" ? `토플해보카 Day ${UI.activeQuest?.day || STATE.questDay}` : UI.vocabFilter === "mywordbook" ? "내 단어장" : UI.vocabFilter === "day" ? `Day ${String(UI.vocabDay).padStart(2, "0")}` : UI.vocabFilter === "due" ? "오늘 자동 복습" : UI.vocabFilter === "bookmarks" ? "북마크" : "오답 복습"}${sess.combo >= 2 ? ` <b class="thv-combo-pill">${svgIcon("flame", 11)} ${sess.combo}콤보</b>` : ""}</span>
                 <span>${sess.idx + 1} / ${sess.queue.length}</span>
               </div>
               <div class="mv-prog-track"><div class="mv-prog-fill" style="width:${pct}%"></div></div>
@@ -6157,6 +6177,999 @@
     });
   }
 
+  // ==========================================================================
+  // 10. PERSONAL WORDBOOK, WORD-CLICK STUDY SHEET & CLOUD SYNC (D1)
+  // ==========================================================================
+  function customToQuizWord(c) {
+    const word = String(c.word || "").trim();
+    const safeEx = c.example_en && c.example_en.toLowerCase().includes(word.toLowerCase())
+      ? c.example_en
+      : `In this context, "${word}" is an important vocabulary word to remember.`;
+    const safeExKo = c.example_ko || (c.meaning_ko ? `이 문맥에서 '${c.meaning_ko}'의 뜻으로 쓰입니다.` : "문맥 속에서 의미를 확인해 보세요.");
+    return {
+      id: c.id,
+      word,
+      ipa: c.ipa || "",
+      pos: c.pos || "단어",
+      meaning_ko: c.meaning_ko || "(뜻 직접 입력)",
+      core_image_ko: c.core_image_ko || c.def_en || "",
+      example_conv: safeEx,
+      example_conv_ko: safeExKo,
+      example_acad: safeEx,
+      example_acad_ko: safeExKo,
+      example_en: safeEx,
+      example_ko: safeExKo,
+      synonyms: Array.isArray(c.synonyms) ? c.synonyms : [],
+      day: 0,
+      isCustom: true,
+      source: c.source || "지문 추가",
+    };
+  }
+
+  function getMyWordbookItems() {
+    const customItems = (STATE.customVocab || []).map((c) => ({
+      kind: "custom",
+      id: c.id,
+      word: c.word,
+      ipa: c.ipa || "",
+      pos: c.pos || "",
+      meaning_ko: c.meaning_ko || "",
+      example_en: c.example_en || "",
+      example_ko: c.example_ko || "",
+      source: c.source || "문제에서 추가",
+      addedAt: c.addedAt || 0,
+      quizWord: customToQuizWord(c),
+    }));
+    const bmItems = (DATA ? DATA.vocab : [])
+      .filter((w) => (STATE.bookmarks || []).includes(w.id))
+      .map((w) => ({
+        kind: "bookmark",
+        id: w.id,
+        word: w.word,
+        ipa: w.ipa || "",
+        pos: w.pos || "",
+        meaning_ko: w.meaning_ko || "",
+        example_en: w.example_conv || w.example_en || "",
+        example_ko: w.example_conv_ko || w.example_ko || "",
+        source: `토플 1,500 · Day ${w.day}`,
+        addedAt: 0,
+        quizWord: w,
+      }));
+    return [...customItems.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)), ...bmItems];
+  }
+
+  function findInMasterVocab(raw) {
+    if (!DATA || !Array.isArray(DATA.vocab)) return null;
+    const clean = String(raw || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, "");
+    if (clean.length < 2) return null;
+    const cands = [clean];
+    if (clean.endsWith("ies") && clean.length > 4) cands.push(clean.slice(0, -3) + "y");
+    if (clean.endsWith("ied") && clean.length > 4) cands.push(clean.slice(0, -3) + "y");
+    if (clean.endsWith("es") && clean.length > 3) cands.push(clean.slice(0, -2));
+    if (clean.endsWith("s") && !clean.endsWith("ss") && clean.length > 3) cands.push(clean.slice(0, -1));
+    if (clean.endsWith("ed") && clean.length > 4) {
+      cands.push(clean.slice(0, -2));
+      cands.push(clean.slice(0, -1));
+      if (clean.length > 5 && clean[clean.length - 3] === clean[clean.length - 4]) cands.push(clean.slice(0, -3));
+    }
+    if (clean.endsWith("ing") && clean.length > 5) {
+      cands.push(clean.slice(0, -3));
+      cands.push(clean.slice(0, -3) + "e");
+      if (clean.length > 6 && clean[clean.length - 4] === clean[clean.length - 5]) cands.push(clean.slice(0, -4));
+    }
+    if (clean.endsWith("ly") && clean.length > 4) cands.push(clean.slice(0, -2));
+    for (const c of cands) {
+      const hit = DATA.vocab.find((w) => w.word && w.word.toLowerCase() === c);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  function findInCustomVocab(raw) {
+    const clean = String(raw || "").trim().toLowerCase();
+    return (STATE.customVocab || []).find((c) => c.word && c.word.toLowerCase() === clean) || null;
+  }
+
+  async function lookupWordExternal(word) {
+    const out = { ipa: "", pos: "", def_en: "", example_en: "", synonyms: [], meaning_ko: "" };
+    const safe = encodeURIComponent(word.toLowerCase());
+    await Promise.allSettled([
+      fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${safe}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((arr) => {
+          if (!Array.isArray(arr) || !arr[0]) return;
+          const entry = arr[0];
+          out.ipa = entry.phonetic || (entry.phonetics || []).find((p) => p.text)?.text || "";
+          const m0 = (entry.meanings || [])[0];
+          if (m0) {
+            out.pos = m0.partOfSpeech || "";
+            const d0 = (m0.definitions || [])[0];
+            if (d0) {
+              out.def_en = d0.definition || "";
+              out.example_en = d0.example || "";
+            }
+            const syns = [];
+            for (const m of (entry.meanings || [])) {
+              for (const s of (m.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
+            }
+            out.synonyms = syns.slice(0, 5);
+          }
+        }),
+      fetch(`https://api.mymemory.translated.net/get?q=${safe}&langpair=en|ko`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          const txt = j && j.responseData && j.responseData.translatedText;
+          if (txt && !/MYMEMORY WARNING/i.test(txt)) out.meaning_ko = txt.trim();
+        }),
+    ]);
+    return out;
+  }
+
+  function extractWordAndSentenceAtPoint(e) {
+    let node = null;
+    let offset = 0;
+    if (document.caretRangeFromPoint) {
+      const range = document.caretRangeFromPoint(e.clientX, e.clientY);
+      if (range) { node = range.startContainer; offset = range.startOffset; }
+    } else if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(e.clientX, e.clientY);
+      if (pos) { node = pos.offsetNode; offset = pos.offset; }
+    }
+    if (!node || node.nodeType !== Node.TEXT_NODE) return null;
+    const text = node.textContent || "";
+    if (!text.trim()) return null;
+    let start = offset;
+    let end = offset;
+    const isWordCh = (ch) => /[A-Za-z'-]/.test(ch);
+    if (offset > 0 && !isWordCh(text[offset]) && isWordCh(text[offset - 1])) start = end = offset - 1;
+    if (!isWordCh(text[start] || "")) return null;
+    while (start > 0 && isWordCh(text[start - 1])) start--;
+    while (end < text.length && isWordCh(text[end])) end++;
+    const word = text.slice(start, end).replace(/^['-]+|['-]+$/g, "");
+    if (!/^[A-Za-z][A-Za-z'-]{1,28}$/.test(word)) return null;
+
+    // Extract surrounding sentence for context
+    const blockEl = node.parentElement && node.parentElement.closest("p, div, li, span.passage-text, button.mcq-opt");
+    const full = (blockEl && blockEl.textContent) || text;
+    const idx = full.indexOf(word);
+    let sentence = "";
+    if (idx >= 0) {
+      const before = full.slice(0, idx);
+      const after = full.slice(idx);
+      const sStart = Math.max(before.lastIndexOf(".") + 1, before.lastIndexOf("!") + 1, before.lastIndexOf("?") + 1, 0);
+      const endHits = [after.indexOf("."), after.indexOf("!"), after.indexOf("?")].filter((n) => n >= 0);
+      const sEnd = endHits.length ? idx + Math.min(...endHits) + 1 : Math.min(full.length, idx + 140);
+      sentence = full.slice(sStart, sEnd).replace(/^P\d+\s*/, "").replace(/\s+/g, " ").trim().slice(0, 220);
+    }
+    return { word, sentence };
+  }
+
+  function getCurrentSourceLabel() {
+    const map = {
+      bridge: `기초 ${UI.bridgeLessonIdx + 1}강`,
+      vocab: `어휘 Day ${UI.vocabDay}`,
+      reading: `Reading ${UI.readingSub.toUpperCase()}`,
+      listening: `Listening ${UI.listeningSub.toUpperCase()}`,
+      writing: `Writing ${UI.writingSub.toUpperCase()}`,
+      speaking: `Speaking ${UI.speakingSub.toUpperCase()}`,
+      mock: `모의고사 ${UI.mockSec}`,
+      mistakes: "오답노트",
+    };
+    return map[currentTab] || "학습 중";
+  }
+
+  function toggleWordLookupMode() {
+    UI.wordLookupMode = !UI.wordLookupMode;
+    document.body.classList.toggle("word-lookup-mode", UI.wordLookupMode);
+    const btn = document.getElementById("wordLookupModeBtn");
+    if (btn) btn.classList.toggle("active", UI.wordLookupMode);
+    toast(UI.wordLookupMode
+      ? "사전 모드 ON: 선택지 안 영단어도 클릭하면 바로 단어 학습 창이 열립니다."
+      : "사전 모드 OFF: 지문·해설·예문 영단어 클릭 시에만 단어 창이 열립니다.");
+  }
+
+  function bindWordTapDelegation() {
+    const main = document.getElementById("appMain");
+    if (!main || main.dataset.wordTapBound) return;
+    main.dataset.wordTapBound = "1";
+    main.addEventListener("click", (e) => {
+      if (e.target.closest("#wordStudyModal, input, textarea, select")) return;
+      const sel = window.getSelection && String(window.getSelection()).trim();
+      if (sel && sel.includes(" ")) return; // ignore dragging multi-word selection
+
+      const inInteractive = e.target.closest("button, a, [role='button'], label");
+      const isOptionBtn = e.target.closest(".mcq-opt");
+      const forceLookup = UI.wordLookupMode || e.altKey;
+
+      if (inInteractive) {
+        if (!(forceLookup && (isOptionBtn || inInteractive))) return;
+        // Never hijack top tabs / drawer / control buttons unless inside MCQ option or explicit Alt
+        if (!isOptionBtn && !e.altKey) return;
+      }
+
+      // Skip ungraded MalhaeVoca blank quiz card prompt so we don't spoil answers
+      if (e.target.closest(".mv-en-prompt") && !e.target.closest(".mv-card.is-correct, .mv-card.is-wrong")) return;
+
+      const hit = extractWordAndSentenceAtPoint(e);
+      if (!hit) return;
+      if (inInteractive && forceLookup) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      openWordStudySheet(hit.word, hit.sentence, getCurrentSourceLabel());
+    }, true);
+  }
+
+  function openWordStudySheet(rawWord, contextSentence = "", sourceLabel = "") {
+    const modal = document.getElementById("wordStudyModal");
+    if (!modal) return;
+    const cleanWord = String(rawWord || "").trim().replace(/^['"-]+|['"-]+$/g, "");
+    if (!cleanWord) return;
+
+    const master = findInMasterVocab(cleanWord);
+    const custom = !master ? findInCustomVocab(cleanWord) : null;
+    let isSaved = master ? STATE.bookmarks.includes(master.id) : !!custom;
+    let meta = {
+      word: master ? master.word : (custom ? custom.word : cleanWord),
+      ipa: master ? master.ipa : (custom ? custom.ipa : ""),
+      pos: master ? master.pos : (custom ? custom.pos : ""),
+      meaning_ko: master ? master.meaning_ko : (custom ? custom.meaning_ko : ""),
+      core: master ? (master.core_image_ko || master.nuance_ko || "") : (custom ? (custom.core_image_ko || "") : ""),
+      example_en: contextSentence || (master ? (master.example_conv || master.example_en) : (custom ? custom.example_en : "")),
+      example_ko: master ? (master.example_conv_ko || master.example_ko) : (custom ? custom.example_ko : ""),
+      synonyms: master ? (master.synonyms || []) : (custom ? (custom.synonyms || []) : []),
+    };
+
+    const close = () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    const renderSheet = (loadingExt = false) => {
+      const srsNorm = master ? normalizeSrsEntry(STATE.vocabSrs[master.id]) : (custom ? normalizeSrsEntry(STATE.vocabSrs[custom.id]) : null);
+      modal.innerHTML = `
+        <div class="ws-card" role="dialog" aria-label="단어 학습">
+          <div class="ws-head">
+            <div>
+              <div class="ws-word">${esc(meta.word)}</div>
+              <div class="ws-meta">
+                ${meta.ipa ? `<span class="ws-ipa">${esc(meta.ipa)}</span>` : ""}
+                ${meta.pos ? `<span class="badge teal">${esc(meta.pos)}</span>` : ""}
+                ${master ? `<span class="badge">토플 1,500 · Day ${master.day}</span>` : `<span class="ws-source-tag">${esc(sourceLabel || "외부 단어")}</span>`}
+                ${srsNorm && srsNorm.lv > 0 ? `<span class="badge amber">Lv.${srsNorm.lv}</span>` : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <button type="button" class="btn-secondary btn-sm" id="wsSpeakBtn" aria-label="발음 듣기">${svgIcon("sound", 15)}</button>
+              <button type="button" class="btn-icon" id="wsCloseBtn" aria-label="닫기">${svgIcon("x", 16)}</button>
+            </div>
+          </div>
+
+          <div class="ws-section">
+            <div class="ws-section-label">핵심 뜻 ${loadingExt ? "(사전 검색 중…)" : ""}</div>
+            ${master
+              ? `<div style="font-size:1rem;font-weight:700">${esc(meta.meaning_ko)}</div>`
+              : `<input type="text" class="ws-meaning-inp" id="wsMeaningInp" placeholder="${loadingExt ? "한글 뜻을 불러오는 중…" : "한글 뜻을 직접 입력하거나 수정하세요"}" value="${esc(meta.meaning_ko)}" />`}
+            ${meta.core ? `<div style="font-size:0.84rem;color:var(--muted);margin-top:6px;line-height:1.5">${esc(meta.core)}</div>` : ""}
+            ${meta.synonyms && meta.synonyms.length ? `<div style="font-size:0.8rem;color:var(--mv-emerald);margin-top:6px;font-weight:600">동의어: ${esc(meta.synonyms.join(" · "))}</div>` : ""}
+          </div>
+
+          ${meta.example_en ? `
+            <div class="ws-section">
+              <div class="ws-section-label" style="display:flex;justify-content:space-between;align-items:center">
+                <span>문맥 예문</span>
+                <button type="button" class="btn-ghost btn-sm" id="wsSpeakExBtn" style="padding:2px 6px">${svgIcon("sound", 13)} 예문 듣기</button>
+              </div>
+              <div style="font-family:var(--font-serif);font-size:0.96rem;line-height:1.55">${highlightWordsInText(meta.example_en, [meta.word, cleanWord])}</div>
+              ${meta.example_ko ? `<div style="font-size:0.82rem;color:var(--muted);margin-top:4px">${esc(meta.example_ko)}</div>` : ""}
+            </div>
+          ` : ""}
+
+          <div class="ws-section">
+            <div class="ws-section-label">미니 따라쓰기 퀴즈 (+5 XP)</div>
+            <div class="ws-mini-quiz">
+              <input type="text" id="wsQuizInp" placeholder="${esc(meta.word[0] + "·".repeat(Math.max(1, meta.word.length - 1)))} 직접 입력해 익히기" autocomplete="off" autocapitalize="none" spellcheck="false" />
+              <button type="button" class="btn-secondary btn-sm" id="wsQuizBtn">확인</button>
+            </div>
+            <div id="wsQuizFb" style="font-size:0.82rem;margin-top:6px"></div>
+          </div>
+
+          <div class="ws-actions">
+            <button type="button" class="${isSaved ? "btn-teal" : "btn-primary"}" id="wsSaveBtn">${isSaved ? `${svgIcon("check", 14)} 내 단어장에 저장됨` : "+ 내 단어장에 추가"}</button>
+            <button type="button" class="btn-secondary" id="wsGoWbBtn">내 단어장 열기 →</button>
+          </div>
+        </div>
+      `;
+
+      modal.querySelector("#wsCloseBtn").onclick = close;
+      modal.querySelector("#wsSpeakBtn").onclick = () => AudioEngine.speak(meta.word);
+      const exBtn = modal.querySelector("#wsSpeakExBtn");
+      if (exBtn) exBtn.onclick = () => AudioEngine.speak(meta.example_en);
+
+      const mInp = modal.querySelector("#wsMeaningInp");
+      if (mInp) {
+        mInp.oninput = () => {
+          meta.meaning_ko = mInp.value;
+          if (custom) {
+            custom.meaning_ko = mInp.value;
+            saveState();
+          }
+        };
+      }
+
+      const qInp = modal.querySelector("#wsQuizInp");
+      const qFb = modal.querySelector("#wsQuizFb");
+      const checkMini = () => {
+        const val = (qInp.value || "").trim().toLowerCase();
+        if (!val) return;
+        if (val === meta.word.toLowerCase() || val === cleanWord.toLowerCase()) {
+          touchStudyDate();
+          addXp(5);
+          playSfx("correct");
+          popXpFloat(5, "단어 익히기!", qInp);
+          saveState();
+          qFb.innerHTML = `<strong style="color:var(--mv-emerald)">${svgIcon("check", 13)} 완벽합니다! 직접 써서 기억이 선명해졌습니다.</strong>`;
+        } else {
+          playSfx("nearmiss");
+          qFb.innerHTML = `<span style="color:var(--amber)">다시 한 번: <strong>${esc(meta.word)}</strong></span>`;
+        }
+      };
+      modal.querySelector("#wsQuizBtn").onclick = checkMini;
+      qInp.onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); checkMini(); } };
+
+      modal.querySelector("#wsSaveBtn").onclick = () => {
+        if (master) {
+          if (!STATE.bookmarks.includes(master.id)) {
+            STATE.bookmarks.push(master.id);
+            isSaved = true;
+            touchStudyDate();
+            addXp(5);
+            playSfx("correct");
+            popXpFloat(5, "단어장 저장!");
+            toast(`'${master.word}'를 내 단어장에 담았습니다.`);
+          } else {
+            STATE.bookmarks = STATE.bookmarks.filter((id) => id !== master.id);
+            isSaved = false;
+            toast(`'${master.word}'를 내 단어장에서 뺐습니다.`);
+          }
+          saveState();
+        } else {
+          const ex = findInCustomVocab(meta.word);
+          if (!ex) {
+            const newId = `CV_${meta.word.toLowerCase().replace(/[^a-z0-9]/g, "_")}_${Date.now().toString(36)}`;
+            if (!STATE.customVocab) STATE.customVocab = [];
+            STATE.customVocab.unshift({
+              id: newId,
+              word: meta.word,
+              ipa: meta.ipa,
+              pos: meta.pos,
+              meaning_ko: (meta.meaning_ko || "").trim() || "(뜻 입력 필요)",
+              core_image_ko: meta.core,
+              example_en: meta.example_en,
+              example_ko: meta.example_ko,
+              synonyms: meta.synonyms,
+              source: sourceLabel || "문제에서 추가",
+              addedAt: Date.now(),
+            });
+            isSaved = true;
+            touchStudyDate();
+            addXp(5);
+            playSfx("correct");
+            popXpFloat(5, "단어장 저장!");
+            toast(`'${meta.word}'를 내 단어장에 추가했습니다.`);
+          } else {
+            STATE.customVocab = STATE.customVocab.filter((c) => c.id !== ex.id);
+            isSaved = false;
+            toast(`'${meta.word}'를 내 단어장에서 제거했습니다.`);
+          }
+          saveState();
+        }
+        renderSheet(false);
+      };
+
+      modal.querySelector("#wsGoWbBtn").onclick = () => {
+        close();
+        setTab("wordbook");
+      };
+    };
+
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+
+    if (!master && (!custom || !custom.meaning_ko)) {
+      renderSheet(true);
+      lookupWordExternal(cleanWord).then((ext) => {
+        if (!modal.classList.contains("open")) return;
+        if (!meta.ipa && ext.ipa) meta.ipa = ext.ipa;
+        if (!meta.pos && ext.pos) meta.pos = ext.pos;
+        if (!meta.core && ext.def_en) meta.core = ext.def_en;
+        if (!meta.example_en && ext.example_en) meta.example_en = ext.example_en;
+        if ((!meta.synonyms || !meta.synonyms.length) && ext.synonyms.length) meta.synonyms = ext.synonyms;
+        if (!meta.meaning_ko && ext.meaning_ko) meta.meaning_ko = ext.meaning_ko;
+        renderSheet(false);
+      });
+    } else {
+      renderSheet(false);
+    }
+  }
+
+  function renderWordbook(el) {
+    const allItems = getMyWordbookItems();
+    const customCnt = allItems.filter((i) => i.kind === "custom").length;
+    const bmCnt = allItems.filter((i) => i.kind === "bookmark").length;
+    const dueIds = new Set(getDueVocab().map((w) => w.id));
+    const now = Date.now();
+    const dueCustomCnt = (STATE.customVocab || []).filter((c) => {
+      const s = STATE.vocabSrs[c.id];
+      return !s || !s.due || s.due <= now;
+    }).length;
+    const dueTotal = allItems.filter((i) => {
+      if (i.kind === "bookmark") return dueIds.has(i.id);
+      const s = STATE.vocabSrs[i.id];
+      return !s || !s.due || s.due <= now;
+    }).length;
+
+    const q = (UI.wbSearch || "").trim().toLowerCase();
+    const filtered = allItems.filter((it) => {
+      if (UI.wbFilter === "custom" && it.kind !== "custom") return false;
+      if (UI.wbFilter === "bookmark" && it.kind !== "bookmark") return false;
+      if (UI.wbFilter === "due") {
+        const s = STATE.vocabSrs[it.id];
+        if (s && s.due && s.due > now) return false;
+      }
+      if (q) {
+        return it.word.toLowerCase().includes(q) || (it.meaning_ko || "").toLowerCase().includes(q) || (it.source || "").toLowerCase().includes(q);
+      }
+      return true;
+    });
+
+    saveResumeState({ lastTab: "wordbook", lastLabel: "내 단어장", lastDetail: `저장 단어 ${allItems.length}개` });
+
+    el.innerHTML = `
+      ${heroBannerHtml(
+        "MY WORDBOOK · PERSONAL COLLECTION",
+        "내 단어장",
+        "문제·지문 속 영어 단어를 클릭해 담은 단어와 북마크한 1,500단어가 모두 여기에 모입니다.",
+        "",
+        `<button class="btn-primary btn-sm" id="wbStartQuizBtn" ${!allItems.length ? "disabled" : ""}>내 단어장 퀴즈 풀기 (${allItems.length})</button>`
+      )}
+
+      <div class="card" style="margin-bottom:16px">
+        <h3 class="card-title">단어 직접 추가</h3>
+        <div class="wb-add-bar">
+          <input type="text" id="wbNewWord" placeholder="영어 단어 (예: ubiquitous)" autocomplete="off" autocapitalize="none" />
+          <input type="text" id="wbNewMeaning" placeholder="한글 뜻 (비워두면 자동 검색)" />
+          <button type="button" class="btn-secondary btn-sm" id="wbAutoLookupBtn">자동 검색</button>
+          <button type="button" class="btn-primary btn-sm" id="wbAddBtn">+ 추가</button>
+        </div>
+        <p style="margin:0;font-size:0.8rem;color:var(--muted)">팁: 리딩·리스닝·기초 12강·라이팅·스피킹의 <strong>지문 속 영어 단어를 클릭</strong>하면 바로 뜻 확인·따라쓰기·내 단어장 추가가 됩니다. 상단 <strong>「사전」</strong> 버튼을 켜면 선택지 안 영단어도 클릭됩니다.</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="subtab ${UI.wbFilter === "all" ? "active" : ""}" data-wbf="all">전체 (${allItems.length})</button>
+        <button class="subtab ${UI.wbFilter === "custom" ? "active" : ""}" data-wbf="custom">문제에서 추가 (${customCnt})</button>
+        <button class="subtab ${UI.wbFilter === "bookmark" ? "active" : ""}" data-wbf="bookmark">북마크 (${bmCnt})</button>
+        <button class="subtab ${UI.wbFilter === "due" ? "active" : ""}" data-wbf="due">복습 필요 (${dueTotal})</button>
+        <input type="text" id="wbSearchInp" placeholder="단어·뜻·출처 검색…" value="${esc(UI.wbSearch)}" style="flex:1;min-width:150px" />
+      </div>
+
+      ${filtered.length ? `
+        <div class="wb-list">
+          ${filtered.map((it) => {
+            const srs = normalizeSrsEntry(STATE.vocabSrs[it.id]);
+            return `
+              <div class="wb-item">
+                <div class="wb-item-left">
+                  <div class="wb-item-top">
+                    <strong>${esc(it.word)}</strong>
+                    ${it.ipa ? `<span class="ws-ipa" style="font-size:0.78rem;color:var(--muted)">${esc(it.ipa)}</span>` : ""}
+                    ${it.pos ? `<span class="badge teal">${esc(it.pos)}</span>` : ""}
+                    <span class="ws-source-tag">${esc(it.source)}</span>
+                    ${srs.lv > 0 ? `<span class="badge amber">Lv.${srs.lv}</span>` : ""}
+                  </div>
+                  <div class="wb-item-meaning">${esc(it.meaning_ko || "(뜻 입력 필요)")}</div>
+                  ${it.example_en ? `<div class="wb-item-ex">${esc(it.example_en)}</div>` : ""}
+                </div>
+                <div class="wb-item-actions">
+                  <button type="button" class="btn-ghost btn-sm" data-wb-say="${esc(it.word)}" aria-label="발음 듣기">${svgIcon("sound", 15)}</button>
+                  <button type="button" class="btn-secondary btn-sm" data-wb-study="${esc(it.word)}" data-wb-src="${esc(it.source)}">학습</button>
+                  <button type="button" class="btn-ghost btn-sm" data-wb-del="${esc(it.id)}" data-wb-kind="${it.kind}">삭제</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      ` : `
+        <div class="card" style="text-align:center;padding:34px 20px">
+          <p style="margin:0 0 12px;color:var(--muted)">${allItems.length ? "검색·필터 조건에 맞는 단어가 없습니다." : "아직 담은 단어가 없습니다. 지문 속 영어 단어를 클릭하거나 위에서 직접 추가해 보세요."}</p>
+          ${!allItems.length ? `<button type="button" class="btn-primary btn-sm" id="wbGoReadingBtn">리딩 지문 보러 가기 →</button>` : ""}
+        </div>
+      `}
+    `;
+
+    el.querySelector("#wbStartQuizBtn").onclick = () => {
+      UI.vocabFilter = "mywordbook";
+      UI.vocabMode = "malhae";
+      UI.mvSession = null;
+      UI.mvIdx = 0;
+      resetMvCardState();
+      setTab("vocab");
+    };
+    const goR = el.querySelector("#wbGoReadingBtn");
+    if (goR) goR.onclick = () => { UI.readingSub = "academic"; setTab("reading"); };
+
+    el.querySelector("#wbAutoLookupBtn").onclick = async () => {
+      const w = (el.querySelector("#wbNewWord").value || "").trim();
+      if (!w) { toast("먼저 영어 단어를 입력해 주세요."); return; }
+      const master = findInMasterVocab(w);
+      if (master) {
+        el.querySelector("#wbNewMeaning").value = master.meaning_ko;
+        toast("토플 1,500단어장에서 뜻을 찾았습니다.");
+        return;
+      }
+      toast("사전에서 뜻을 검색 중입니다…");
+      const ext = await lookupWordExternal(w);
+      if (ext.meaning_ko) el.querySelector("#wbNewMeaning").value = ext.meaning_ko;
+      else if (ext.def_en) el.querySelector("#wbNewMeaning").value = ext.def_en;
+      else toast("뜻을 찾지 못했습니다. 직접 입력해 주세요.");
+    };
+
+    el.querySelector("#wbAddBtn").onclick = async () => {
+      const w = (el.querySelector("#wbNewWord").value || "").trim();
+      let m = (el.querySelector("#wbNewMeaning").value || "").trim();
+      if (!w) { toast("영어 단어를 입력해 주세요."); return; }
+      const master = findInMasterVocab(w);
+      if (master) {
+        if (!STATE.bookmarks.includes(master.id)) {
+          STATE.bookmarks.push(master.id);
+          touchStudyDate();
+          addXp(5);
+          playSfx("correct");
+        }
+        saveState();
+        toast(`'${master.word}'를 내 단어장에 담았습니다.`);
+        renderWordbook(el);
+        return;
+      }
+      let ext = { ipa: "", pos: "", def_en: "", example_en: "", synonyms: [], meaning_ko: "" };
+      if (!m) {
+        ext = await lookupWordExternal(w);
+        m = ext.meaning_ko || ext.def_en || "(뜻 입력 필요)";
+      }
+      if (!findInCustomVocab(w)) {
+        if (!STATE.customVocab) STATE.customVocab = [];
+        STATE.customVocab.unshift({
+          id: `CV_${w.toLowerCase().replace(/[^a-z0-9]/g, "_")}_${Date.now().toString(36)}`,
+          word: w,
+          ipa: ext.ipa,
+          pos: ext.pos,
+          meaning_ko: m,
+          core_image_ko: ext.def_en,
+          example_en: ext.example_en,
+          example_ko: "",
+          synonyms: ext.synonyms,
+          source: "직접 추가",
+          addedAt: Date.now(),
+        });
+        touchStudyDate();
+        addXp(5);
+        playSfx("correct");
+        saveState();
+      }
+      toast(`'${w}'를 내 단어장에 추가했습니다.`);
+      renderWordbook(el);
+    };
+
+    el.querySelectorAll("[data-wbf]").forEach((b) => {
+      b.onclick = () => { UI.wbFilter = b.dataset.wbf; renderWordbook(el); };
+    });
+    el.querySelector("#wbSearchInp").oninput = (e) => {
+      UI.wbSearch = e.target.value;
+      renderWordbook(el);
+    };
+    el.querySelectorAll("[data-wb-say]").forEach((b) => {
+      b.onclick = () => AudioEngine.speak(b.dataset.wbSay);
+    });
+    el.querySelectorAll("[data-wb-study]").forEach((b) => {
+      b.onclick = () => openWordStudySheet(b.dataset.wbStudy, "", b.dataset.wbSrc);
+    });
+    el.querySelectorAll("[data-wb-del]").forEach((b) => {
+      b.onclick = () => {
+        const id = b.dataset.wbDel;
+        const kind = b.dataset.wbKind;
+        if (kind === "bookmark") STATE.bookmarks = STATE.bookmarks.filter((x) => x !== id);
+        else STATE.customVocab = (STATE.customVocab || []).filter((c) => c.id !== id);
+        saveState();
+        toast("내 단어장에서 삭제했습니다.");
+        renderWordbook(el);
+      };
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Cloudflare Worker + D1 Cross-Device Auth & Smart Merge Sync
+  // --------------------------------------------------------------------------
+  function mergeStates(local, remote) {
+    if (!remote || typeof remote !== "object") return Object.assign({}, local);
+    const out = Object.assign(defaultState(), local);
+
+    // Numeric high-water marks
+    out.xp = Math.max(local.xp || 0, remote.xp || 0);
+    out.questDay = Math.max(local.questDay || 1, remote.questDay || 1);
+    out.dailyVocabGoal = Math.max(local.dailyVocabGoal || 15, remote.dailyVocabGoal || 15);
+    out.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
+
+    // Sets / unions
+    out.bookmarks = Array.from(new Set([...(local.bookmarks || []), ...(remote.bookmarks || [])]));
+    out.vocabMistakes = Array.from(new Set([...(local.vocabMistakes || []), ...(remote.vocabMistakes || [])]));
+    out.studyDates = Array.from(new Set([...(local.studyDates || []), ...(remote.studyDates || [])])).sort();
+
+    // completed
+    out.completed = Object.assign({}, remote.completed || {}, local.completed || {});
+
+    // questProgress union per day
+    const qp = {};
+    const qDays = new Set([...Object.keys(remote.questProgress || {}), ...Object.keys(local.questProgress || {})]);
+    qDays.forEach((d) => {
+      const a = (local.questProgress && local.questProgress[d]) || {};
+      const b = (remote.questProgress && remote.questProgress[d]) || {};
+      qp[d] = {
+        m1: !!(a.m1 || b.m1),
+        m2: !!(a.m2 || b.m2),
+        m3: !!(a.m3 || b.m3),
+        clearedAt: a.clearedAt || b.clearedAt || undefined,
+      };
+      if (!qp[d].clearedAt) delete qp[d].clearedAt;
+    });
+    out.questProgress = qp;
+
+    // vocabSrs: prefer latest lastReviewed or higher level
+    const srs = {};
+    const sIds = new Set([...Object.keys(remote.vocabSrs || {}), ...Object.keys(local.vocabSrs || {})]);
+    sIds.forEach((id) => {
+      const a = local.vocabSrs && local.vocabSrs[id];
+      const b = remote.vocabSrs && remote.vocabSrs[id];
+      if (a && !b) srs[id] = a;
+      else if (b && !a) srs[id] = b;
+      else if ((b.lastReviewed || 0) > (a.lastReviewed || 0)) srs[id] = b;
+      else if ((a.lastReviewed || 0) > (b.lastReviewed || 0)) srs[id] = a;
+      else srs[id] = (b.lv || 0) > (a.lv || 0) ? b : a;
+    });
+    out.vocabSrs = srs;
+
+    // customVocab: dedupe by lowercase word, keep newest addedAt
+    const cvMap = new Map();
+    for (const item of [...(remote.customVocab || []), ...(local.customVocab || [])]) {
+      if (!item || !item.word) continue;
+      const k = item.word.toLowerCase();
+      const prev = cvMap.get(k);
+      if (!prev || (item.addedAt || 0) >= (prev.addedAt || 0)) cvMap.set(k, item);
+    }
+    out.customVocab = Array.from(cvMap.values()).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+
+    // unitAnswers & drafts
+    const ua = {};
+    const uaKeys = new Set([...Object.keys(remote.unitAnswers || {}), ...Object.keys(local.unitAnswers || {})]);
+    uaKeys.forEach((k) => {
+      const a = (local.unitAnswers && local.unitAnswers[k]) || {};
+      const b = (remote.unitAnswers && remote.unitAnswers[k]) || {};
+      ua[k] = {
+        mcq: Object.assign({}, b.mcq || {}, a.mcq || {}),
+        ctw: Object.assign({}, b.ctw || {}, a.ctw || {}),
+        bs: Object.assign({}, b.bs || {}, a.bs || {}),
+        practiced: Array.from(new Set([...(b.practiced || []), ...(a.practiced || [])])),
+      };
+    });
+    out.unitAnswers = ua;
+
+    out.drafts = Object.assign({}, remote.drafts || {}, local.drafts || {});
+    out.questionMistakes = Object.assign({}, remote.questionMistakes || {}, local.questionMistakes || {});
+
+    // savedSessions: per key keep latest updatedAt
+    const ss = {};
+    const ssKeys = new Set([...Object.keys(remote.savedSessions || {}), ...Object.keys(local.savedSessions || {})]);
+    ssKeys.forEach((k) => {
+      const a = local.savedSessions && local.savedSessions[k];
+      const b = remote.savedSessions && remote.savedSessions[k];
+      if (a && !b) ss[k] = a;
+      else if (b && !a) ss[k] = b;
+      else ss[k] = (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a;
+    });
+    out.savedSessions = ss;
+
+    // resume: keep latest updatedAt
+    const lr = (local.resume && local.resume.updatedAt) || 0;
+    const rr = (remote.resume && remote.resume.updatedAt) || 0;
+    out.resume = rr > lr ? remote.resume : (local.resume || remote.resume || {});
+
+    // todayStats: take max per day/field
+    const ts = {};
+    const tKeys = new Set([...Object.keys(remote.todayStats || {}), ...Object.keys(local.todayStats || {})]);
+    tKeys.forEach((d) => {
+      const a = (local.todayStats && local.todayStats[d]) || {};
+      const b = (remote.todayStats && remote.todayStats[d]) || {};
+      ts[d] = {
+        vocab: Math.max(a.vocab || 0, b.vocab || 0),
+        units: Math.max(a.units || 0, b.units || 0),
+        xp: Math.max(a.xp || 0, b.xp || 0),
+      };
+    });
+    out.todayStats = ts;
+
+    // mockHistory dedupe by date+rPct+lPct
+    const mhMap = new Map();
+    for (const h of [...(local.mockHistory || []), ...(remote.mockHistory || [])]) {
+      if (!h) continue;
+      mhMap.set(`${h.date}_${h.rPct}_${h.lPct}_${h.estBand}`, h);
+    }
+    out.mockHistory = Array.from(mhMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+    // Keep user preference theme/fontScale from local if set
+    out.theme = local.theme || remote.theme || "light";
+    out.fontScale = local.fontScale || remote.fontScale || "md";
+    out.soundFx = local.soundFx !== undefined ? local.soundFx : (remote.soundFx !== undefined ? remote.soundFx : true);
+    return out;
+  }
+
+  const CloudSync = {
+    _pushTimer: null,
+    _status: "idle", // idle | syncing | synced | offline
+    getAuth() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    },
+    setAuth(auth) {
+      try {
+        if (auth) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(auth));
+        else localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch {}
+      this.updateBadge();
+    },
+    isLoggedIn() {
+      const a = this.getAuth();
+      return !!(a && a.token && a.username);
+    },
+    setStatus(st) {
+      this._status = st;
+      this.updateBadge();
+    },
+    updateBadge() {
+      const btn = document.getElementById("cloudAuthBtn");
+      const lbl = document.getElementById("cloudAuthLabel");
+      if (!btn || !lbl) return;
+      const auth = this.getAuth();
+      btn.classList.remove("synced", "syncing", "offline");
+      if (!auth || !auth.token) {
+        lbl.textContent = "로그인";
+        return;
+      }
+      if (this._status === "syncing") {
+        btn.classList.add("syncing");
+        lbl.textContent = "동기화…";
+      } else if (this._status === "offline") {
+        btn.classList.add("offline");
+        lbl.textContent = auth.username;
+      } else {
+        btn.classList.add("synced");
+        lbl.textContent = auth.username;
+      }
+    },
+    schedulePush() {
+      if (!this.isLoggedIn()) return;
+      clearTimeout(this._pushTimer);
+      this._pushTimer = setTimeout(() => this.pushNow({ quiet: true }), 1200);
+    },
+    async pushNow(opts = {}) {
+      const auth = this.getAuth();
+      if (!auth || !auth.token) return false;
+      this.setStatus("syncing");
+      try {
+        const res = await fetch(`${CLOUD_API_BASE}/api/state`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${auth.token}`,
+          },
+          body: JSON.stringify({ state: STATE, updatedAt: STATE.updatedAt || Date.now() }),
+        });
+        if (res.status === 401) {
+          this.setAuth(null);
+          if (!opts.quiet) toast("로그인 세션이 만료되었습니다. 다시 로그인해 주세요.");
+          return false;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        auth.lastSyncAt = Date.now();
+        this.setAuth(auth);
+        this.setStatus("synced");
+        if (!opts.quiet) toast("클라우드 동기화가 완료되었습니다.");
+        return !!data.ok;
+      } catch {
+        this.setStatus("offline");
+        if (!opts.quiet) toast("네트워크 연결을 확인해 주세요. 로컬에는 안전하게 저장되어 있습니다.");
+        return false;
+      }
+    },
+    async pullAndMerge(opts = {}) {
+      const auth = this.getAuth();
+      if (!auth || !auth.token) return false;
+      this.setStatus("syncing");
+      try {
+        const res = await fetch(`${CLOUD_API_BASE}/api/state`, {
+          headers: { "Authorization": `Bearer ${auth.token}` },
+        });
+        if (res.status === 401) {
+          this.setAuth(null);
+          if (!opts.quiet) toast("로그인 세션이 만료되었습니다. 다시 로그인해 주세요.");
+          return false;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.state && typeof data.state === "object") {
+          const prevStr = JSON.stringify(STATE);
+          const merged = mergeStates(STATE, data.state);
+          _suppressCloudPush = true;
+          STATE = merged;
+          saveState();
+          _suppressCloudPush = false;
+          restoreResumeState();
+          updateSidebarStats();
+          if (JSON.stringify(STATE) !== prevStr) {
+            render();
+            if (!opts.quiet) toast("다른 기기의 학습 기록을 병합했습니다.");
+          }
+          // If local had newer/extra changes than remote, push merged back
+          if ((STATE.updatedAt || 0) >= (data.updatedAt || 0) && JSON.stringify(STATE) !== JSON.stringify(data.state)) {
+            await this.pushNow({ quiet: true });
+          } else {
+            auth.lastSyncAt = Date.now();
+            this.setAuth(auth);
+            this.setStatus("synced");
+          }
+        } else {
+          // Remote is empty — upload current local state
+          await this.pushNow({ quiet: true });
+        }
+        return true;
+      } catch {
+        this.setStatus("offline");
+        return false;
+      }
+    },
+    async authenticate(mode, username, password) {
+      const ep = mode === "register" ? "/api/auth/register" : "/api/auth/login";
+      const res = await fetch(`${CLOUD_API_BASE}${ep}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: "응답 오류" }));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "인증에 실패했습니다.");
+      }
+      this.setAuth({ token: data.token, username: data.username, lastSyncAt: Date.now() });
+      if (data.state && typeof data.state === "object") {
+        _suppressCloudPush = true;
+        STATE = mergeStates(STATE, data.state);
+        saveState();
+        _suppressCloudPush = false;
+        restoreResumeState();
+        updateSidebarStats();
+      }
+      await this.pushNow({ quiet: true });
+      render();
+      return data;
+    },
+    logout() {
+      clearTimeout(this._pushTimer);
+      this.setAuth(null);
+      this.setStatus("idle");
+      toast("로그아웃되었습니다. 이 기기의 로컬 기록은 그대로 유지됩니다.");
+    },
+  };
+
+  function openCloudAuthModal() {
+    const modal = document.getElementById("thvDialog");
+    if (!modal) return;
+    const close = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); };
+
+    const auth = CloudSync.getAuth();
+    if (auth && auth.token) {
+      const lastStr = auth.lastSyncAt ? new Date(auth.lastSyncAt).toLocaleString("ko-KR") : "방금";
+      modal.innerHTML = `
+        <div class="ws-card" role="dialog" aria-label="클라우드 동기화 계정">
+          <div class="ws-head">
+            <div>
+              <div class="ws-word" style="font-size:1.25rem">클라우드 동기화</div>
+              <div class="ws-meta"><span class="badge success">${esc(auth.username)}</span> <span>연결됨 · Cloudflare D1</span></div>
+            </div>
+            <button type="button" class="btn-icon" id="caClose" aria-label="닫기">${svgIcon("x", 16)}</button>
+          </div>
+          <div class="ws-section">
+            <div class="ws-section-label">동기화 상태</div>
+            <div style="font-size:0.88rem">마지막 동기화: <strong>${esc(lastStr)}</strong></div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:6px">저장 항목: 어휘 진도(${Object.keys(STATE.vocabSrs || {}).length}개) · 내 단어장(${getMyWordbookItems().length}개) · XP(${STATE.xp || 0}) · 이어하기 위치</div>
+          </div>
+          <div class="ws-actions">
+            <button type="button" class="btn-primary" id="caSyncNow">지금 동기화</button>
+            <button type="button" class="btn-secondary" id="caLogout">로그아웃</button>
+          </div>
+        </div>
+      `;
+      modal.querySelector("#caClose").onclick = close;
+      modal.querySelector("#caSyncNow").onclick = async () => {
+        await CloudSync.pullAndMerge({ quiet: false });
+        close();
+      };
+      modal.querySelector("#caLogout").onclick = () => {
+        CloudSync.logout();
+        close();
+      };
+      modal.onclick = (e) => { if (e.target === modal) close(); };
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      return;
+    }
+
+    let mode = "login";
+    const draw = () => {
+      modal.innerHTML = `
+        <div class="ws-card" role="dialog" aria-label="로그인 및 기기 동기화">
+          <div class="ws-head">
+            <div>
+              <div class="ws-word" style="font-size:1.25rem">${mode === "login" ? "로그인 · 자동 동기화" : "새 계정 만들기"}</div>
+              <div class="ws-meta"><span>맥·아이폰·아이패드 어디서나 같은 진도와 내 단어장</span></div>
+            </div>
+            <button type="button" class="btn-icon" id="caClose" aria-label="닫기">${svgIcon("x", 16)}</button>
+          </div>
+          <div class="subtabs" style="margin-bottom:12px">
+            <button type="button" class="subtab ${mode === "login" ? "active" : ""}" id="caTabLogin">로그인</button>
+            <button type="button" class="subtab ${mode === "register" ? "active" : ""}" id="caTabReg">계정 만들기</button>
+          </div>
+          <div style="display:grid;gap:10px">
+            <input type="text" class="ws-meaning-inp" id="caUser" placeholder="아이디 (예: oskwon)" autocomplete="username" autocapitalize="none" />
+            <input type="password" class="ws-meaning-inp" id="caPass" placeholder="비밀번호 (4자 이상)" autocomplete="${mode === "login" ? "current-password" : "new-password"}" />
+            <div id="caErr" style="font-size:0.82rem;color:var(--danger);min-height:18px"></div>
+            <button type="button" class="btn-primary" id="caSubmit">${mode === "login" ? "로그인하고 동기화" : "계정 만들고 지금 기록 올리기"}</button>
+          </div>
+          <p style="font-size:0.76rem;color:var(--muted);margin:12px 0 0;line-height:1.5">개인 Cloudflare D1 무료 DB에 암호화 저장됩니다. 로그인하면 이 기기의 기존 학습 기록은 사라지지 않고 서버 기록과 자동으로 병합됩니다.</p>
+        </div>
+      `;
+      modal.querySelector("#caClose").onclick = close;
+      modal.querySelector("#caTabLogin").onclick = () => { mode = "login"; draw(); };
+      modal.querySelector("#caTabReg").onclick = () => { mode = "register"; draw(); };
+      const submit = async () => {
+        const u = modal.querySelector("#caUser").value.trim();
+        const p = modal.querySelector("#caPass").value;
+        const errEl = modal.querySelector("#caErr");
+        const btn = modal.querySelector("#caSubmit");
+        errEl.textContent = "";
+        btn.disabled = true;
+        btn.textContent = "처리 중…";
+        try {
+          await CloudSync.authenticate(mode, u, p);
+          toast(mode === "register" ? "계정이 생성되고 현재 학습 기록이 동기화되었습니다." : "로그인 및 기기 동기화가 완료되었습니다.");
+          close();
+        } catch (err) {
+          errEl.textContent = err.message || "연결에 실패했습니다.";
+          btn.disabled = false;
+          btn.textContent = mode === "login" ? "로그인하고 동기화" : "계정 만들고 지금 기록 올리기";
+        }
+      };
+      modal.querySelector("#caSubmit").onclick = submit;
+      modal.querySelector("#caPass").onkeydown = (e) => { if (e.key === "Enter") submit(); };
+    };
+    draw();
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
   // --------------------------------------------------------------------------
   // Bootstrap
   // --------------------------------------------------------------------------
@@ -6207,6 +7220,22 @@
     document.getElementById("mobileMoreBtn").onclick = () => drawer.classList.add("open");
     document.getElementById("closeDrawerBtn").onclick = () => drawer.classList.remove("open");
     drawer.onclick = (e) => { if (e.target === drawer) drawer.classList.remove("open"); };
+
+    // Word lookup mode toggle & global English word click-to-study
+    const wlBtn = document.getElementById("wordLookupModeBtn");
+    if (wlBtn) wlBtn.onclick = toggleWordLookupMode;
+    bindWordTapDelegation();
+
+    // Cloud Auth & Cross-Device Sync
+    const authBtn = document.getElementById("cloudAuthBtn");
+    if (authBtn) authBtn.onclick = openCloudAuthModal;
+    CloudSync.updateBadge();
+    if (CloudSync.isLoggedIn()) CloudSync.pullAndMerge({ quiet: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && CloudSync.isLoggedIn()) {
+        CloudSync.pullAndMerge({ quiet: true });
+      }
+    });
 
     render();
   }

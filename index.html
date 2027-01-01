@@ -7,17 +7,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="토플해보카" />
   <meta name="theme-color" content="#2356B8" />
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png?v=20270102-v2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20270102-v2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20270102-v2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png?v=20270102-v3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20270102-v3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20270102-v3" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
-  <link rel="manifest" href="manifest.json?v=20270102-v2" />
+  <link rel="manifest" href="manifest.json?v=20270102-v3" />
   <title>토플해보카 · 45분 TOEFL iBT 2026</title>
-  <link rel="stylesheet" href="css/styles.css?v=20270102-v2" />
+  <link rel="stylesheet" href="css/styles.css?v=20270102-v3" />
 </head>
 <body>
   <div class="app-shell">
@@ -26,7 +26,7 @@
       <div class="topbar-inner">
         <button class="brand-btn" data-tab="dashboard" aria-label="홈으로">
           <span class="brand-mark" aria-hidden="true">
-            <img src="assets/img/brand-mark.png?v=20270102-v2" alt="" width="30" height="30" style="display:block;border-radius:7px" />
+            <img src="assets/img/brand-mark.png?v=20270102-v3" alt="" width="30" height="30" style="display:block;border-radius:7px" />
           </span>
           <span class="brand-text">
             <strong>토플해보카</strong>
@@ -38,6 +38,7 @@
         <nav class="top-nav" id="sideNav" aria-label="주요 메뉴">
           <button class="nav-item active" data-tab="dashboard">홈</button>
           <button class="nav-item" data-tab="vocab">어휘 <span class="nav-pill" id="duePill">0</span></button>
+          <button class="nav-item" data-tab="wordbook">내 단어장 <span class="nav-pill" id="wordbookPill">0</span></button>
           <button class="nav-item" data-tab="bridge">기초 12강</button>
           <button class="nav-item" data-tab="reading">리딩</button>
           <button class="nav-item" data-tab="listening">리스닝</button>
@@ -49,6 +50,8 @@
 
         <!-- Clean Right Utility Actions -->
         <div class="topbar-actions">
+          <button class="util-pill" id="wordLookupModeBtn" title="단어 클릭 사전 모드 (켜면 선택지 안 영단어도 클릭해 학습)" aria-label="단어 클릭 사전 모드">사전</button>
+          <button class="util-pill thv-cloud-btn" id="cloudAuthBtn" title="로그인 및 기기 간 자동 동기화" aria-label="로그인 및 동기화"><span class="cloud-dot" aria-hidden="true"></span><span id="cloudAuthLabel">로그인</span></button>
           <button class="util-pill util-font" id="fontSizeBtn" title="글자 크기 조절 (보통/크게/특대)" aria-label="글자 크기 조절">가+</button>
           <button class="util-pill util-icon" id="themeToggle" title="낮/밤 모드 전환" aria-label="테마 전환">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -75,6 +78,7 @@
         <div class="drawer-grid">
           <button class="drawer-btn" data-tab="dashboard">홈 대시보드</button>
           <button class="drawer-btn" data-tab="vocab">1,500 어휘 퀴즈</button>
+          <button class="drawer-btn" data-tab="wordbook">내 단어장</button>
           <button class="drawer-btn" data-tab="bridge">V-원리 기초 12강</button>
           <button class="drawer-btn" data-tab="reading">Reading Lab</button>
           <button class="drawer-btn" data-tab="listening">Listening Lab</button>
@@ -114,9 +118,9 @@
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M9 15.5 12 8.5l3 7M10 13.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <small>어휘</small>
       </button>
-      <button class="bnav-item" data-tab="bridge">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v17H7.5A2.5 2.5 0 0 0 5 22V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <small>기초</small>
+      <button class="bnav-item" data-tab="wordbook">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M6 4.5h11a2 2 0 0 1 2 2V20l-6.5-3.6L6 20V6.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <small>단어장</small>
       </button>
       <button class="bnav-item" data-tab="reading">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l2.8 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -145,6 +149,9 @@
   <!-- ALL CLEAR Celebration Modal -->
   <div class="q-modal-backdrop" id="questClearModal" aria-hidden="true"></div>
 
+  <!-- Word Study Sheet Modal (Click any English word in passages/questions) -->
+  <div class="q-modal-backdrop" id="wordStudyModal" aria-hidden="true"></div>
+
   <!-- Custom Modal Dialog (Replaces browser prompt/confirm) -->
   <div class="q-modal-backdrop" id="thvDialog" aria-hidden="true"></div>
 
@@ -154,11 +161,11 @@
   <!-- Bundled single-source data & native studio audio manifest (works 100% offline via file:// and http://) -->
   <script src="data/bundle_data.js?v=20261231-unslop"></script>
   <script src="data/audio_manifest.js?v=20261231-unslop"></script>
-  <script src="js/app.js?v=20270102-v2"></script>
+  <script src="js/app.js?v=20270102-v3"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20270102-v2").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20270102-v3").catch(() => {});
       });
     }
   </script>
