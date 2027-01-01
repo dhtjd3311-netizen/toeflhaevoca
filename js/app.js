@@ -2473,7 +2473,7 @@
           <div class="thv-today-title-wrap">
             <div class="thv-today-chapter">${esc(qPlan.chapter.title)}</div>
             <h1>Day ${qDay} · 오늘의 토플해보카</h1>
-            <p class="thv-today-sub">${isLite ? "바쁜 날 25분 코스 · 어휘와 스피킹만 마쳐도 완료됩니다" : "말해보카 30분 병행 · 자동 복습 어휘 15분, 핵심 20분, 스피킹 10분"}</p>
+            <p class="thv-today-sub">${isLite ? "바쁜 날 25분 코스 · 어휘와 스피킹만 마치면 자동 완료 체크" : "미션 1 → 2 → 3을 마치면 자동 완료 체크 · 중간에 나가도 이어서 시작"}</p>
           </div>
           <div class="thv-stepper">
             <button class="thv-step-btn" id="qPrevDay" ${qDay <= 1 ? "disabled" : ""} aria-label="이전 Day">${svgIcon("chevL", 16)}</button>
@@ -2534,6 +2534,34 @@
           <h3 class="card-title">100일 13챕터 스테이지 지도</h3>
           ${questMapHtml}
         </div>
+      ` : ""}
+
+      <!-- 2.4. Interactive "How to use" 4-Card Strip (Dismissible; always re-openable via ? 사용법) -->
+      ${!STATE.hideHomeGuide ? `
+        <section class="thv-guide-strip" aria-label="핵심 기능 바로 써보기">
+          <div class="thv-guide-head">
+            <span>토플해보카 핵심 기능 · 눌러서 바로 써보기</span>
+            <button type="button" class="thv-guide-hide" id="hideHomeGuideBtn">숨기기</button>
+          </div>
+          <div class="thv-guide-grid">
+            <button type="button" class="thv-guide-card" data-hguide="dict">
+              <span class="thv-guide-ico dom-vocab">${svgIcon("search", 16)}</span>
+              <div><strong>영한 사전 · 터치 뜻보기</strong><small>검색하거나 지문 단어를 탭해 뜻 확인</small></div>
+            </button>
+            <button type="button" class="thv-guide-card" data-hguide="wordbook">
+              <span class="thv-guide-ico dom-wordbook">${svgIcon("bookmark", 16)}</span>
+              <div><strong>내 단어장 퀴즈</strong><small>담은 단어를 자동 복습 주기로 출제</small></div>
+            </button>
+            <button type="button" class="thv-guide-card" data-hguide="speaking">
+              <span class="thv-guide-ico dom-speaking">${svgIcon("mic", 16)}</span>
+              <div><strong>원어민 따라 말하기</strong><small>음성 듣고 녹음하며 즉답 훈련</small></div>
+            </button>
+            <button type="button" class="thv-guide-card" data-hguide="sync">
+              <span class="thv-guide-ico dom-listening">${svgIcon("repeat", 16)}</span>
+              <div><strong>맥 ↔ 아이폰 동기화</strong><small>로그인 한 번으로 진도·단어장 공유</small></div>
+            </button>
+          </div>
+        </section>
       ` : ""}
 
       <!-- 2.5. Direct 6-Lab Quick Dock (No Hidden Accordions!) -->
@@ -2666,6 +2694,25 @@
         </div>
       ` : ""}
     `;
+
+    // Home Interactive Feature Guide Strip handlers
+    const hideGuideBtn = el.querySelector("#hideHomeGuideBtn");
+    if (hideGuideBtn) {
+      hideGuideBtn.onclick = () => {
+        STATE.hideHomeGuide = true;
+        saveState();
+        renderDashboard(el);
+      };
+    }
+    el.querySelectorAll("[data-hguide]").forEach((b) => {
+      b.onclick = () => {
+        const g = b.dataset.hguide;
+        if (g === "dict") openQuickDictionaryModal();
+        else if (g === "wordbook") setTab("wordbook");
+        else if (g === "speaking") setTab("speaking");
+        else if (g === "sync") openCloudAuthModal();
+      };
+    });
 
     // Quest Home Handlers
     const resumeGoBtn = el.querySelector("#thvResumeGoBtn");
@@ -3579,7 +3626,7 @@
         return len;
       };
 
-      // Build blank pill inside English sentence
+      // Build blank pill inside English sentence (shows length & tap-hint affordance when empty)
       const buildBlankDisplay = () => {
         if (UI.mvStatus === "correct") return esc(exactAnswer);
         if (UI.mvStatus === "wrong" || UI.mvHintLevel >= 4) return esc(exactAnswer);
@@ -3591,7 +3638,7 @@
         if (UI.mvHintLevel >= 1) {
           return esc(exactAnswer.slice(0, 1) + "·".repeat(Math.max(1, exactAnswer.length - 1)));
         }
-        return "\u00A0".repeat(Math.min(10, Math.max(5, exactAnswer.length)));
+        return `<span class="mv-blank-ghost">${exactAnswer.length}글자 · 탭 힌트</span>`;
       };
 
       const blankCls = UI.mvStatus === "correct" ? "ok" : UI.mvStatus === "wrong" ? "bad" : UI.mvHintLevel >= 1 ? "hinted" : "";
@@ -3689,12 +3736,15 @@
               <div class="mv-card-meta">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                   <span class="mv-level-pill">${esc(w.pos)}</span>
-                  <button type="button" class="mv-ctx-btn" id="mvToggleCtx">${isAcad ? "토플 학술 ⇄" : "일상 회화 ⇄"}</button>
+                  <div class="mv-ctx-seg" role="group" aria-label="문맥 전환">
+                    <button type="button" class="mv-ctx-opt ${!isAcad ? "active" : ""}" data-mvctx="conv">일상 회화</button>
+                    <button type="button" class="mv-ctx-opt ${isAcad ? "active" : ""}" data-mvctx="acad">토플 학술</button>
+                  </div>
                 </div>
                 <div class="mv-card-right-meta">
                   ${srsNorm.lv > 0 ? `<span class="mv-srs-pill">${srsBadge}</span>` : ""}
-                  <button type="button" class="mv-heart-btn ${isBook ? "on" : ""}" id="mvHeartBtn" title="${isBook ? "북마크 해제" : "내 단어장 북마크"}" aria-label="북마크">${isBook ? svgIcon("bookmarkFill", 16) : svgIcon("bookmark", 16)}</button>
-                  <button type="button" class="mv-heart-btn" id="mvCardAudioBtn" title="발음 듣기 (Alt+A)" aria-label="발음 듣기">${svgIcon("sound", 16)}</button>
+                  <button type="button" class="mv-heart-btn ${isBook ? "on" : ""}" id="mvHeartBtn" title="${isBook ? "북마크 해제" : "내 단어장 담기"}" aria-label="북마크">${isBook ? svgIcon("bookmarkFill", 16) : svgIcon("bookmark", 16)}<span class="mv-btn-lbl">${isBook ? "담김" : "담기"}</span></button>
+                  <button type="button" class="mv-heart-btn" id="mvCardAudioBtn" title="발음 듣기 (Alt+A)" aria-label="발음 듣기">${svgIcon("sound", 16)}<span class="mv-btn-lbl">발음</span></button>
                 </div>
               </div>
               ${entry.isRetry ? `<div class="mv-retry-row"><span class="thv-retry-pill">${svgIcon("repeat", 11)} 아까 틀린 단어 재도전</span></div>` : ""}
@@ -3901,11 +3951,15 @@
         resetMvCardState();
         renderVocab(document.getElementById("appMain"));
       };
-      container.querySelector("#mvToggleCtx").onclick = () => {
-        UI.mvCtx = isAcad ? "conv" : "acad";
-        resetMvCardState();
-        renderVocabBody(container, words, dayTheme);
-      };
+      container.querySelectorAll("[data-mvctx]").forEach((cb) => {
+        cb.onclick = () => {
+          const nextCtx = cb.dataset.mvctx;
+          if (UI.mvCtx === nextCtx) return;
+          UI.mvCtx = nextCtx;
+          resetMvCardState();
+          renderVocabBody(container, words, dayTheme);
+        };
+      });
       container.querySelector("#mvHeartBtn").onclick = () => {
         toggleBookmark(w.id);
         renderVocabBody(container, words, dayTheme);
@@ -3977,7 +4031,7 @@
         inp.oninput = (e) => {
           UI.mvInput = e.target.value;
           const live = container.querySelector("#mvLiveBlank");
-          if (live) live.textContent = UI.mvInput.trim() ? UI.mvInput : buildBlankDisplay().replace(/&nbsp;/g, "\u00A0");
+          if (live) live.innerHTML = UI.mvInput.trim() ? esc(UI.mvInput) : buildBlankDisplay();
         };
         inp.onkeydown = (e) => {
           if (e.key === "Enter") { e.preventDefault(); checkAnswer(inp.value); }
@@ -4619,6 +4673,10 @@
           <button class="btn-secondary btn-sm" id="rCtwTimerBtn">타이머 시작</button>
         </div>
         <div class="card">
+          <div class="lab-how-bar">
+            <span>빈칸에 나머지 철자를 입력 후 ‘채점하기’ · <strong>Enter</strong> 다음 칸 · 모르는 영단어는 눌러서 뜻 확인</span>
+            <button type="button" class="lab-how-btn" data-open-dict="1">${svgIcon("search", 13)} 사전</button>
+          </div>
           <h3 class="card-title">${esc(item.title)} <span class="badge teal">${esc(item.topic)} · ${esc(item.difficulty)}</span></h3>
           <div class="ctw-passage">${htmlPassage}</div>
           <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
@@ -4638,12 +4696,20 @@
         saveState();
         renderReading(el);
       };
-      body.querySelectorAll("[data-binp]").forEach((inp) => {
+      const ctwInps = [...body.querySelectorAll("[data-binp]")];
+      ctwInps.forEach((inp, idx) => {
         inp.oninput = () => {
           if (!STATE.unitAnswers[item.id]) STATE.unitAnswers[item.id] = {};
           if (!STATE.unitAnswers[item.id].ctw) STATE.unitAnswers[item.id].ctw = {};
           STATE.unitAnswers[item.id].ctw[inp.dataset.binp] = inp.value;
           saveState();
+        };
+        inp.onkeydown = (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            if (idx < ctwInps.length - 1) ctwInps[idx + 1].focus();
+            else body.querySelector("#rCtwGrade")?.click();
+          }
         };
       });
       body.querySelector("#rCtwHint").onclick = () => {
@@ -4737,6 +4803,10 @@
         </div>
         <div class="split-pane">
           <div class="card sticky-pane">
+            <div class="lab-how-bar">
+              <span>지문 속 모르는 영단어를 누르면 바로 뜻·발음이 열립니다</span>
+              <button type="button" class="lab-how-btn ${UI.wordLookupMode ? "active" : ""}" data-tog-lookup="1">보기 단어도 터치 ${UI.wordLookupMode ? "ON" : "OFF"}</button>
+            </div>
             <h3 class="card-title">${esc(item.title)} <span class="badge teal">${esc(item.format)}</span></h3>
             ${docHtml}
             <div class="callout" id="dlTransBox" style="display:none;margin-top:12px"><div class="callout-head">한국어 번역</div>${esc(item.translation_ko)}</div>
@@ -4778,6 +4848,10 @@
       </div>
       <div class="split-pane">
         <div class="card sticky-pane">
+          <div class="lab-how-bar">
+            <span>지문 속 모르는 영단어를 누르면 바로 뜻·발음이 열립니다</span>
+            <button type="button" class="lab-how-btn ${UI.wordLookupMode ? "active" : ""}" data-tog-lookup="1">보기 단어도 터치 ${UI.wordLookupMode ? "ON" : "OFF"}</button>
+          </div>
           <h3 class="card-title">${esc(item.title)} <span class="badge teal">${esc(item.discipline)} · ${esc(item.difficulty)}</span></h3>
           <div class="passage-text" id="acPassageText">
             ${item.paragraphs.map((p, i) => `<p><span class="badge" style="margin-right:6px">P${i + 1}</span>${esc(p)}</p>`).join("")}
@@ -4887,6 +4961,10 @@
       const crDoneCnt = Object.keys(crSaved).length;
       saveResumeState({ lastTab: "listening", lastLabel: "Listening · 즉각 응답", lastDetail: `${crDoneCnt} / ${ls.choose_response.length}문항 완료` });
       body.innerHTML = `
+        <div class="lab-how-bar" style="margin-bottom:10px">
+          <span>① 질문 듣기 → ② 보기 선택 → ③ 대본 확인 · 대본 속 영단어도 눌러서 뜻 확인</span>
+          <button type="button" class="lab-how-btn" data-open-dict="1">${svgIcon("search", 13)} 사전</button>
+        </div>
         <div class="mcq-progress-bar ${crDoneCnt >= 5 ? "all-done" : ""}" id="lCrProg">
           <span>즉각 응답 <strong class="mcq-prog-txt">${crDoneCnt} / ${ls.choose_response.length}</strong> (5문항 완료 시 자동 CLEAR)</span>
           <div class="mcq-prog-track"><i style="width:${Math.min(100, Math.round((crDoneCnt / Math.max(1, ls.choose_response.length)) * 100))}%"></i></div>
@@ -7133,8 +7211,18 @@
       ` : `
         <div class="card thv-empty-card">
           <div class="thv-empty-ico dom-wordbook">${svgIcon("bookmark", 22)}</div>
-          <p>${allItems.length ? "검색·필터 조건에 맞는 단어가 없습니다." : "아직 담은 단어가 없습니다. 지문 속 영어 단어를 클릭하거나 위에서 직접 추가해 보세요."}</p>
-          ${!allItems.length ? `<button type="button" class="btn-primary btn-sm" id="wbGoReadingBtn">리딩 지문 보러 가기 →</button>` : ""}
+          ${allItems.length
+            ? `<p>검색·필터 조건에 맞는 단어가 없습니다.</p>`
+            : `<p><strong>이렇게 단어를 모아 보세요</strong></p>
+               <div class="wb-how-steps">
+                 <div><span>1</span>지문·예문 영단어 클릭</div>
+                 <div><span>2</span>상단 ‘영한 사전’에서 검색</div>
+                 <div><span>3</span>모은 단어로 빈칸 퀴즈</div>
+               </div>
+               <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px">
+                 <button type="button" class="btn-primary btn-sm" id="wbOpenDictBtn">사전에서 단어 찾아 담기</button>
+                 <button type="button" class="btn-secondary btn-sm" id="wbGoReadingBtn">리딩 지문 보러 가기 →</button>
+               </div>`}
         </div>
       `}
     `;
@@ -7149,6 +7237,8 @@
     };
     const goR = el.querySelector("#wbGoReadingBtn");
     if (goR) goR.onclick = () => { UI.readingSub = "academic"; setTab("reading"); };
+    const openDBtn = el.querySelector("#wbOpenDictBtn");
+    if (openDBtn) openDBtn.onclick = () => openQuickDictionaryModal();
 
     el.querySelector("#wbAutoLookupBtn").onclick = async () => {
       const w = (el.querySelector("#wbNewWord").value || "").trim();
@@ -7802,11 +7892,92 @@
     document.getElementById("closeDrawerBtn").onclick = () => drawer.classList.remove("open");
     drawer.onclick = (e) => { if (e.target === drawer) drawer.classList.remove("open"); };
 
-    // Word lookup quick dictionary modal & global English word click-to-study
+    // Word lookup quick dictionary modal, feature guide & global English word click-to-study
+    const openFeatureGuideModal = () => {
+      const dlg = document.getElementById("thvDialog");
+      if (!dlg) return;
+      const close = () => { dlg.classList.remove("open"); dlg.setAttribute("aria-hidden", "true"); };
+      dlg.innerHTML = `
+        <div class="ws-card fg-card" role="dialog" aria-modal="true" aria-label="토플해보카 기능 안내">
+          <div class="ws-head" style="margin-bottom:14px">
+            <div>
+              <div class="ws-word" style="font-size:1.3rem">토플해보카 바로 쓰기 가이드</div>
+              <div class="ws-meta"><span>원하는 기능의 버튼을 눌러 바로 체험해 보세요</span></div>
+            </div>
+            <button type="button" class="btn-icon" id="fgCloseBtn" aria-label="닫기">${svgIcon("x", 18)}</button>
+          </div>
+          <div class="fg-grid">
+            <div class="fg-item">
+              <div class="fg-ico dom-vocab">${svgIcon("cards", 18)}</div>
+              <div class="fg-body">
+                <strong>매일 45분 자동 코스</strong>
+                <small>오늘의 미션 3개를 풀면 자동 완료 체크되며, 중간에 나가도 홈 상단에서 바로 이어할 수 있어요.</small>
+                <button type="button" class="btn-secondary btn-sm" id="fgGoVocab">미션 1 바로 시작 →</button>
+              </div>
+            </div>
+            <div class="fg-item">
+              <div class="fg-ico dom-bridge">${svgIcon("search", 18)}</div>
+              <div class="fg-body">
+                <strong>어디서나 영단어 터치 사전</strong>
+                <small>지문·예문의 영단어를 누르거나 상단 「영한 사전」으로 검색해 뜻·발음·따라쓰기까지 바로 익혀요.</small>
+                <button type="button" class="btn-secondary btn-sm" id="fgGoDict">영한 사전 열기 →</button>
+              </div>
+            </div>
+            <div class="fg-item">
+              <div class="fg-ico dom-wordbook">${svgIcon("bookmark", 18)}</div>
+              <div class="fg-body">
+                <strong>내 단어장 &amp; 자동 복습</strong>
+                <small>담은 단어와 틀린 단어가 모여 1·3·7·14·30일 주기로 빈칸 퀴즈에 자동 재출제됩니다.</small>
+                <button type="button" class="btn-secondary btn-sm" id="fgGoWb">내 단어장 열기 →</button>
+              </div>
+            </div>
+            <div class="fg-item">
+              <div class="fg-ico dom-listening">${svgIcon("repeat", 18)}</div>
+              <div class="fg-body">
+                <strong>맥 ↔ 아이폰 자동 동기화</strong>
+                <small>상단 「로그인」 한 번이면 어느 기기에서나 같은 진도·XP·단어장으로 이어서 공부해요.</small>
+                <button type="button" class="btn-secondary btn-sm" id="fgGoSync">로그인 · 동기화 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      dlg.querySelector("#fgCloseBtn").onclick = close;
+      dlg.onclick = (e) => { if (e.target === dlg) close(); };
+      dlg.querySelector("#fgGoVocab").onclick = () => {
+        close();
+        const qp = getQuestPlan(STATE.questDay || 1);
+        qp.missions[0].launch();
+      };
+      dlg.querySelector("#fgGoDict").onclick = () => { close(); openQuickDictionaryModal(); };
+      dlg.querySelector("#fgGoWb").onclick = () => { close(); setTab("wordbook"); };
+      dlg.querySelector("#fgGoSync").onclick = () => { close(); openCloudAuthModal(); };
+      dlg.classList.add("open");
+      dlg.setAttribute("aria-hidden", "false");
+    };
+
     const wlBtn = document.getElementById("wordLookupModeBtn");
     if (wlBtn) wlBtn.onclick = () => openQuickDictionaryModal();
+    const helpBtn = document.getElementById("helpGuideBtn");
+    if (helpBtn) helpBtn.onclick = openFeatureGuideModal;
+    const dHelpBtn = document.getElementById("drawerHelpBtn");
+    if (dHelpBtn) dHelpBtn.onclick = () => {
+      document.getElementById("mobileDrawer")?.classList.remove("open");
+      openFeatureGuideModal();
+    };
     const wlOffBtn = document.getElementById("lookupActiveOffBtn");
     if (wlOffBtn) wlOffBtn.onclick = () => toggleWordLookupMode(false);
+    document.addEventListener("click", (e) => {
+      const openDictEl = e.target.closest && e.target.closest("[data-open-dict]");
+      if (openDictEl) { e.preventDefault(); openQuickDictionaryModal(); return; }
+      const togLookupEl = e.target.closest && e.target.closest("[data-tog-lookup]");
+      if (togLookupEl) {
+        e.preventDefault();
+        toggleWordLookupMode();
+        togLookupEl.classList.toggle("active", UI.wordLookupMode);
+        togLookupEl.textContent = `보기 단어도 터치 ${UI.wordLookupMode ? "ON" : "OFF"}`;
+      }
+    });
     bindWordTapDelegation();
 
     // Cloud Auth & Cross-Device Sync
