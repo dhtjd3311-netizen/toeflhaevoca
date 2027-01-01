@@ -3370,6 +3370,299 @@ body {
   border: 1px solid var(--border);
 }
 
+/* ---- 말해보카급 애니메이션 · 성취 피드백 · 이어하기 · 자동 체크 ---- */
+@keyframes mvCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mvCorrectBounce {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 122, 85, 0.32); }
+  40% { transform: scale(1.015) translateY(-3px); box-shadow: 0 10px 28px rgba(22, 122, 85, 0.18), 0 0 0 6px rgba(22, 122, 85, 0.12); }
+  100% { transform: scale(1) translateY(0); box-shadow: var(--shadow); }
+}
+@keyframes mvCheckSpring {
+  0% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+  58% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes mvBlankPop {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes mvNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  60% { transform: translateX(5px); }
+  85% { transform: translateX(-2px); }
+}
+@keyframes thvComboPop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+@keyframes thvFloatUp {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.84); }
+  18% { opacity: 1; transform: translate(-50%, -8px) scale(1.08); }
+  75% { opacity: 1; transform: translate(-50%, -32px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -52px) scale(0.94); }
+}
+@keyframes thvBannerIn {
+  0% { opacity: 0; transform: translate(-50%, -22px) scale(0.92); }
+  16% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+  28% { transform: translate(-50%, 0) scale(1); }
+  86% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -14px) scale(0.96); }
+}
+@keyframes thvRowCelebrate {
+  0% { background: rgba(22, 122, 85, 0.16); transform: scale(0.995); }
+  55% { background: rgba(22, 122, 85, 0.09); transform: scale(1.008); }
+  100% { background: transparent; transform: scale(1); }
+}
+@keyframes chipPop {
+  0% { transform: scale(0.78); opacity: 0.7; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes mcqPop {
+  0% { transform: scale(0.985); }
+  50% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+.mv-card.is-enter { animation: mvCardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mv-card.is-correct { animation: mvCorrectBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.mv-card.is-nudge { animation: mvNudge 0.3s ease; }
+.mv-check-pop { animation: mvCheckSpring 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.mv-blank-box.ok { animation: mvBlankPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.thv-combo-pill { animation: thvComboPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.word-chip.placed { animation: chipPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mcq-opt.correct { animation: mcqPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.mcq-opt.wrong { animation: mvNudge 0.28s ease; }
+.thv-mrow.just-done { animation: thvRowCelebrate 0.9s ease; }
+.thv-mrow.just-done .thv-mnode { animation: mvCheckSpring 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+.mv-prog-fill,
+.thv-hairline-fill,
+.drawer-progress-fill {
+  transition: width 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.thv-ring svg circle:last-child {
+  transition: stroke-dashoffset 0.52s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+
+.thv-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 260;
+}
+
+.thv-xp-float {
+  position: fixed;
+  left: 50%;
+  top: 22%;
+  z-index: 270;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--mv-green);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 20px rgba(22, 122, 85, 0.3);
+  animation: thvFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.thv-xp-float.is-combo {
+  background: #B85A34;
+  box-shadow: 0 8px 20px rgba(184, 90, 52, 0.32);
+}
+
+.thv-achieve-banner {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  z-index: 265;
+  width: min(390px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--surface-overlay, var(--surface));
+  border: 1.5px solid var(--mv-green);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  color: var(--text);
+  animation: thvBannerIn 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+[data-theme="dark"] .thv-achieve-banner {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.thv-ab-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mv-green);
+  color: #FFFFFF;
+  animation: mvCheckSpring 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.thv-ab-body { min-width: 0; flex: 1; }
+.thv-ab-body strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mv-emerald);
+  line-height: 1.3;
+}
+[data-theme="dark"] .thv-ab-body strong { color: #5BD1A0; }
+.thv-ab-body small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.thv-ab-xp {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mv-green-soft);
+  color: var(--mv-emerald);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 이어하기(Resume) 바 & 미니 진도 표시 */
+.thv-resume-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--mv-violet-soft);
+  border: 1px solid rgba(35, 86, 184, 0.22);
+  color: var(--text);
+}
+[data-theme="dark"] .thv-resume-bar {
+  background: rgba(56, 114, 214, 0.14);
+  border-color: rgba(112, 165, 255, 0.28);
+}
+.thv-resume-info { min-width: 0; }
+.thv-resume-info small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mv-violet);
+}
+.thv-resume-info strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.thv-resume-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 15px;
+  background: var(--mv-violet-cta, var(--mv-violet));
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.thv-m-prog-mini {
+  width: 100%;
+  max-width: 180px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 5px;
+}
+.thv-m-prog-mini > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mv-violet);
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.thv-mrow.is-done .thv-m-prog-mini > i { background: var(--mv-green); }
+
+.mcq-progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mcq-progress-bar.all-done {
+  background: var(--mv-green-soft);
+  border-color: rgba(22, 122, 85, 0.3);
+  color: var(--mv-emerald);
+}
+[data-theme="dark"] .mcq-progress-bar.all-done { color: #5BD1A0; }
+.mcq-prog-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  min-width: 60px;
+}
+.mcq-prog-track > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mv-violet);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mcq-progress-bar.all-done .mcq-prog-track > i { background: var(--mv-green); }
+
+.sp-card-done {
+  border-color: rgba(22, 122, 85, 0.45) !important;
+}
+.mv-restart-mini {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mv-restart-mini:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
 /* ---- 6대 공식 디자인 시스템 공통 마감 (M3 · Fluent 2 · IBM Carbon Productive) ---- */
 body {
   word-break: keep-all;
