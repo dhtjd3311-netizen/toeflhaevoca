@@ -1753,7 +1753,7 @@
         UI.vocabDay = vocabDay;
         UI.vocabMode = "malhae";
         resetMvCardState();
-        UI.activeQuest = { day: d, mission: 1, label: m1.title, unitId: m1.unitId };
+        UI.activeQuest = { day: d, mission: 1, label: m1.title, unitId: m1.unitId, tab: "vocab" };
         UI.mvSession = null; // loadOrCreateMvSession will seamlessly resume from savedSessions
         setTab("vocab");
       },
@@ -1771,7 +1771,7 @@
         launch: () => {
           UI.bridgeSub = "lessons";
           UI.bridgeLessonIdx = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "bridge" };
           setTab("bridge");
         },
       };
@@ -1786,7 +1786,7 @@
         launch: () => {
           UI.readingSub = "ctw";
           UI.readingIdx.ctw = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "reading" };
           setTab("reading");
         },
       };
@@ -1801,7 +1801,7 @@
         launch: () => {
           UI.readingSub = "daily";
           UI.readingIdx.daily = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "reading" };
           setTab("reading");
         },
       };
@@ -1816,7 +1816,7 @@
         launch: () => {
           UI.readingSub = "academic";
           UI.readingIdx.academic = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "reading" };
           setTab("reading");
         },
       };
@@ -1831,7 +1831,7 @@
         unitId: `L-CR-SET${seg + 1}`,
         launch: () => {
           UI.listeningSub = "cr";
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "listening" };
           setTab("listening");
         },
       };
@@ -1846,7 +1846,7 @@
         launch: () => {
           UI.listeningSub = "conv";
           UI.listeningIdx.conv = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "listening" };
           setTab("listening");
         },
       };
@@ -1861,7 +1861,7 @@
         launch: () => {
           UI.listeningSub = "ann";
           UI.listeningIdx.ann = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "listening" };
           setTab("listening");
         },
       };
@@ -1876,7 +1876,7 @@
         launch: () => {
           UI.listeningSub = "talk";
           UI.listeningIdx.talk = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "listening" };
           setTab("listening");
         },
       };
@@ -1890,7 +1890,7 @@
         launch: () => {
           UI.writingSub = "bs";
           UI.writingIdx.bsSet = setNum;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "writing" };
           setTab("writing");
         },
       };
@@ -1905,7 +1905,7 @@
         launch: () => {
           UI.writingSub = "email";
           UI.writingIdx.email = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "writing" };
           setTab("writing");
         },
       };
@@ -1920,7 +1920,7 @@
         launch: () => {
           UI.writingSub = "disc";
           UI.writingIdx.disc = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "writing" };
           setTab("writing");
         },
       };
@@ -1935,7 +1935,7 @@
         launch: () => {
           UI.readingSub = "academic";
           UI.readingIdx.academic = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "reading" };
           setTab("reading");
         },
       };
@@ -1950,7 +1950,7 @@
         launch: () => {
           UI.readingSub = "ctw";
           UI.readingIdx.ctw = idx;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "reading" };
           setTab("reading");
         },
       };
@@ -1969,7 +1969,7 @@
         unitId: `MOCK-D${d}`,
         launch: () => {
           UI.mockSec = cfg.sec;
-          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId };
+          UI.activeQuest = { day: d, mission: 2, label: m2.title, unitId: m2.unitId, tab: "mock" };
           setTab("mock");
         },
       };
@@ -1990,7 +1990,7 @@
         launch: () => {
           UI.speakingSub = "lr";
           UI.speakingIdx.lr = lrIdx;
-          UI.activeQuest = { day: d, mission: 3, label: m3.title, unitId: m3.unitId };
+          UI.activeQuest = { day: d, mission: 3, label: m3.title, unitId: m3.unitId, tab: "speaking" };
           setTab("speaking");
         },
       };
@@ -2009,7 +2009,7 @@
         launch: () => {
           UI.speakingSub = "ti";
           UI.speakingIdx.ti = tiIdx;
-          UI.activeQuest = { day: d, mission: 3, label: m3.title, unitId: m3.unitId };
+          UI.activeQuest = { day: d, mission: 3, label: m3.title, unitId: m3.unitId, tab: "speaking" };
           setTab("speaking");
         },
       };
@@ -2131,6 +2131,9 @@
   function buildQuestBannerEl() {
     if (!UI.activeQuest || currentTab === "dashboard") return null;
     const aq = UI.activeQuest;
+    // Hide banner when user switched away to a different tab or is inside focus vocab quiz
+    if (aq.tab && aq.tab !== currentTab) return null;
+    if (currentTab === "vocab" && UI.vocabMode === "malhae") return null;
     const mKey = `m${aq.mission}`;
     const isCleared = !!getQuestRecord(aq.day)[mKey];
     const bar = document.createElement("div");
@@ -2160,6 +2163,7 @@
   // --------------------------------------------------------------------------
   function render() {
     const main = document.getElementById("appMain");
+    document.body.classList.toggle("in-vocab-quiz", currentTab === "vocab" && UI.vocabMode === "malhae");
     if (!DATA) {
       main.innerHTML = `<div class="card"><h3>데이터를 불러올 수 없습니다</h3><p><code>data/bundle_data.js</code> 파일이 같은 폴더에 있는지 확인해 주세요.</p></div>`;
       return;
@@ -2500,7 +2504,6 @@
                   <div class="thv-mcopy">
                     <div class="thv-mtag-row">
                       <span class="thv-mtag">미션 ${m.num} · ${m.minutes}분</span>
-                      ${isNext ? `<span class="thv-mtag-next">다음 차례</span>` : ""}
                       ${lp ? `<span class="thv-mtag-prog">${esc(lp.label)}</span>` : ""}
                       ${optional ? `<span class="thv-mtag">라이트 생략 가능</span>` : ""}
                     </div>
@@ -2534,6 +2537,7 @@
       ` : ""}
 
       <!-- 2.5. Direct 6-Lab Quick Dock (No Hidden Accordions!) -->
+      <div class="thv-sec-label">영역별 바로가기</div>
       <section class="thv-quick-labs" aria-label="영역별 바로가기">
         ${quickLabs.map((ql) => `
           <button type="button" class="thv-qlab-card" data-qtab="${ql.tab}">
@@ -2551,7 +2555,7 @@
             <h3 class="card-title" style="margin:0 0 4px">나의 기억력 &amp; 자동 복습 주기</h3>
             <p class="thv-mem-sub">Lv.1(1일) · Lv.2(3일) · Lv.3(7일) · Lv.4(14일) · Lv.5(30일) · Lv.6(60일) · Lv.7(120일)</p>
           </div>
-          <button class="btn-primary btn-sm" id="thvStartDueBtn">${mem.dueToday > 0 ? `오늘 복습 ${mem.dueToday}개 시작` : "단어 퀴즈 시작"}</button>
+          <button class="btn-secondary btn-sm" id="thvStartDueBtn">${mem.dueToday > 0 ? `오늘 복습 ${mem.dueToday}개 시작` : "단어 퀴즈 시작"}</button>
         </div>
         <div class="thv-mem-bar" aria-label="1,500단어 기억력 분포">
           <div class="seg-master" style="width:${pMaster.toFixed(2)}%"></div>
@@ -2575,6 +2579,7 @@
       </section>
 
       <!-- 4. Calm Grouped Menu (No duplicate hero/tiles clutter) -->
+      <div class="thv-sec-label">복습 · 도구</div>
       <div class="thv-menu-list">
         <button class="thv-menu-item" id="mvMenuDue">
           <div class="thv-mi-left">
@@ -3687,7 +3692,7 @@
                   <button type="button" class="mv-ctx-btn" id="mvToggleCtx">${isAcad ? "토플 학술 ⇄" : "일상 회화 ⇄"}</button>
                 </div>
                 <div class="mv-card-right-meta">
-                  <span class="mv-srs-pill">${srsBadge}</span>
+                  ${srsNorm.lv > 0 ? `<span class="mv-srs-pill">${srsBadge}</span>` : ""}
                   <button type="button" class="mv-heart-btn ${isBook ? "on" : ""}" id="mvHeartBtn" title="${isBook ? "북마크 해제" : "내 단어장 북마크"}" aria-label="북마크">${isBook ? svgIcon("bookmarkFill", 16) : svgIcon("bookmark", 16)}</button>
                   <button type="button" class="mv-heart-btn" id="mvCardAudioBtn" title="발음 듣기 (Alt+A)" aria-label="발음 듣기">${svgIcon("sound", 16)}</button>
                 </div>
@@ -3718,15 +3723,6 @@
             <!-- Lower English Blank Zone -->
             <div class="mv-card-bottom">
               <div class="mv-en-prompt ${isAcad ? "acad" : ""}">${enBlankHtml}</div>
-              <div class="mv-tap-tip">예문 속 다른 영단어를 누르면 바로 사전 학습·내 단어장 저장</div>
-
-              ${!isGraded ? `
-                <div class="thv-hint-strip" role="group" aria-label="힌트 도구">
-                  <button type="button" class="thv-hchip ${UI.mvHintLevel >= 1 ? "used" : ""}" id="mvHFirst">${svgIcon("spark", 12)} 첫 글자</button>
-                  <button type="button" class="thv-hchip ${UI.mvHintLevel >= 2 ? "used" : ""}" id="mvHCore">${svgIcon("bulb", 12)} 코어 힌트</button>
-                  <button type="button" class="thv-hchip ${UI.mvHintLevel >= 3 ? "used" : ""}" id="mvHHalf">${svgIcon("eye", 12)} 절반 공개</button>
-                </div>
-              ` : ""}
 
               ${isGraded ? `
                 <div class="mv-answer-reveal">
@@ -3877,7 +3873,7 @@
           playSfx("nearmiss");
           renderVocabBody(container, words, dayTheme);
         } else {
-          recordWrongAndRetry(`입력한 '${val}' 대신 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 확인하세요.`);
+          recordWrongAndRetry(`복습할 단어가 생겼어요 · 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 확인해 보세요.`);
         }
       };
 
@@ -3928,7 +3924,7 @@
           UI.mvHintLevel += 1;
           renderVocabBody(container, words, dayTheme);
         } else {
-          recordWrongAndRetry(`정답은 '${exactAnswer}'입니다. 소리 내어 한 번 따라 읽어 보세요.`);
+          recordWrongAndRetry(`정답은 '${exactAnswer}'입니다. 소리를 들으며 한 번 따라 읽어 보세요.`);
         }
       };
       const liveBlankEl = container.querySelector("#mvLiveBlank");
@@ -6614,6 +6610,142 @@
     }, true);
   }
 
+  function openQuickDictionaryModal() {
+    const modal = document.getElementById("wordStudyModal");
+    if (!modal) return;
+    const close = () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    const findMatches = (q) => {
+      const term = String(q || "").trim().toLowerCase();
+      if (!term) return [];
+      const out = [];
+      const seen = new Set();
+      const push = (item) => {
+        const key = String(item.word || "").toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        out.push(item);
+      };
+      for (const c of (STATE.customVocab || [])) {
+        if ((c.word || "").toLowerCase().includes(term) || (c.meaning_ko || "").toLowerCase().includes(term)) {
+          push({ word: c.word, meaning_ko: c.meaning_ko || "(뜻 입력 필요)", tag: "내 단어장", example_en: c.example_en || "" });
+          if (out.length >= 6) return out;
+        }
+      }
+      for (const w of (DATA?.vocab || [])) {
+        if ((w.word || "").toLowerCase().includes(term) || (w.meaning_ko || "").toLowerCase().includes(term)) {
+          push({ word: w.word, meaning_ko: w.meaning_ko, tag: `Day ${w.day}`, example_en: w.example_conv || w.example_en || "" });
+          if (out.length >= 6) return out;
+        }
+      }
+      return out;
+    };
+
+    const renderResults = (query) => {
+      const box = modal.querySelector("#qdResults");
+      if (!box) return;
+      const trimmed = String(query || "").trim();
+      if (!trimmed) {
+        box.innerHTML = `<div class="qd-empty">궁금한 영어 단어나 한글 뜻을 입력하고 <strong>검색</strong>을 누르세요.</div>`;
+        return;
+      }
+      const hits = findMatches(trimmed);
+      const exactHit = hits.some((h) => h.word.toLowerCase() === trimmed.toLowerCase());
+      const rowsHtml = hits.map((h) => `
+        <div class="qd-result-item" data-qd-word="${esc(h.word)}" data-qd-ex="${esc(h.example_en)}" role="button" tabindex="0">
+          <div class="qd-res-left">
+            <strong>${esc(h.word)}</strong>
+            <small>${esc(h.meaning_ko)}</small>
+          </div>
+          <div class="qd-res-right">
+            <span class="qd-tag">${esc(h.tag)}</span>
+            <button type="button" class="qd-say-btn" data-qd-say="${esc(h.word)}" aria-label="발음 듣기">${svgIcon("sound", 15)}</button>
+          </div>
+        </div>
+      `).join("");
+      const extRow = (!exactHit && /^[a-zA-Z][a-zA-Z\s'-]*$/.test(trimmed)) ? `
+        <button type="button" class="qd-ext-btn" id="qdExtLookupBtn">
+          ${svgIcon("search", 16)} <span><strong>‘${esc(trimmed)}’</strong> 외부 영한 사전에서 찾기 →</span>
+        </button>
+      ` : "";
+      box.innerHTML = (rowsHtml || "") + (extRow || (!hits.length ? `<div class="qd-empty">일치하는 단어가 없습니다. 영단어를 입력하면 외부 사전에서 찾아볼 수 있어요.</div>` : ""));
+
+      box.querySelectorAll("[data-qd-say]").forEach((sb) => {
+        sb.onclick = (ev) => {
+          ev.stopPropagation();
+          AudioEngine.speak(sb.dataset.qdSay);
+        };
+      });
+      box.querySelectorAll("[data-qd-word]").forEach((row) => {
+        const go = () => openWordStudySheet(row.dataset.qdWord, row.dataset.qdEx || "", "사전 검색");
+        row.onclick = (ev) => { if (!ev.target.closest("button")) go(); };
+        row.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } };
+      });
+      const extBtn = box.querySelector("#qdExtLookupBtn");
+      if (extBtn) extBtn.onclick = () => openWordStudySheet(trimmed, "", "사전 검색");
+    };
+
+    const doSubmit = () => {
+      const val = (modal.querySelector("#qdSearchInp")?.value || "").trim();
+      if (!val) { modal.querySelector("#qdSearchInp")?.focus(); return; }
+      const hits = findMatches(val);
+      if (hits.length === 1 && hits[0].word.toLowerCase() === val.toLowerCase()) {
+        openWordStudySheet(hits[0].word, hits[0].example_en || "", "사전 검색");
+        return;
+      }
+      if (/^[a-zA-Z][a-zA-Z\s'-]*$/.test(val)) {
+        openWordStudySheet(val, "", "사전 검색");
+      } else if (hits.length) {
+        openWordStudySheet(hits[0].word, hits[0].example_en || "", "사전 검색");
+      } else {
+        renderResults(val);
+      }
+    };
+
+    modal.innerHTML = `
+      <div class="ws-card qd-card" role="dialog" aria-modal="true" aria-label="빠른 영한 사전">
+        <div class="ws-head" style="margin-bottom:14px">
+          <div>
+            <div class="ws-word" style="font-size:1.25rem">빠른 영한 사전</div>
+          </div>
+          <button type="button" class="btn-icon" id="qdCloseBtn" aria-label="닫기">${svgIcon("x", 18)}</button>
+        </div>
+
+        <form class="qd-search-row" id="qdSearchForm">
+          <input type="text" id="qdSearchInp" placeholder="영단어 또는 한글 뜻 검색 (예: ubiquitous, 분석)" autocomplete="off" autocapitalize="none" spellcheck="false" />
+          <button type="submit" class="btn-primary qd-go-btn">검색</button>
+        </form>
+
+        <div class="qd-results" id="qdResults"></div>
+
+        <label class="qd-toggle-row" for="qdLookupSwitch">
+          <div class="qd-toggle-copy">
+            <strong>지문·선택지 영단어 터치 사전 모드</strong>
+            <small>켜면 객관식 보기(A~D) 안 영단어를 눌러도 바로 뜻이 열립니다</small>
+          </div>
+          <input type="checkbox" class="qd-switch-inp" id="qdLookupSwitch" ${UI.wordLookupMode ? "checked" : ""} />
+        </label>
+      </div>
+    `;
+
+    modal.querySelector("#qdCloseBtn").onclick = close;
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+    const inp = modal.querySelector("#qdSearchInp");
+    const form = modal.querySelector("#qdSearchForm");
+    const sw = modal.querySelector("#qdLookupSwitch");
+    inp.oninput = () => renderResults(inp.value);
+    form.onsubmit = (e) => { e.preventDefault(); doSubmit(); };
+    sw.onchange = () => toggleWordLookupMode(sw.checked);
+
+    renderResults("");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    setTimeout(() => inp.focus(), 40);
+  }
+
   function openWordStudySheet(rawWord, contextSentence = "", sourceLabel = "") {
     const modal = document.getElementById("wordStudyModal");
     if (!modal) return;
@@ -6623,6 +6755,7 @@
     const master = findInMasterVocab(cleanWord);
     const custom = !master ? findInCustomVocab(cleanWord) : null;
     let isSaved = master ? STATE.bookmarks.includes(master.id) : !!custom;
+    let activeTab = "core"; // "core" | "dict" | "quiz"
     let meta = {
       word: master ? master.word : (custom ? custom.word : cleanWord),
       ipa: master ? master.ipa : (custom ? custom.ipa : ""),
@@ -6644,73 +6777,118 @@
       modal.setAttribute("aria-hidden", "true");
     };
 
+    const loadExternalDict = () => {
+      if (masterDictLoaded) return;
+      masterDictLoaded = true;
+      renderSheet(true);
+      lookupWordExternal(meta.word).then((ext) => {
+        if (!modal.classList.contains("open")) return;
+        if (!meta.ipa && ext.ipa) meta.ipa = ext.ipa;
+        if (!meta.pos && ext.pos) meta.pos = ext.pos;
+        if (!meta.core && ext.def_en) meta.core = ext.def_en;
+        if (!meta.example_en && ext.example_en) meta.example_en = ext.example_en;
+        if (ext.dictSenses && ext.dictSenses.length) meta.dictSenses = ext.dictSenses;
+        if (ext.antonyms && ext.antonyms.length) meta.antonyms = ext.antonyms;
+        if (ext.synonyms && ext.synonyms.length) meta.synonyms = Array.from(new Set([...(meta.synonyms || []), ...ext.synonyms])).slice(0, 10);
+        if (ext.examples && ext.examples.length) meta.examples = ext.examples;
+        if ((!meta.meaning_ko || meta.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) meta.meaning_ko = ext.meaning_ko;
+        if (custom) {
+          if (ext.ipa && !custom.ipa) custom.ipa = ext.ipa;
+          if (ext.pos && !custom.pos) custom.pos = ext.pos;
+          if (ext.dictSenses && ext.dictSenses.length) custom.dictSenses = ext.dictSenses;
+          if (ext.examples && ext.examples.length) custom.examples = ext.examples;
+          if (ext.synonyms && ext.synonyms.length) custom.synonyms = meta.synonyms;
+          if (ext.antonyms && ext.antonyms.length) custom.antonyms = ext.antonyms;
+          if ((!custom.meaning_ko || custom.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) custom.meaning_ko = ext.meaning_ko;
+          saveState();
+        }
+        renderSheet(false);
+      });
+    };
+
     const renderSheet = (loadingExt = false) => {
       const srsNorm = master ? normalizeSrsEntry(STATE.vocabSrs[master.id]) : (custom ? normalizeSrsEntry(STATE.vocabSrs[custom.id]) : null);
+
+      let tabBodyHtml = "";
+      if (activeTab === "core") {
+        tabBodyHtml = `
+          <div class="ws-tab-panel">
+            ${meta.core ? `<div class="ws-core-text">${esc(meta.core)}</div>` : ""}
+            ${master && master.self_interp_ko ? `<div class="ws-note-line"><strong>말하기 감각</strong> ${esc(master.self_interp_ko)}</div>` : ""}
+            ${meta.example_en ? `
+              <div class="ws-example-box">
+                <div class="ws-ex-head">
+                  <span>${meta.context_en ? "방금 본 문맥" : "예문"}</span>
+                  <button type="button" class="ws-mini-audio" id="wsSpeakExBtn">${svgIcon("sound", 14)} 듣기</button>
+                </div>
+                <div class="ws-ex-en">${highlightWordsInText(meta.example_en, [meta.word, cleanWord])}</div>
+                ${meta.example_ko ? `<div class="ws-ex-ko">${esc(meta.example_ko)}</div>` : ""}
+              </div>
+            ` : `<div class="qd-empty">이 단어의 예문은 ‘사전 뜻 전체’ 탭에서 확인할 수 있습니다.</div>`}
+            ${meta.synonyms && meta.synonyms.length ? `<div class="ws-note-line"><strong>동의어</strong> ${esc(meta.synonyms.join(" · "))}</div>` : ""}
+            ${master && master.collocations && master.collocations.length ? `<div class="ws-note-line"><strong>짝꿍</strong> ${esc(master.collocations.join(" · "))}</div>` : ""}
+            ${master && master.family && master.family.length ? `<div class="ws-note-line"><strong>파생어</strong> ${esc(master.family.join(" · "))}</div>` : ""}
+          </div>
+        `;
+      } else if (activeTab === "dict") {
+        if (loadingExt) {
+          tabBodyHtml = `<div class="ws-tab-panel"><div class="qd-empty">사전 전체 의미를 불러오는 중입니다…</div></div>`;
+        } else if (meta.dictSenses && meta.dictSenses.length) {
+          tabBodyHtml = `<div class="ws-tab-panel">${renderDictSensesHtml(meta.dictSenses, meta.synonyms, meta.antonyms)}</div>`;
+        } else {
+          tabBodyHtml = `<div class="ws-tab-panel"><div class="qd-empty">추가 품사별 사전 풀이를 찾지 못했습니다.</div></div>`;
+        }
+      } else {
+        tabBodyHtml = `
+          <div class="ws-tab-panel">
+            <div class="ws-quiz-hint">첫 글자를 보고 철자를 직접 입력해 보세요. 맞히면 <strong>+5 XP</strong>!</div>
+            <div class="ws-mini-quiz">
+              <input type="text" id="wsQuizInp" placeholder="${esc(meta.word[0] + "·".repeat(Math.max(1, meta.word.length - 1)))}" autocomplete="off" autocapitalize="none" spellcheck="false" />
+              <button type="button" class="btn-secondary" id="wsQuizBtn">확인</button>
+            </div>
+            <div id="wsQuizFb" style="font-size:var(--t-caption);margin-top:8px"></div>
+          </div>
+        `;
+      }
+
       modal.innerHTML = `
-        <div class="ws-card" role="dialog" aria-label="단어 학습">
+        <div class="ws-card" role="dialog" aria-modal="true" aria-label="단어 학습">
+          <!-- 1. Hero Word + Pronunciation (Zero Box Clutter) -->
           <div class="ws-head">
-            <div>
-              <div class="ws-word">${esc(meta.word)}</div>
+            <div class="ws-hero-left">
+              <div class="ws-hero-word-row">
+                <div class="ws-word">${esc(meta.word)}</div>
+                <button type="button" class="ws-audio-circle" id="wsSpeakBtn" aria-label="발음 듣기">${svgIcon("sound", 18)}</button>
+              </div>
               <div class="ws-meta">
                 ${meta.ipa ? `<span class="ws-ipa">${esc(meta.ipa)}</span>` : ""}
                 ${meta.pos ? `<span class="badge teal">${esc(meta.pos)}</span>` : ""}
-                ${master ? `<span class="badge">토플 1,500 · Day ${master.day}</span>` : `<span class="ws-source-tag">${esc(sourceLabel || "외부 단어")}</span>`}
+                ${master ? `<span class="badge">Day ${master.day}</span>` : `<span class="ws-source-tag">${esc(sourceLabel || "외부 단어")}</span>`}
                 ${srsNorm && srsNorm.lv > 0 ? `<span class="badge amber">Lv.${srsNorm.lv}</span>` : ""}
               </div>
             </div>
-            <div style="display:flex;gap:6px;align-items:center">
-              <button type="button" class="btn-secondary btn-sm" id="wsSpeakBtn" aria-label="발음 듣기">${svgIcon("sound", 15)}</button>
-              <button type="button" class="btn-icon" id="wsCloseBtn" aria-label="닫기">${svgIcon("x", 16)}</button>
-            </div>
+            <button type="button" class="btn-icon" id="wsCloseBtn" aria-label="닫기">${svgIcon("x", 18)}</button>
           </div>
 
-          <div class="ws-section">
-            <div class="ws-section-label">핵심 뜻 ${loadingExt ? "(사전 전체 의미 불러오는 중…)" : ""}</div>
+          <div class="ws-hero-meaning">
             ${master
-              ? `<div style="font-size:1rem;font-weight:700">${esc(meta.meaning_ko)}</div>`
-              : `<input type="text" class="ws-meaning-inp" id="wsMeaningInp" placeholder="${loadingExt ? "한글 뜻을 불러오는 중…" : "한글 뜻을 직접 입력하거나 수정하세요"}" value="${esc(meta.meaning_ko)}" />`}
-            ${meta.core ? `<div style="font-size:0.84rem;color:var(--muted);margin-top:6px;line-height:1.5">${esc(meta.core)}</div>` : ""}
-            ${master && master.self_interp_ko ? `<div style="font-size:0.82rem;color:var(--mv-violet);margin-top:5px;font-weight:600">· 말하기: ${esc(master.self_interp_ko)}</div>` : ""}
-            ${master && master.collocations && master.collocations.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:5px">짝꿍 표현: ${esc(master.collocations.join(" · "))}</div>` : ""}
-            ${master && master.family && master.family.length ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:4px">파생어: ${esc(master.family.join(" · "))}</div>` : ""}
-            ${(!meta.dictSenses || !meta.dictSenses.length) && meta.synonyms && meta.synonyms.length ? `<div style="font-size:0.8rem;color:var(--mv-emerald);margin-top:6px;font-weight:600">동의어: ${esc(meta.synonyms.join(" · "))}</div>` : ""}
+              ? `<div class="ws-meaning-big">${esc(meta.meaning_ko)}</div>`
+              : `<input type="text" class="ws-meaning-inp" id="wsMeaningInp" placeholder="${loadingExt ? "한글 뜻을 불러오는 중…" : "한글 뜻을 입력하거나 수정하세요"}" value="${esc(meta.meaning_ko)}" />`}
           </div>
 
-          ${meta.dictSenses && meta.dictSenses.length ? `
-            <div class="ws-section">
-              <div class="ws-section-label">사전 전체 의미 (품사별 뜻 · 영영 풀이 · 예문)</div>
-              ${renderDictSensesHtml(meta.dictSenses, meta.synonyms, meta.antonyms)}
-            </div>
-          ` : master && !loadingExt && !masterDictLoaded ? `
-            <div style="margin-top:10px;text-align:right">
-              <button type="button" class="btn-ghost btn-sm" id="wsLoadMoreDictBtn">사전 전체 뜻·예문 더 보기 ▾</button>
-            </div>
-          ` : ""}
-
-          ${meta.example_en ? `
-            <div class="ws-section">
-              <div class="ws-section-label" style="display:flex;justify-content:space-between;align-items:center">
-                <span>${meta.context_en ? "방금 본 문맥 예문" : "문맥 예문"}</span>
-                <button type="button" class="btn-ghost btn-sm" id="wsSpeakExBtn" style="padding:2px 6px">${svgIcon("sound", 13)} 예문 듣기</button>
-              </div>
-              <div style="font-family:var(--font-serif);font-size:0.96rem;line-height:1.55">${highlightWordsInText(meta.example_en, [meta.word, cleanWord])}</div>
-              ${meta.example_ko ? `<div style="font-size:0.82rem;color:var(--muted);margin-top:4px">${esc(meta.example_ko)}</div>` : ""}
-            </div>
-          ` : ""}
-
-          <div class="ws-section">
-            <div class="ws-section-label">미니 따라쓰기 퀴즈 (+5 XP)</div>
-            <div class="ws-mini-quiz">
-              <input type="text" id="wsQuizInp" placeholder="${esc(meta.word[0] + "·".repeat(Math.max(1, meta.word.length - 1)))} 직접 입력해 익히기" autocomplete="off" autocapitalize="none" spellcheck="false" />
-              <button type="button" class="btn-secondary btn-sm" id="wsQuizBtn">확인</button>
-            </div>
-            <div id="wsQuizFb" style="font-size:0.82rem;margin-top:6px"></div>
+          <!-- 2. Single Dominant Primary CTA -->
+          <div class="ws-primary-cta-wrap">
+            <button type="button" class="ws-save-cta ${isSaved ? "btn-teal" : "btn-primary"}" id="wsSaveBtn">${isSaved ? `${svgIcon("check", 16)} 내 단어장에 저장됨` : "+ 내 단어장에 담기"}</button>
+            <button type="button" class="ws-link-btn" id="wsGoWbBtn">내 단어장 열기 →</button>
           </div>
 
-          <div class="ws-actions">
-            <button type="button" class="${isSaved ? "btn-teal" : "btn-primary"}" id="wsSaveBtn">${isSaved ? `${svgIcon("check", 14)} 내 단어장에 저장됨` : "+ 내 단어장에 추가"}</button>
-            <button type="button" class="btn-secondary" id="wsGoWbBtn">내 단어장 열기 →</button>
+          <!-- 3. Clean 3-Tab Detail Area -->
+          <div class="ws-tabs" role="tablist">
+            <button type="button" class="ws-tab ${activeTab === "core" ? "active" : ""}" data-wstab="core" role="tab">예문 · 핵심</button>
+            <button type="button" class="ws-tab ${activeTab === "dict" ? "active" : ""}" data-wstab="dict" role="tab">사전 뜻 전체</button>
+            <button type="button" class="ws-tab ${activeTab === "quiz" ? "active" : ""}" data-wstab="quiz" role="tab">따라쓰기</button>
           </div>
+          ${tabBodyHtml}
         </div>
       `;
 
@@ -6718,20 +6896,18 @@
       modal.querySelector("#wsSpeakBtn").onclick = () => AudioEngine.speak(meta.word);
       const exBtn = modal.querySelector("#wsSpeakExBtn");
       if (exBtn) exBtn.onclick = () => AudioEngine.speak(meta.example_en);
-      const loadMoreDictBtn = modal.querySelector("#wsLoadMoreDictBtn");
-      if (loadMoreDictBtn) {
-        loadMoreDictBtn.onclick = async () => {
-          masterDictLoaded = true;
-          renderSheet(true);
-          const ext = await lookupWordExternal(meta.word);
-          if (!modal.classList.contains("open")) return;
-          meta.dictSenses = ext.dictSenses || [];
-          if (ext.antonyms && ext.antonyms.length) meta.antonyms = ext.antonyms;
-          if (ext.synonyms && ext.synonyms.length) meta.synonyms = Array.from(new Set([...(meta.synonyms || []), ...ext.synonyms])).slice(0, 10);
-          if (ext.examples && ext.examples.length) meta.examples = ext.examples;
+
+      modal.querySelectorAll("[data-wstab]").forEach((tb) => {
+        tb.onclick = () => {
+          activeTab = tb.dataset.wstab;
+          if (activeTab === "dict" && (!meta.dictSenses || !meta.dictSenses.length)) {
+            loadExternalDict();
+            return;
+          }
           renderSheet(false);
+          if (activeTab === "quiz") setTimeout(() => modal.querySelector("#wsQuizInp")?.focus(), 40);
         };
-      }
+      });
 
       const mInp = modal.querySelector("#wsMeaningInp");
       if (mInp) {
@@ -6746,23 +6922,26 @@
 
       const qInp = modal.querySelector("#wsQuizInp");
       const qFb = modal.querySelector("#wsQuizFb");
-      const checkMini = () => {
-        const val = (qInp.value || "").trim().toLowerCase();
-        if (!val) return;
-        if (val === meta.word.toLowerCase() || val === cleanWord.toLowerCase()) {
-          touchStudyDate();
-          addXp(5);
-          playSfx("correct");
-          popXpFloat(5, "단어 익히기!", qInp);
-          saveState();
-          qFb.innerHTML = `<strong style="color:var(--mv-emerald)">${svgIcon("check", 13)} 완벽합니다! 직접 써서 기억이 선명해졌습니다.</strong>`;
-        } else {
-          playSfx("nearmiss");
-          qFb.innerHTML = `<span style="color:var(--amber)">다시 한 번: <strong>${esc(meta.word)}</strong></span>`;
-        }
-      };
-      modal.querySelector("#wsQuizBtn").onclick = checkMini;
-      qInp.onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); checkMini(); } };
+      const qBtn = modal.querySelector("#wsQuizBtn");
+      if (qInp && qBtn && qFb) {
+        const checkMini = () => {
+          const val = (qInp.value || "").trim().toLowerCase();
+          if (!val) return;
+          if (val === meta.word.toLowerCase() || val === cleanWord.toLowerCase()) {
+            touchStudyDate();
+            addXp(5);
+            playSfx("correct");
+            popXpFloat(5, "단어 익히기!", qInp);
+            saveState();
+            qFb.innerHTML = `<strong style="color:var(--mv-emerald)">${svgIcon("check", 14)} 완벽해요! 직접 써서 기억이 선명해졌습니다.</strong>`;
+          } else {
+            playSfx("nearmiss");
+            qFb.innerHTML = `<span style="color:var(--amber)">다시 한 번: <strong>${esc(meta.word)}</strong></span>`;
+          }
+        };
+        qBtn.onclick = checkMini;
+        qInp.onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); checkMini(); } };
+      }
 
       modal.querySelector("#wsSaveBtn").onclick = () => {
         if (master) {
@@ -7623,9 +7802,9 @@
     document.getElementById("closeDrawerBtn").onclick = () => drawer.classList.remove("open");
     drawer.onclick = (e) => { if (e.target === drawer) drawer.classList.remove("open"); };
 
-    // Word lookup mode toggle & global English word click-to-study
+    // Word lookup quick dictionary modal & global English word click-to-study
     const wlBtn = document.getElementById("wordLookupModeBtn");
-    if (wlBtn) wlBtn.onclick = () => toggleWordLookupMode();
+    if (wlBtn) wlBtn.onclick = () => openQuickDictionaryModal();
     const wlOffBtn = document.getElementById("lookupActiveOffBtn");
     if (wlOffBtn) wlOffBtn.onclick = () => toggleWordLookupMode(false);
     bindWordTapDelegation();
