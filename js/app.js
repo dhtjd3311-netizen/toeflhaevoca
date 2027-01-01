@@ -6458,26 +6458,96 @@
     return [...customItems.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)), ...bmItems];
   }
 
+  const hasHangul = (s) => /[가-힣]/.test(String(s || ""));
+  const DICT_POS_KO = {
+    noun: "명사",
+    verb: "동사",
+    adjective: "형용사",
+    adverb: "부사",
+    preposition: "전치사",
+    conjunction: "접속사",
+    pronoun: "대명사",
+    interjection: "감탄사",
+    determiner: "한정사",
+    exclamation: "감탄사",
+  };
+  const DICT_POS_EN_FROM_KO = {
+    "명사": "noun",
+    "동사": "verb",
+    "형용사": "adjective",
+    "부사": "adverb",
+    "전치사": "preposition",
+    "접속사": "conjunction",
+    "대명사": "pronoun",
+    "감탄사": "interjection",
+    "한정사": "determiner",
+  };
+  const DICT_IRREGULAR_MAP = {
+    children: "child", went: "go", gone: "go", rebuilt: "rebuild", built: "build",
+    better: "good", best: "good", worse: "bad", worst: "bad", held: "hold",
+    kept: "keep", led: "lead", found: "find", taken: "take", took: "take",
+    given: "give", gave: "give", grown: "grow", grew: "grow", known: "know",
+    knew: "know", shown: "show", showed: "show", written: "write", wrote: "write",
+    spoken: "speak", spoke: "speak", broken: "break", broke: "break", chosen: "choose",
+    chose: "choose", fallen: "fall", fell: "fall", seen: "see", saw: "see",
+    made: "make", said: "say", told: "tell", thought: "think", brought: "bring",
+    bought: "buy", caught: "catch", taught: "teach", sought: "seek", fought: "fight",
+    lost: "lose", paid: "pay", met: "meet", slept: "sleep", dealt: "deal",
+    people: "person", men: "man", women: "woman", teeth: "tooth", feet: "foot",
+    mice: "mouse", fungi: "fungus", bacteria: "bacterium", phenomena: "phenomenon",
+    criteria: "criterion", analyses: "analysis", hypotheses: "hypothesis", crises: "crisis",
+    panicking: "panic", panicked: "panic", mimicking: "mimic", mimicked: "mimic",
+  };
+
+  function getDictLemmaCandidates(raw) {
+    const clean = String(raw || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, "");
+    if (!clean) return [];
+    const cands = [clean];
+    const push = (w) => { if (w && w.length >= 2 && !cands.includes(w)) cands.push(w); };
+    if (DICT_IRREGULAR_MAP[clean]) push(DICT_IRREGULAR_MAP[clean]);
+    if (clean.includes("-")) push(clean.replace(/-/g, " "));
+    if (clean.endsWith("ies") && clean.length > 4) push(clean.slice(0, -3) + "y");
+    if (clean.endsWith("ied") && clean.length > 4) push(clean.slice(0, -3) + "y");
+    if (clean.endsWith("ves") && clean.length > 4) {
+      push(clean.slice(0, -3) + "f");
+      push(clean.slice(0, -3) + "fe");
+    }
+    if (clean.endsWith("es") && clean.length > 3) push(clean.slice(0, -2));
+    if (clean.endsWith("s") && !clean.endsWith("ss") && clean.length > 3) push(clean.slice(0, -1));
+    if (clean.endsWith("ed") && clean.length > 4) {
+      push(clean.slice(0, -2));
+      push(clean.slice(0, -1));
+      if (clean.length > 5 && clean[clean.length - 3] === clean[clean.length - 4]) push(clean.slice(0, -3));
+      if (clean.endsWith("cked") && clean.length > 5) push(clean.slice(0, -3));
+    }
+    if (clean.endsWith("ing") && clean.length > 5) {
+      push(clean.slice(0, -3));
+      push(clean.slice(0, -3) + "e");
+      if (clean.length > 6 && clean[clean.length - 4] === clean[clean.length - 5]) push(clean.slice(0, -4));
+      if (clean.endsWith("cking") && clean.length > 6) push(clean.slice(0, -4));
+    }
+    if (clean.endsWith("ier") && clean.length > 4) push(clean.slice(0, -3) + "y");
+    if (clean.endsWith("iest") && clean.length > 5) push(clean.slice(0, -4) + "y");
+    if (clean.endsWith("er") && clean.length > 4) {
+      push(clean.slice(0, -2));
+      push(clean.slice(0, -1));
+      if (clean.length > 5 && clean[clean.length - 3] === clean[clean.length - 4]) push(clean.slice(0, -3));
+    }
+    if (clean.endsWith("est") && clean.length > 5) {
+      push(clean.slice(0, -3));
+      push(clean.slice(0, -2));
+      if (clean.length > 6 && clean[clean.length - 4] === clean[clean.length - 5]) push(clean.slice(0, -4));
+    }
+    if (clean.endsWith("ly") && clean.length > 4) push(clean.slice(0, -2));
+    if (clean.endsWith("ily") && clean.length > 5) push(clean.slice(0, -3) + "y");
+    return cands.slice(0, 8);
+  }
+
   function findInMasterVocab(raw) {
     if (!DATA || !Array.isArray(DATA.vocab)) return null;
     const clean = String(raw || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, "");
     if (clean.length < 2) return null;
-    const cands = [clean];
-    if (clean.endsWith("ies") && clean.length > 4) cands.push(clean.slice(0, -3) + "y");
-    if (clean.endsWith("ied") && clean.length > 4) cands.push(clean.slice(0, -3) + "y");
-    if (clean.endsWith("es") && clean.length > 3) cands.push(clean.slice(0, -2));
-    if (clean.endsWith("s") && !clean.endsWith("ss") && clean.length > 3) cands.push(clean.slice(0, -1));
-    if (clean.endsWith("ed") && clean.length > 4) {
-      cands.push(clean.slice(0, -2));
-      cands.push(clean.slice(0, -1));
-      if (clean.length > 5 && clean[clean.length - 3] === clean[clean.length - 4]) cands.push(clean.slice(0, -3));
-    }
-    if (clean.endsWith("ing") && clean.length > 5) {
-      cands.push(clean.slice(0, -3));
-      cands.push(clean.slice(0, -3) + "e");
-      if (clean.length > 6 && clean[clean.length - 4] === clean[clean.length - 5]) cands.push(clean.slice(0, -4));
-    }
-    if (clean.endsWith("ly") && clean.length > 4) cands.push(clean.slice(0, -2));
+    const cands = getDictLemmaCandidates(clean);
     for (const c of cands) {
       const hit = DATA.vocab.find((w) => w.word && w.word.toLowerCase() === c);
       if (hit) return hit;
@@ -6526,9 +6596,50 @@
     return html + synHtml + antHtml;
   }
 
+  async function dictFetchJson(url, ms = 4000) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    try {
+      const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!r.ok) return null;
+      return await r.json().catch(() => null);
+    } catch {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function dictSensesHaveHangul(senses) {
+    return Array.isArray(senses) && senses.some((g) =>
+      (Array.isArray(g.ko_terms) && g.ko_terms.some(hasHangul)) ||
+      (Array.isArray(g.defs) && g.defs.some((d) => hasHangul(d && d.ko)))
+    );
+  }
+
+  function cleanDictKoText(raw) {
+    return String(raw || "")
+      .replace(/\(\s*(?:→|↔|=|약어)[^)]*\)/g, "")
+      .replace(/\(\s*\)/g, "")
+      .replace(/\s*,\s*$/g, "")
+      .replace(/\.+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   async function lookupWordExternal(word) {
+    const clean = String(word || "").trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, "");
+    if (!clean) {
+      return { baseWord: "", ipa: "", pos: "", def_en: "", example_en: "", examples: [], synonyms: [], antonyms: [], meaning_ko: "", dictSenses: [] };
+    }
+    if (!UI.dictMemCache) UI.dictMemCache = {};
+    const cached = UI.dictMemCache[clean];
+    if (cached && hasHangul(cached.meaning_ko)) {
+      return JSON.parse(JSON.stringify(cached));
+    }
+
     const out = {
-      baseWord: word.toLowerCase(),
+      baseWord: clean,
       ipa: "",
       pos: "",
       def_en: "",
@@ -6539,72 +6650,271 @@
       meaning_ko: "",
       dictSenses: [],
     };
-    const safe = encodeURIComponent(word.toLowerCase());
+    const safe = encodeURIComponent(clean);
+    const lemmaCands = getDictLemmaCandidates(clean);
+
     // 1st priority: Cloudflare Worker rich dictionary endpoint (/api/dict)
-    try {
-      const r = await fetch(`${CLOUD_API_BASE}/api/dict?word=${safe}`);
-      if (r.ok) {
-        const j = await r.json();
-        if (j && j.ok) {
-          out.baseWord = j.baseWord || out.baseWord;
-          out.ipa = j.ipa || "";
-          out.pos = j.pos || "";
-          out.meaning_ko = j.meaning_ko || "";
-          out.dictSenses = Array.isArray(j.dictSenses) ? j.dictSenses : [];
-          out.synonyms = Array.isArray(j.synonyms) ? j.synonyms : [];
-          out.antonyms = Array.isArray(j.antonyms) ? j.antonyms : [];
-          out.examples = Array.isArray(j.examples) ? j.examples : [];
-          const d0 = out.dictSenses[0] && out.dictSenses[0].defs && out.dictSenses[0].defs[0];
-          if (d0) {
-            out.def_en = d0.en || "";
-            out.example_en = d0.example || out.examples[0] || "";
-          } else if (out.examples[0]) {
-            out.example_en = out.examples[0];
+    const j = await dictFetchJson(`${CLOUD_API_BASE}/api/dict?word=${safe}`, 3500);
+    if (j && j.ok) {
+      out.baseWord = j.baseWord || out.baseWord;
+      out.ipa = j.ipa || "";
+      out.pos = j.pos || "";
+      if (hasHangul(j.meaning_ko)) out.meaning_ko = cleanDictKoText(j.meaning_ko);
+      out.dictSenses = Array.isArray(j.dictSenses) ? j.dictSenses : [];
+      out.synonyms = Array.isArray(j.synonyms) ? j.synonyms : [];
+      out.antonyms = Array.isArray(j.antonyms) ? j.antonyms : [];
+      out.examples = Array.isArray(j.examples) ? j.examples : [];
+      const d0 = out.dictSenses[0] && out.dictSenses[0].defs && out.dictSenses[0].defs[0];
+      if (d0) {
+        out.def_en = d0.en || "";
+        out.example_en = d0.example || out.examples[0] || "";
+      } else if (out.examples[0]) {
+        out.example_en = out.examples[0];
+      }
+      // ONLY early-return when Worker returned a real Hangul Korean meaning AND senses
+      if (hasHangul(out.meaning_ko) && out.dictSenses.length > 0) {
+        out.pos = DICT_POS_KO[String(out.pos || "").toLowerCase()] || out.pos;
+        UI.dictMemCache[clean] = JSON.parse(JSON.stringify(out));
+        return out;
+      }
+    }
+
+    // 2nd priority (Browser CORS fallback chain): Google Translate GTX + DictionaryAPI.dev in parallel
+    const fetchGtxDict = async (q) => {
+      const trData = await dictFetchJson(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&dt=bd&q=${encodeURIComponent(q)}`, 4500);
+      let primaryKo = "";
+      const koByPos = {};
+      const extraSyns = [];
+      if (Array.isArray(trData)) {
+        if (Array.isArray(trData[0])) {
+          const joined = trData[0].map((seg) => (seg && seg[0]) || "").join("").trim();
+          if (hasHangul(joined)) primaryKo = cleanDictKoText(joined);
+        }
+        if (Array.isArray(trData[1])) {
+          for (const group of trData[1]) {
+            const rawPos = String(group[0] || "").trim().toLowerCase();
+            const pos = DICT_POS_EN_FROM_KO[rawPos] || rawPos;
+            const terms = Array.isArray(group[1])
+              ? group[1].map((t) => cleanDictKoText(t)).filter(hasHangul).slice(0, 6)
+              : [];
+            if (pos && terms.length) koByPos[pos] = terms;
+            if (Array.isArray(group[2])) {
+              for (const row of group[2].slice(0, 4)) {
+                if (Array.isArray(row[1])) {
+                  for (const s of row[1].slice(0, 4)) {
+                    const sv = String(s).trim().toLowerCase();
+                    if (sv && sv !== clean && sv !== out.baseWord && !extraSyns.includes(sv)) extraSyns.push(sv);
+                  }
+                }
+              }
+            }
           }
-          if (out.meaning_ko || out.dictSenses.length) return out;
         }
       }
-    } catch {}
+      return { primaryKo, koByPos, extraSyns };
+    };
 
-    // Fallback: direct dictionaryapi.dev + MyMemory
-    await Promise.allSettled([
-      fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${safe}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((arr) => {
-          if (!Array.isArray(arr) || !arr[0]) return;
-          const entry = arr[0];
-          out.ipa = entry.phonetic || (entry.phonetics || []).find((p) => p.text)?.text || "";
-          const senses = [];
-          const syns = [];
-          const ants = [];
-          const exs = [];
-          for (const m of (entry.meanings || []).slice(0, 4)) {
-            const defs = [];
-            for (const d of (m.definitions || []).slice(0, 3)) {
-              if (d.definition) defs.push({ en: d.definition, ko: "", example: d.example || "" });
-              if (d.example && !exs.includes(d.example)) exs.push(d.example);
-              for (const s of (d.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
-              for (const a of (d.antonyms || [])) if (a && !ants.includes(a)) ants.push(a);
-            }
-            for (const s of (m.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
-            for (const a of (m.antonyms || [])) if (a && !ants.includes(a)) ants.push(a);
-            if (defs.length) senses.push({ pos: m.partOfSpeech || "", pos_ko: m.partOfSpeech || "", ko_terms: [], defs });
+    const fetchDictApiClient = async (cands) => {
+      for (const cand of cands) {
+        const arr = await dictFetchJson(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cand)}`, 3500);
+        if (Array.isArray(arr) && arr[0]) return { cand, entry: arr[0] };
+      }
+      return null;
+    };
+
+    const fetchKoWiktionaryClient = async (cands) => {
+      for (const wc of cands.slice(0, 4)) {
+        const wk = await dictFetchJson(`https://ko.wiktionary.org/w/api.php?action=query&titles=${encodeURIComponent(wc)}&prop=extracts&explaintext=1&format=json&origin=*`, 4000);
+        const pages = Object.values((wk && wk.query && wk.query.pages) || {});
+        const extract = String((pages[0] && pages[0].extract) || "");
+        if (!extract) continue;
+        const enMatch = extract.match(/==\s*영어\s*==([\s\S]*?)(?:\n==[^=]|$)/);
+        if (!enMatch) continue;
+        const section = enMatch[1];
+        const ipaMatch = section.match(/IPA\s*\[([^\]]+)\]/);
+        const ipa = ipaMatch ? `/${ipaMatch[1].trim()}/` : "";
+        const groups = [];
+        const subRe = /===\s*([^=\n]+?)\s*===([\s\S]*?)(?=\n===[^=]|$)/g;
+        let sm;
+        while ((sm = subRe.exec(section)) !== null) {
+          const mPos = sm[1].trim().match(/(명사|동사|형용사|부사|전치사|접속사|대명사|감탄사|한정사)/);
+          if (!mPos) continue;
+          const posKo = mPos[1];
+          const lines = sm[2]
+            .split("\n")
+            .map((l) => l.replace(/^\s*(?:\d+[.)]|[*#•\-:])\s*/, "").trim())
+            .filter((l) => {
+              if (!l || !hasHangul(l) || l.length > 90) return false;
+              if (/^(어원|발음|유의어|반의어|파생어|번역|참고|활용|참조)/.test(l)) return false;
+              if (/참조\s*:/.test(l)) return false;
+              // Skip bilingual example sentences like "A beaver is a rodent. - 비버는 설치류이다."
+              if (/^[A-Z][A-Za-z\s',."\-()?!]{10,}(?:[.\-]\s*|\s+)[가-힣]/.test(l)) return false;
+              if (/^[A-Za-z'’\-]+\s*의\s*(?:복수|과거|과거분사|현재분사|비교급|최상급|3인칭|단수)/.test(l)) return false;
+              return true;
+            })
+            .slice(0, 3)
+            .map((l) => cleanDictKoText(l))
+            .filter((l) => l && hasHangul(l));
+          if (lines.length) {
+            groups.push({
+              pos: DICT_POS_EN_FROM_KO[posKo] || posKo,
+              pos_ko: posKo,
+              ko_terms: lines,
+              defs: lines.map((ko) => ({ en: "", ko, example: "" })),
+            });
           }
-          out.dictSenses = senses;
-          out.pos = senses[0] ? senses[0].pos : "";
-          out.def_en = senses[0] && senses[0].defs[0] ? senses[0].defs[0].en : "";
-          out.example_en = exs[0] || "";
-          out.examples = exs.slice(0, 5);
-          out.synonyms = syns.slice(0, 8);
-          out.antonyms = ants.slice(0, 6);
-        }),
-      fetch(`https://api.mymemory.translated.net/get?q=${safe}&langpair=en|ko`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => {
-          const txt = j && j.responseData && j.responseData.translatedText;
-          if (txt && !/MYMEMORY WARNING/i.test(txt)) out.meaning_ko = txt.trim();
-        }),
+        }
+        if (groups.length) return { cand: wc, ipa, groups };
+      }
+      return null;
+    };
+
+    const needDictApi = !out.dictSenses.length || !out.ipa;
+    const [gtxRes, dictRes] = await Promise.all([
+      hasHangul(out.meaning_ko) && dictSensesHaveHangul(out.dictSenses)
+        ? Promise.resolve({ primaryKo: "", koByPos: {}, extraSyns: [] })
+        : fetchGtxDict(clean),
+      needDictApi ? fetchDictApiClient(lemmaCands) : Promise.resolve(null),
     ]);
+
+    if (dictRes && dictRes.entry) {
+      const entry = dictRes.entry;
+      out.baseWord = dictRes.cand || out.baseWord;
+      if (!out.ipa) out.ipa = entry.phonetic || (entry.phonetics || []).find((p) => p && p.text)?.text || "";
+      if (!out.dictSenses.length) {
+        const senses = [];
+        const syns = [...out.synonyms];
+        const ants = [...out.antonyms];
+        const exs = [...out.examples];
+        for (const m of (entry.meanings || []).slice(0, 4)) {
+          const pos = String(m.partOfSpeech || "").toLowerCase();
+          const defs = [];
+          for (const d of (m.definitions || []).slice(0, 3)) {
+            if (d.definition) defs.push({ en: d.definition, ko: "", example: d.example || "" });
+            if (d.example && !exs.includes(d.example)) exs.push(d.example);
+            for (const s of (d.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
+            for (const a of (d.antonyms || [])) if (a && !ants.includes(a)) ants.push(a);
+          }
+          for (const s of (m.synonyms || [])) if (s && !syns.includes(s)) syns.push(s);
+          for (const a of (m.antonyms || [])) if (a && !ants.includes(a)) ants.push(a);
+          if (defs.length) senses.push({ pos, pos_ko: DICT_POS_KO[pos] || pos, ko_terms: [], defs });
+        }
+        out.dictSenses = senses;
+        out.examples = exs.slice(0, 5);
+        out.synonyms = syns.slice(0, 8);
+        out.antonyms = ants.slice(0, 6);
+      }
+    }
+
+    // Merge GTX POS Korean terms into dictSenses
+    const koByPos = (gtxRes && gtxRes.koByPos) || {};
+    for (const grp of out.dictSenses) {
+      const posKey = String(grp.pos || "").toLowerCase();
+      grp.pos_ko = DICT_POS_KO[posKey] || grp.pos_ko || posKey || "뜻";
+      if ((!Array.isArray(grp.ko_terms) || !grp.ko_terms.some(hasHangul)) && koByPos[posKey]) {
+        grp.ko_terms = koByPos[posKey];
+      }
+    }
+    for (const [pos, terms] of Object.entries(koByPos)) {
+      if (!out.dictSenses.some((s) => String(s.pos || "").toLowerCase() === pos)) {
+        out.dictSenses.push({ pos, pos_ko: DICT_POS_KO[pos] || pos, ko_terms: terms, defs: [] });
+      }
+    }
+    if (gtxRes && gtxRes.extraSyns && gtxRes.extraSyns.length) {
+      out.synonyms = Array.from(new Set([...out.synonyms, ...gtxRes.extraSyns])).slice(0, 8);
+    }
+
+    // Build concise Hangul meaning_ko if still missing
+    if (!hasHangul(out.meaning_ko)) {
+      const picked = [];
+      const addKo = (v) => {
+        const c = cleanDictKoText(v);
+        if (!c || !hasHangul(c) || picked.includes(c)) return;
+        picked.push(c);
+      };
+      if (gtxRes && gtxRes.primaryKo) addKo(gtxRes.primaryKo);
+      for (const grp of out.dictSenses) {
+        if (Array.isArray(grp.ko_terms)) {
+          for (const t of grp.ko_terms) {
+            addKo(t);
+            if (picked.length >= 3) break;
+          }
+        }
+        if (picked.length >= 3) break;
+      }
+      if (picked.length) out.meaning_ko = picked.slice(0, 3).join(", ");
+    }
+
+    // 3rd priority: Korean Wiktionary CORS fallback
+    if (!hasHangul(out.meaning_ko) || !out.dictSenses.length) {
+      const wkRes = await fetchKoWiktionaryClient(lemmaCands);
+      if (wkRes && wkRes.groups.length) {
+        if (!out.ipa && wkRes.ipa) out.ipa = wkRes.ipa;
+        if (!out.dictSenses.length) {
+          out.dictSenses = wkRes.groups;
+        } else {
+          for (const wg of wkRes.groups) {
+            const match = out.dictSenses.find((s) => String(s.pos || "").toLowerCase() === wg.pos);
+            if (match) {
+              if (!Array.isArray(match.ko_terms) || !match.ko_terms.some(hasHangul)) match.ko_terms = wg.ko_terms;
+              if (Array.isArray(match.defs)) {
+                wg.defs.forEach((wd, i) => {
+                  if (match.defs[i] && !hasHangul(match.defs[i].ko)) match.defs[i].ko = wd.ko;
+                });
+              }
+            } else {
+              out.dictSenses.push(wg);
+            }
+          }
+        }
+        if (!hasHangul(out.meaning_ko)) {
+          out.meaning_ko = wkRes.groups[0].ko_terms.slice(0, 2).join(", ");
+        }
+      }
+    }
+
+    // 4th priority: MyMemory CORS fallback
+    if (!hasHangul(out.meaning_ko)) {
+      const mj = await dictFetchJson(`https://api.mymemory.translated.net/get?q=${safe}&langpair=en|ko`, 3500);
+      const txt = mj && mj.responseData && mj.responseData.translatedText;
+      if (txt && !/MYMEMORY WARNING/i.test(txt) && hasHangul(txt)) {
+        out.meaning_ko = cleanDictKoText(txt);
+      }
+    }
+
+    // Batch-translate up to 6 English-only definitions inside dictSenses via GTX
+    const defsToTr = [];
+    for (const grp of out.dictSenses) {
+      for (const d of (grp.defs || [])) {
+        if (d && d.en && !hasHangul(d.ko) && defsToTr.length < 6) defsToTr.push(d);
+      }
+    }
+    if (defsToTr.length) {
+      const joined = defsToTr.map((d) => String(d.en).replace(/\n+/g, " ")).join("\n");
+      const bj = await dictFetchJson(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&q=${encodeURIComponent(joined)}`, 4500);
+      if (Array.isArray(bj) && Array.isArray(bj[0])) {
+        const fullKo = bj[0].map((seg) => (seg && seg[0]) || "").join("");
+        const lines = fullKo.split("\n");
+        defsToTr.forEach((d, idx) => {
+          const line = (lines[idx] || "").trim();
+          if (hasHangul(line)) d.ko = line;
+        });
+      }
+    }
+
+    const firstPos = out.dictSenses[0] ? String(out.dictSenses[0].pos || "").toLowerCase() : String(out.pos || "").toLowerCase();
+    out.pos = DICT_POS_KO[firstPos] || (out.dictSenses[0] && out.dictSenses[0].pos_ko) || out.pos || "";
+    const d0 = out.dictSenses[0] && out.dictSenses[0].defs && out.dictSenses[0].defs[0];
+    if (d0) {
+      if (!out.def_en) out.def_en = d0.en || "";
+      if (!out.example_en) out.example_en = d0.example || out.examples[0] || "";
+    } else if (!out.example_en && out.examples[0]) {
+      out.example_en = out.examples[0];
+    }
+
+    if (hasHangul(out.meaning_ko)) {
+      UI.dictMemCache[clean] = JSON.parse(JSON.stringify(out));
+    }
     return out;
   }
 
@@ -6713,6 +7023,7 @@
     const modal = document.getElementById("wordStudyModal");
     if (!modal) return;
     const close = () => {
+      modal.dataset.wsReqId = "";
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     };
@@ -6870,8 +7181,12 @@
       antonyms: custom && Array.isArray(custom.antonyms) ? custom.antonyms : [],
     };
     let masterDictLoaded = false;
+    const reqId = String((UI._wsReqId = (UI._wsReqId || 0) + 1));
+    modal.dataset.wsReqId = reqId;
+    const isStale = () => !modal.classList.contains("open") || modal.dataset.wsReqId !== reqId;
 
     const close = () => {
+      modal.dataset.wsReqId = "";
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     };
@@ -6881,7 +7196,7 @@
       masterDictLoaded = true;
       renderSheet(true);
       lookupWordExternal(meta.word).then((ext) => {
-        if (!modal.classList.contains("open")) return;
+        if (isStale()) return;
         if (!meta.ipa && ext.ipa) meta.ipa = ext.ipa;
         if (!meta.pos && ext.pos) meta.pos = ext.pos;
         if (!meta.core && ext.def_en) meta.core = ext.def_en;
@@ -6890,15 +7205,15 @@
         if (ext.antonyms && ext.antonyms.length) meta.antonyms = ext.antonyms;
         if (ext.synonyms && ext.synonyms.length) meta.synonyms = Array.from(new Set([...(meta.synonyms || []), ...ext.synonyms])).slice(0, 10);
         if (ext.examples && ext.examples.length) meta.examples = ext.examples;
-        if ((!meta.meaning_ko || meta.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) meta.meaning_ko = ext.meaning_ko;
+        if ((!hasHangul(meta.meaning_ko) || meta.meaning_ko === "(뜻 입력 필요)") && hasHangul(ext.meaning_ko)) meta.meaning_ko = ext.meaning_ko;
         if (custom) {
           if (ext.ipa && !custom.ipa) custom.ipa = ext.ipa;
-          if (ext.pos && !custom.pos) custom.pos = ext.pos;
-          if (ext.dictSenses && ext.dictSenses.length) custom.dictSenses = ext.dictSenses;
+          if (ext.pos && (!custom.pos || !hasHangul(custom.pos))) custom.pos = ext.pos;
+          if (ext.dictSenses && ext.dictSenses.length && (dictSensesHaveHangul(ext.dictSenses) || !Array.isArray(custom.dictSenses) || !custom.dictSenses.length)) custom.dictSenses = ext.dictSenses;
           if (ext.examples && ext.examples.length) custom.examples = ext.examples;
           if (ext.synonyms && ext.synonyms.length) custom.synonyms = meta.synonyms;
           if (ext.antonyms && ext.antonyms.length) custom.antonyms = ext.antonyms;
-          if ((!custom.meaning_ko || custom.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) custom.meaning_ko = ext.meaning_ko;
+          if ((!hasHangul(custom.meaning_ko) || custom.meaning_ko === "(뜻 입력 필요)") && hasHangul(ext.meaning_ko)) custom.meaning_ko = ext.meaning_ko;
           saveState();
         }
         renderSheet(false);
@@ -7106,28 +7421,35 @@
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
 
-    const needsExtLoad = !master && (!custom || !custom.meaning_ko || !Array.isArray(custom.dictSenses) || !custom.dictSenses.length);
+    const customNeedsHeal = custom && (
+      !hasHangul(custom.meaning_ko) ||
+      custom.meaning_ko === "(뜻 입력 필요)" ||
+      !Array.isArray(custom.dictSenses) ||
+      !custom.dictSenses.length ||
+      !dictSensesHaveHangul(custom.dictSenses)
+    );
+    const needsExtLoad = !master && (!custom || customNeedsHeal);
     if (needsExtLoad) {
       renderSheet(true);
       lookupWordExternal(cleanWord).then((ext) => {
-        if (!modal.classList.contains("open")) return;
+        if (isStale()) return;
         if (!meta.ipa && ext.ipa) meta.ipa = ext.ipa;
-        if (!meta.pos && ext.pos) meta.pos = ext.pos;
+        if ((!meta.pos || !hasHangul(meta.pos)) && ext.pos) meta.pos = ext.pos;
         if (!meta.core && ext.def_en) meta.core = ext.def_en;
         if (!meta.example_en && ext.example_en) meta.example_en = ext.example_en;
         if (ext.examples && ext.examples.length) meta.examples = ext.examples;
         if (ext.dictSenses && ext.dictSenses.length) meta.dictSenses = ext.dictSenses;
         if (ext.synonyms && ext.synonyms.length) meta.synonyms = Array.from(new Set([...(meta.synonyms || []), ...ext.synonyms])).slice(0, 8);
         if (ext.antonyms && ext.antonyms.length) meta.antonyms = ext.antonyms;
-        if ((!meta.meaning_ko || meta.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) meta.meaning_ko = ext.meaning_ko;
+        if ((!hasHangul(meta.meaning_ko) || meta.meaning_ko === "(뜻 입력 필요)") && hasHangul(ext.meaning_ko)) meta.meaning_ko = ext.meaning_ko;
         if (custom) {
           if (ext.ipa && !custom.ipa) custom.ipa = ext.ipa;
-          if (ext.pos && !custom.pos) custom.pos = ext.pos;
-          if (ext.dictSenses && ext.dictSenses.length) custom.dictSenses = ext.dictSenses;
+          if (ext.pos && (!custom.pos || !hasHangul(custom.pos))) custom.pos = ext.pos;
+          if (ext.dictSenses && ext.dictSenses.length && (dictSensesHaveHangul(ext.dictSenses) || !Array.isArray(custom.dictSenses) || !custom.dictSenses.length)) custom.dictSenses = ext.dictSenses;
           if (ext.examples && ext.examples.length) custom.examples = ext.examples;
           if (ext.synonyms && ext.synonyms.length) custom.synonyms = meta.synonyms;
           if (ext.antonyms && ext.antonyms.length) custom.antonyms = ext.antonyms;
-          if ((!custom.meaning_ko || custom.meaning_ko === "(뜻 입력 필요)") && ext.meaning_ko) custom.meaning_ko = ext.meaning_ko;
+          if ((!hasHangul(custom.meaning_ko) || custom.meaning_ko === "(뜻 입력 필요)") && hasHangul(ext.meaning_ko)) custom.meaning_ko = ext.meaning_ko;
           saveState();
         }
         renderSheet(false);
