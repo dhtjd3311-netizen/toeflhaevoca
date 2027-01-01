@@ -6,27 +6,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="토플해보카" />
-  <meta name="theme-color" content="#2356B8" />
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png?v=20270102-v5" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20270102-v5" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20270102-v5" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png?v=20270102-v6" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=20270102-v6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20270102-v6" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
-  <link rel="manifest" href="manifest.json?v=20270102-v5" />
+  <link rel="manifest" href="manifest.json?v=20270102-v6" />
   <title>토플해보카 · 45분 TOEFL iBT 2026</title>
-  <link rel="stylesheet" href="css/styles.css?v=20270102-v5" />
+  <link rel="stylesheet" href="css/styles.css?v=20270102-v6" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Clean Consumer EdTech Top Navigation Bar (MalhaeVoca-Style — ZERO Dark Admin Sidebar!) -->
+    <!-- Clean Top Navigation Bar (6-Tab Zero-Overflow Structure with Unified 1.75px Icons) -->
     <header class="topbar" id="topbar">
       <div class="topbar-inner">
         <button class="brand-btn" data-tab="dashboard" aria-label="홈으로">
           <span class="brand-mark" aria-hidden="true">
-            <img src="assets/img/brand-mark.png?v=20270102-v5" alt="" width="30" height="30" style="display:block;border-radius:7px" />
+            <img src="assets/img/brand-mark.png?v=20270102-v6" alt="" width="32" height="32" style="display:block;border-radius:8px" />
           </span>
           <span class="brand-text">
             <strong>토플해보카</strong>
@@ -34,58 +34,119 @@
           </span>
         </button>
 
-        <!-- Desktop Clean Horizontal Pill Navigation -->
+        <!-- Desktop Clean 6-Tab Horizontal Navigation -->
         <nav class="top-nav" id="sideNav" aria-label="주요 메뉴">
-          <button class="nav-item active" data-tab="dashboard">홈</button>
-          <button class="nav-item" data-tab="vocab">어휘 <span class="nav-pill" id="duePill">0</span></button>
-          <button class="nav-item" data-tab="wordbook">내 단어장 <span class="nav-pill" id="wordbookPill">0</span></button>
-          <button class="nav-item" data-tab="bridge">기초 12강</button>
-          <button class="nav-item" data-tab="reading">리딩</button>
-          <button class="nav-item" data-tab="listening">리스닝</button>
-          <button class="nav-item" data-tab="writing">라이팅</button>
-          <button class="nav-item" data-tab="speaking">스피킹</button>
-          <button class="nav-item" data-tab="mock">모의고사</button>
-          <button class="nav-item" data-tab="mistakes">오답 <span class="nav-pill warn" id="mistakePill">0</span></button>
+          <button class="nav-item active" data-tab="dashboard">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+            <span>홈</span>
+          </button>
+          <button class="nav-item" data-tab="vocab">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M7.5 15 10 8.5l2.5 6.5M8.3 13h3.4"/><path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8"/></svg>
+            <span>어휘</span>
+            <span class="nav-pill is-zero" id="duePill">0</span>
+          </button>
+          <button class="nav-item" data-tab="wordbook">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1.5 1.5 0 0 1 1.5 1.5V21l-7.5-4.5L4.5 21V5.5A1.5 1.5 0 0 1 6 4Z"/></svg>
+            <span>단어장</span>
+            <span class="nav-pill is-zero" id="wordbookPill">0</span>
+          </button>
+          <button class="nav-item" data-tab="bridge">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>기초 12강</span>
+          </button>
+          <button class="nav-item" data-tab="reading" data-lab-group="1">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg>
+            <span>실전 4영역</span>
+          </button>
+          <button class="nav-item" data-tab="mistakes">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l2.5 2"/></svg>
+            <span>오답</span>
+            <span class="nav-pill warn is-zero" id="mistakePill">0</span>
+          </button>
         </nav>
 
         <!-- Clean Right Utility Actions -->
         <div class="topbar-actions">
-          <button class="util-pill" id="wordLookupModeBtn" title="단어 클릭 사전 모드 (켜면 선택지 안 영단어도 클릭해 학습)" aria-label="단어 클릭 사전 모드">사전</button>
+          <button class="util-pill util-lookup" id="wordLookupModeBtn" title="단어 클릭 사전 모드 (켜면 선택지 안 영단어도 클릭해 학습)" aria-label="단어 클릭 사전 모드" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8"/><path d="M11 8v6M8 11h6"/></svg>
+            <span>사전</span>
+          </button>
           <button class="util-pill thv-cloud-btn" id="cloudAuthBtn" title="로그인 및 기기 간 자동 동기화" aria-label="로그인 및 동기화"><span class="cloud-dot" aria-hidden="true"></span><span id="cloudAuthLabel">로그인</span></button>
           <button class="util-pill util-font" id="fontSizeBtn" title="글자 크기 조절 (보통/크게/특대)" aria-label="글자 크기 조절">가+</button>
           <button class="util-pill util-icon" id="themeToggle" title="낮/밤 모드 전환" aria-label="테마 전환">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-          <button class="util-pill util-icon" id="mobileMoreBtn" title="전체 메뉴 및 진도 동기화" aria-label="더보기">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <button class="util-pill util-icon" id="mobileMoreBtn" title="전체 메뉴 및 진도 동기화" aria-label="전체 메뉴">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
           <input type="file" id="importFile" accept=".json" style="display:none" />
         </div>
       </div>
     </header>
 
+    <!-- Active Word-Lookup Mode Helper Banner -->
+    <div class="lookup-active-bar" id="lookupActiveBar" hidden>
+      <div class="lookup-active-inner">
+        <span class="lookup-active-msg">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8"/></svg>
+          사전 모드 켜짐 · 선택지 안 영단어를 눌러도 뜻과 발음이 열립니다
+        </span>
+        <button type="button" class="lookup-active-off" id="lookupActiveOffBtn">끄기</button>
+      </div>
+    </div>
+
     <!-- Slide-Over Sheet / Menu & Sync Drawer (Desktop + Mobile) -->
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-card">
         <div class="drawer-head">
           <div>
-            <strong>전체 학습 메뉴 & 진도 동기화</strong>
+            <strong>전체 학습 메뉴 &amp; 진도 동기화</strong>
             <div class="drawer-sub">어휘 정복 <strong id="sideVocabPct">0 / 1500</strong></div>
           </div>
-          <button class="btn-icon" id="closeDrawerBtn" aria-label="닫기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          <button class="btn-icon" id="closeDrawerBtn" aria-label="닫기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
         <div class="drawer-progress-bar"><div class="drawer-progress-fill" id="sideVocabBar" style="width:0%"></div></div>
         <div class="drawer-grid">
-          <button class="drawer-btn" data-tab="dashboard">홈 대시보드</button>
-          <button class="drawer-btn" data-tab="vocab">1,500 어휘 퀴즈</button>
-          <button class="drawer-btn" data-tab="wordbook">내 단어장</button>
-          <button class="drawer-btn" data-tab="bridge">V-원리 기초 12강</button>
-          <button class="drawer-btn" data-tab="reading">Reading Lab</button>
-          <button class="drawer-btn" data-tab="listening">Listening Lab</button>
-          <button class="drawer-btn" data-tab="writing">Writing Lab</button>
-          <button class="drawer-btn" data-tab="speaking">Speaking Lab</button>
-          <button class="drawer-btn" data-tab="mock">실전 모의고사</button>
-          <button class="drawer-btn" data-tab="mistakes">오답·북마크</button>
+          <button class="drawer-btn" data-tab="dashboard">
+            <span class="drawer-ico dom-mock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg></span>
+            <strong>홈</strong><small>오늘의 퀘스트</small>
+          </button>
+          <button class="drawer-btn" data-tab="vocab">
+            <span class="drawer-ico dom-vocab"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M7.5 15 10 8.5l2.5 6.5M8.3 13h3.4"/></svg></span>
+            <strong>1,500 어휘</strong><small>빈칸 퀴즈 · SRS</small>
+          </button>
+          <button class="drawer-btn" data-tab="wordbook">
+            <span class="drawer-ico dom-wordbook"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1.5 1.5 0 0 1 1.5 1.5V21l-7.5-4.5L4.5 21V5.5A1.5 1.5 0 0 1 6 4Z"/></svg></span>
+            <strong>내 단어장</strong><small>클릭 저장 · 북마크</small>
+          </button>
+          <button class="drawer-btn" data-tab="bridge">
+            <span class="drawer-ico dom-bridge"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+            <strong>기초 12강</strong><small>V-원리 구문 뼈대</small>
+          </button>
+          <button class="drawer-btn" data-tab="reading">
+            <span class="drawer-ico dom-reading"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg></span>
+            <strong>리딩</strong><small>CTW · 일상 · 학술</small>
+          </button>
+          <button class="drawer-btn" data-tab="listening">
+            <span class="drawer-ico dom-listening"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg></span>
+            <strong>리스닝</strong><small>소리 먼저 4유형</small>
+          </button>
+          <button class="drawer-btn" data-tab="writing">
+            <span class="drawer-ico dom-writing"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <strong>라이팅</strong><small>배열·이메일·토론</small>
+          </button>
+          <button class="drawer-btn" data-tab="speaking">
+            <span class="drawer-ico dom-speaking"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span>
+            <strong>스피킹</strong><small>따라 말하기 · 즉답</small>
+          </button>
+          <button class="drawer-btn" data-tab="mock">
+            <span class="drawer-ico dom-mock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"/></svg></span>
+            <strong>실전 모의고사</strong><small>90분 · 밴드 환산</small>
+          </button>
+          <button class="drawer-btn" data-tab="mistakes">
+            <span class="drawer-ico dom-mistakes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l2.5 2"/></svg></span>
+            <strong>오답 복습</strong><small>틀린 단어 · 문제</small>
+          </button>
         </div>
         <div class="drawer-sync">
           <button class="btn-secondary btn-sm" id="exportBtn">진도 백업 (.json)</button>
@@ -111,23 +172,23 @@
     <!-- Authentic iOS 5-Tab Bottom Bar (Mobile / iPhone Safari) -->
     <nav class="bottom-nav" id="bottomNav" aria-label="하단 탭">
       <button class="bnav-item active" data-tab="dashboard">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
         <small>홈</small>
       </button>
       <button class="bnav-item" data-tab="vocab">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M9 15.5 12 8.5l3 7M10 13.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M7.5 15 10 8.5l2.5 6.5M8.3 13h3.4"/><path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8"/></svg>
         <small>어휘</small>
       </button>
       <button class="bnav-item" data-tab="wordbook">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M6 4.5h11a2 2 0 0 1 2 2V20l-6.5-3.6L6 20V6.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1.5 1.5 0 0 1 1.5 1.5V21l-7.5-4.5L4.5 21V5.5A1.5 1.5 0 0 1 6 4Z"/></svg>
         <small>단어장</small>
       </button>
       <button class="bnav-item" data-tab="reading">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l2.8 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg>
         <small>실전랩</small>
       </button>
       <button class="bnav-item" data-tab="mistakes">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 20.5s-7-4.5-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.7-7 10.2-7 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l2.5 2"/></svg>
         <small>오답</small>
       </button>
     </nav>
@@ -138,7 +199,7 @@
     <div class="lightbox-card">
       <div class="lightbox-head">
         <strong id="lightboxTitle">시각 도해 확대</strong>
-        <button class="btn-icon" id="lightboxClose" aria-label="닫기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        <button class="btn-icon" id="lightboxClose" aria-label="닫기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="lightbox-body">
         <img id="lightboxImg" alt="시각 도해 확대 보기" style="display:none" />
@@ -161,11 +222,11 @@
   <!-- Bundled single-source data & native studio audio manifest (works 100% offline via file:// and http://) -->
   <script src="data/bundle_data.js?v=20261231-unslop"></script>
   <script src="data/audio_manifest.js?v=20261231-unslop"></script>
-  <script src="js/app.js?v=20270102-v5"></script>
+  <script src="js/app.js?v=20270102-v6"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20270102-v5").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20270102-v6").catch(() => {});
       });
     }
   </script>
