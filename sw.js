@@ -1,10 +1,10 @@
 /* 토플해보카 PWA Service Worker — Offline shell + cache-first audio/images */
-const CACHE_NAME = "toeflhaevoca-v20261231-unslop";
+const CACHE_NAME = "toeflhaevoca-v20270102-ds";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/styles.css?v=20261231-unslop",
+  "./css/styles.css?v=20270102-ds",
   "./js/app.js?v=20261231-unslop",
   "./data/bundle_data.js?v=20261231-unslop",
   "./data/audio_manifest.js?v=20261231-unslop",

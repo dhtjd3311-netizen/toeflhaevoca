@@ -32,17 +32,29 @@
   --bg: #F6F7F9;
   --surface: #FFFFFF;
   --surface-alt: #F1F3F6;
+  --surface-container-low: #F8F9FB;
+  --surface-container-high: #EBEEF3;
+  --surface-overlay: #FFFFFF;
   --border: rgba(23, 27, 36, 0.09);
   --text: #171B24;
-  --muted: #5A6373;
+  --muted: #525B6B;
   --danger: #B4323F;
   --danger-soft: #FBEEF0;
   --success: #167A55;
   --success-soft: #EBF5F0;
-  --shadow: 0 4px 18px rgba(27, 31, 42, 0.055);
-  --shadow-lg: 0 12px 32px rgba(30, 64, 130, 0.11);
-  --radius: 20px;
-  --radius-sm: 12px;
+  --shadow: 0 2px 8px rgba(23, 27, 36, 0.05);
+  --shadow-lg: 0 8px 24px rgba(23, 27, 36, 0.09);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "KoPubWorldDotum_Pro", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Charter", "Georgia", "KoPubWorldBatang_Pro", serif;
   --font-mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
@@ -68,9 +80,12 @@
   --bg: #111418;
   --surface: #171B21;
   --surface-alt: #1E232B;
-  --border: rgba(232, 236, 242, 0.09);
+  --surface-container-low: #14181D;
+  --surface-container-high: #222832;
+  --surface-overlay: #272E3A;
+  --border: rgba(232, 236, 242, 0.10);
   --text: #E9EDF3;
-  --muted: #98A2B3;
+  --muted: #9BA5B6;
   --danger: #E57882;
   --danger-soft: rgba(229, 120, 130, 0.13);
   --success: #45B88B;
@@ -2414,9 +2429,12 @@ align-items: center;
   --bg: #111418;
   --surface: #171B21;
   --surface-alt: #1E232B;
-  --border: rgba(232, 236, 242, 0.09);
+  --surface-container-low: #14181D;
+  --surface-container-high: #222832;
+  --surface-overlay: #272E3A;
+  --border: rgba(232, 236, 242, 0.10);
   --text: #E9EDF3;
-  --muted: #98A2B3;
+  --muted: #9BA5B6;
   --mv-violet: #6FA0F5;
   --mv-violet-dark: #5A8CE6;
   --mv-violet-cta: #2E63C9;
@@ -3350,4 +3368,31 @@ body {
   background: var(--surface-alt);
   color: var(--text);
   border: 1px solid var(--border);
+}
+
+/* ---- 6대 공식 디자인 시스템 공통 마감 (M3 · Fluent 2 · IBM Carbon Productive) ---- */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.timer, .score, .stat-num, .badge, .nav-pill, .progress-text, time, [data-count] {
+  font-variant-numeric: tabular-nums;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--mv-violet);
+  outline-offset: 2px;
+}
+button:active { transform: scale(0.985); }
+@media (pointer: coarse) {
+  button, .btn, .nav-item, .nav-pill, .chip, .tab-btn, select {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
