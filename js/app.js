@@ -1628,7 +1628,7 @@
     STATE.fontScale = next;
     applyFontScale();
     saveState();
-    const msg = { md: "글자 크기: 보통 (기본)", lg: "글자 크기: 크게 (110%)", xl: "글자 크기: 아주 크게 (120%)" };
+    const msg = { md: "글자 크기: 보통 (기본)", lg: "글자 크기: 크게 (108%)", xl: "글자 크기: 아주 크게 (116%)" };
     toast(msg[next]);
   }
 
@@ -2942,7 +2942,7 @@
             <span class="badge teal">${esc(ls.toefl_link)}</span>
             <span class="badge">Bridge ${String(ls.number).padStart(2, "0")} / 12</span>
           </div>
-          <h3 style="margin:0 0 10px;color:var(--navy);font-size:21px;line-height:1.4">${esc(ls.title)}</h3>
+          <h3 style="margin:0 0 10px;color:var(--navy);font-size:var(--t-title);line-height:1.4">${esc(ls.title)}</h3>
           <p style="margin-top:0">${esc(ls.summary_ko)}</p>
           ${BRIDGE_DIAGRAM_BY_NUM[ls.number] ? diagramCardHtml(BRIDGE_DIAGRAM_BY_NUM[ls.number].src, BRIDGE_DIAGRAM_BY_NUM[ls.number].title, BRIDGE_DIAGRAM_BY_NUM[ls.number].tag) : ""}
           <div class="callout teal"><div class="callout-head">수능 영어 vs 토플 90+ 핵심 차이</div>${esc(ls.csat_vs_toefl)}</div>
@@ -2950,7 +2950,7 @@
           <h4 style="margin:16px 0 8px;color:var(--navy)">핵심 원리</h4>
           ${ls.core_rules.map((r) => `
             <div class="callout">
-              <div class="callout-head">${esc(r.rule_title)} <code style="font-family:var(--font-mono);color:var(--amber);font-size:12.5px;margin-left:6px">${esc(r.formula)}</code></div>
+              <div class="callout-head">${esc(r.rule_title)} <code style="font-family:var(--font-mono);color:var(--amber);font-size:var(--t-caption);margin-left:6px">${esc(r.formula)}</code></div>
               ${esc(r.explanation_ko)}
             </div>
           `).join("")}
@@ -2962,10 +2962,10 @@
                 <strong style="color:var(--navy)">예문 ${i + 1}. ${esc(ex.en)}</strong>
                 <button class="btn-ghost btn-sm" data-speak="${esc(ex.en)}">${svgIcon("sound", 14)} 듣기</button>
               </div>
-              <div style="color:var(--teal);font-size:13.5px;margin-top:4px;font-weight:600">끊어읽기: ${esc(ex.chunked)}</div>
-              <div style="font-size:13px;color:var(--muted);margin-top:3px">직역: ${esc(ex.literal_ko)}</div>
-              <div style="font-size:13.5px;margin-top:2px">의역: ${esc(ex.natural_ko)}</div>
-              <div style="font-size:12.5px;color:var(--amber);margin-top:4px">· ${esc(ex.grammar_note)}</div>
+              <div style="color:var(--teal);font-size:var(--t-label);margin-top:4px;font-weight:600">끊어읽기: ${esc(ex.chunked)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">직역: ${esc(ex.literal_ko)}</div>
+              <div style="font-size:var(--t-label);margin-top:2px">의역: ${esc(ex.natural_ko)}</div>
+              <div style="font-size:var(--t-caption);color:var(--amber);margin-top:4px">· ${esc(ex.grammar_note)}</div>
             </div>
           `).join("")}
 
@@ -3063,7 +3063,7 @@
         }).join("")}
         <div class="mcq-exp" id="exp_${esc(q.id || idx)}" style="display:${hasPicked ? "block" : "none"}">${hasPicked ? `
           <strong style="color:${isRight ? "var(--success)" : "var(--danger)"}">${isRight ? `${svgIcon("check", 14)} 정답입니다` : `${svgIcon("x", 14)} 오답 · 정답은 (${OPT_LABELS[q.answer]})입니다`}</strong>
-          ${q.evidence_quote ? `<div style="margin:4px 0;font-size:12.5px;color:var(--navy)">근거 문장: "${esc(q.evidence_quote)}"</div>` : ""}
+          ${q.evidence_quote ? `<div style="margin:4px 0;font-size:var(--t-caption);color:var(--navy)">근거 문장: "${esc(q.evidence_quote)}"</div>` : ""}
           <div style="margin-top:4px">${esc(q.explanation_ko)}</div>
         ` : ""}</div>
       </div>`;
@@ -3094,7 +3094,7 @@
         expEl.style.display = "block";
         expEl.innerHTML = `
           <strong style="color:${isRight ? "var(--success)" : "var(--danger)"}">${isRight ? `${svgIcon("check", 14)} 정답입니다` : `${svgIcon("x", 14)} 오답 · 정답은 (${OPT_LABELS[q.answer]})입니다`}</strong>
-          ${q.evidence_quote ? `<div style="margin:4px 0;font-size:12.5px;color:var(--navy)">근거 문장: "${esc(q.evidence_quote)}"</div>` : ""}
+          ${q.evidence_quote ? `<div style="margin:4px 0;font-size:var(--t-caption);color:var(--navy)">근거 문장: "${esc(q.evidence_quote)}"</div>` : ""}
           <div style="margin-top:4px">${esc(q.explanation_ko)}</div>
         `;
         if (onHighlight && q.evidence_quote) onHighlight(q.evidence_quote);
@@ -3310,7 +3310,7 @@
             <div>
               <span class="badge teal">Day ${String(dlg.day).padStart(2, "0")} 실전 회화 다이얼로그</span>
               <h3 style="margin:6px 0 2px;color:var(--navy)">${esc(dlg.title)}</h3>
-              <div style="font-size:13px;color:var(--muted)">${esc(dlg.title_ko)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted)">${esc(dlg.title_ko)}</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button class="btn-teal btn-sm" id="dlgPlayAll">${svgIcon("play", 13)} 전체 대화 듣기</button>
@@ -3341,8 +3341,8 @@
                     <button class="btn-secondary btn-sm" data-dlg-rec="${i}">${svgIcon("mic", 14)} 따라 말하기</button>
                   </div>
                 </div>
-                <div style="font-size:14.6px;line-height:1.6">${highlightWordsInText(t.en, dlg.target_words)}</div>
-                <div class="dlg-ko" style="font-size:12.8px;color:var(--muted);margin-top:3px">${esc(t.ko)}</div>
+                <div style="font-size:var(--t-body);line-height:1.6">${highlightWordsInText(t.en, dlg.target_words)}</div>
+                <div class="dlg-ko" style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">${esc(t.ko)}</div>
                 <div id="dlgRecOut_${i}" style="margin-top:5px"></div>
               </div>
             `).join("")}
@@ -3360,11 +3360,11 @@
                   <button class="btn-ghost btn-sm" data-dsp-ans="${i}">모범 답변</button>
                 </div>
               </div>
-              <div style="font-size:12.8px;color:var(--muted);margin-top:3px">${esc(sp.prompt_ko)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">${esc(sp.prompt_ko)}</div>
               <div id="dspRec_${i}" style="margin-top:6px"></div>
               <div id="dspAns_${i}" style="display:none;margin-top:8px" class="callout teal">
                 <div><strong>모범 답변:</strong> ${highlightWordsInText(sp.sample_answer, dlg.target_words)} <button class="btn-ghost btn-sm" data-dsp-say="${i}" aria-label="모범 답변 듣기">${svgIcon("sound", 15)}</button></div>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:3px">${esc(sp.sample_ko)}</div>
+                <div style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">${esc(sp.sample_ko)}</div>
               </div>
             </div>
           `).join("")}
@@ -4167,7 +4167,7 @@
 
           <!-- Korean Prompt (Top) -->
           <div class="mv-ko-sub">${esc(w.word)} (${esc(w.pos)}) · ${esc(w.meaning_ko)}</div>
-          <div class="mv-ko-prompt" style="font-size:1.22rem">${esc(w.example_conv_ko || w.meaning_ko)}</div>
+          <div class="mv-ko-prompt">${esc(w.example_conv_ko || w.meaning_ko)}</div>
 
           <!-- Soft Lime-Green Coaching Box (exact malhaevoca_7.jpg!) -->
           <div class="mv-coach-box">
@@ -4176,7 +4176,7 @@
           </div>
 
           <!-- Target English Sentence -->
-          <div class="mv-en-prompt" style="font-size:1.28rem">${maskedConv}</div>
+          <div class="mv-en-prompt">${maskedConv}</div>
           ${!UI.speakBlankMode && w.example_conv_chunks ? `<div style="font-size:0.84rem;color:var(--mv-green);font-family:var(--font-mono);margin-top:6px">리듬 · ${esc(w.example_conv_chunks)}</div>` : ""}
 
           <div id="spRecStatus" style="font-size:0.85rem;color:var(--mv-violet);font-weight:700;margin-top:12px;text-align:center"></div>
@@ -4277,7 +4277,7 @@
                 <div class="vocab-row">
                   <div class="vocab-left">
                     <div class="${UI.coverEn ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">
-                      <div style="font-size:12px;color:var(--muted);margin-bottom:2px">
+                      <div style="font-size:var(--t-micro);color:var(--muted);margin-bottom:2px">
                         <span>${String(idx + 1).padStart(2, "0")}</span>
                         <span style="color:var(--teal);font-weight:700;margin-left:6px">${esc(w.pos)}</span>
                       </div>
@@ -4285,26 +4285,26 @@
                     </div>
                     <div class="vocab-ipa" style="margin-top:2px">${esc(w.ipa)}</div>
                     <div class="vocab-ctw" style="margin-top:6px"><span style="color:var(--muted);font-weight:500">CTW</span> ${esc(mask)}</div>
-                    ${w.collocations?.length ? `<div style="font-size:12.4px;color:var(--muted);margin-top:8px;line-height:1.55"><div style="font-size:11.5px;font-weight:700;margin-bottom:2px">짝꿍 표현</div>${w.collocations.map((c) => `<div>${esc(c)}</div>`).join("")}</div>` : ""}
+                    ${w.collocations?.length ? `<div style="font-size:var(--t-caption);color:var(--muted);margin-top:8px;line-height:1.55"><div style="font-size:var(--t-micro);font-weight:700;margin-bottom:2px">짝꿍 표현</div>${w.collocations.map((c) => `<div>${esc(c)}</div>`).join("")}</div>` : ""}
                   </div>
                   <div class="${UI.coverKo ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">
                     <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
                       <span class="vocab-meaning">${esc(w.meaning_ko)}</span>
-                      ${w.synonyms?.length ? `<span style="font-size:13px;color:var(--teal);font-weight:600;letter-spacing:0">유의어 · ${esc(w.synonyms.join(" · "))}</span>` : ""}
+                      ${w.synonyms?.length ? `<span style="font-size:var(--t-caption);color:var(--teal);font-weight:600;letter-spacing:0">유의어 · ${esc(w.synonyms.join(" · "))}</span>` : ""}
                     </div>
                     ${w.core_image_ko ? `
                       <div class="vocab-core-note">
                         <div><strong style="color:var(--navy);margin-right:6px">코어 이미지</strong>${esc(w.core_image_ko)}</div>
-                        ${w.meaning_shift_ko ? `<div style="font-size:13.3px;color:var(--muted);margin-top:3px">↳ ${esc(w.meaning_shift_ko)}</div>` : ""}
+                        ${w.meaning_shift_ko ? `<div style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">↳ ${esc(w.meaning_shift_ko)}</div>` : ""}
                       </div>
-                    ` : (w.nuance_ko ? `<div style="font-size:13.8px;color:var(--muted);margin:6px 0">· ${esc(w.nuance_ko)}</div>` : "")}
+                    ` : (w.nuance_ko ? `<div style="font-size:var(--t-label);color:var(--muted);margin:6px 0">· ${esc(w.nuance_ko)}</div>` : "")}
                     ${UI.showEx ? `
                       <div class="vocab-grid-lines">
                         <div class="vocab-lbl teal">회화</div>
                         <div>
                           <div class="vocab-en-conv">${highlightWordsInText(convEx, hlTargets)}</div>
                           <div class="vocab-ex-ko">${esc(w.example_conv_ko || "")}</div>
-                          ${w.self_interp_ko ? `<div style="font-size:13.2px;margin-top:4px"><strong style="color:var(--amber);margin-right:5px">셀프 통역</strong>${esc(w.self_interp_ko)}</div>` : ""}
+                          ${w.self_interp_ko ? `<div style="font-size:var(--t-caption);margin-top:4px"><strong style="color:var(--amber);margin-right:5px">셀프 통역</strong>${esc(w.self_interp_ko)}</div>` : ""}
                           ${w.example_conv_chunks ? `<div class="vocab-rhythm">리듬 · ${esc(w.example_conv_chunks)}</div>` : ""}
                         </div>
                         <div class="vocab-lbl navy">토플</div>
@@ -4313,12 +4313,12 @@
                           <div class="vocab-ex-ko">${esc(w.example_acad_ko || w.example_ko)}</div>
                         </div>
                         <div class="vocab-lbl muted">참고</div>
-                        <div style="font-size:13px;color:var(--muted);line-height:1.7">
+                        <div style="font-size:var(--t-caption);color:var(--muted);line-height:1.7">
                           ${w.family?.length ? `<div>파생 · ${esc(w.family.join(" · "))}</div>` : ""}
                           ${w.tip_ko ? `<div style="color:var(--amber)">· ${esc(w.tip_ko)}</div>` : ""}
                         </div>
                       </div>
-                    ` : `<div style="font-size:13px;color:var(--muted);margin-top:6px">파생 · ${esc(w.family.join(" · "))}</div>`}
+                    ` : `<div style="font-size:var(--t-caption);color:var(--muted);margin-top:6px">파생 · ${esc(w.family.join(" · "))}</div>`}
                   </div>
                   <div class="vocab-actions">
                     <button class="btn-secondary btn-sm" data-say="${esc(w.word)}" title="단어 발음">발음</button>
@@ -4358,7 +4358,7 @@
       const convFront = w.example_conv || w.example_en;
       container.innerHTML = `
         <div class="flashcard-wrap">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:var(--t-caption);color:var(--muted);flex-wrap:wrap;gap:6px">
             <span>카드 ${UI.fcIndex + 1} / ${words.length} (Day ${w.day})</span>
             <div style="display:flex;gap:6px">
               <button class="btn-sm ${UI.fcContextFront ? "btn-teal" : "btn-secondary"}" id="fcCtxTog">${UI.fcContextFront ? "앞면: 예문 문맥" : "앞면: 표제어"}</button>
@@ -4368,27 +4368,27 @@
           <div class="flashcard" id="fcCard">
             <span class="badge teal" style="margin-bottom:10px">${esc(w.pos)}</span>
             ${UI.fcContextFront && !UI.fcFlipped ? `
-              <div style="font-size:19px;font-weight:700;color:var(--navy);line-height:1.5">${highlightWordsInText(convFront, [w.word])}</div>
-              <div style="font-size:13px;color:var(--muted);margin-top:8px">이 회화 예문 속에서 강조된 단어의 정확한 뜻과 뉘앙스는?</div>
+              <div style="font-size:1.25rem;font-weight:700;color:var(--navy);line-height:1.5">${highlightWordsInText(convFront, [w.word])}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted);margin-top:8px">이 회화 예문 속에서 강조된 단어의 정확한 뜻과 뉘앙스는?</div>
             ` : `
               <div class="fc-word">${esc(w.word)}</div>
               <div class="fc-ipa">${esc(w.ipa)}</div>
             `}
             ${UI.fcFlipped ? `
               <div class="fc-back">
-                <div style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px">${esc(w.meaning_ko)}</div>
-                ${w.core_image_ko ? `<div style="font-size:13px;padding:6px 9px;background:var(--surface-alt);border-left:3px solid var(--navy);border-radius:0 6px 6px 0;margin-bottom:6px"><strong>V-원리:</strong> ${esc(w.core_image_ko)}${w.meaning_shift_ko ? `<br><small style="color:var(--muted)">확장: ${esc(w.meaning_shift_ko)}</small>` : ""}</div>` : (w.nuance_ko ? `<div style="font-size:13.2px;color:var(--navy);margin-bottom:6px">· ${esc(w.nuance_ko)}</div>` : "")}
-                ${w.self_interp_ko ? `<div style="font-size:12.5px;color:var(--amber);margin-bottom:6px"><strong>셀프 통역:</strong> ${esc(w.self_interp_ko)}</div>` : ""}
-                <div style="font-size:12.8px;color:var(--teal);margin-bottom:8px">유의어: ${esc(w.synonyms.join(", "))} | 짝꿍: ${esc((w.collocations || []).join(" / "))}</div>
+                <div style="font-size:var(--t-title-sm);font-weight:700;color:var(--navy);margin-bottom:4px">${esc(w.meaning_ko)}</div>
+                ${w.core_image_ko ? `<div style="font-size:var(--t-caption);padding:6px 9px;background:var(--surface-alt);border-left:3px solid var(--navy);border-radius:0 6px 6px 0;margin-bottom:6px"><strong>V-원리:</strong> ${esc(w.core_image_ko)}${w.meaning_shift_ko ? `<br><small style="color:var(--muted)">확장: ${esc(w.meaning_shift_ko)}</small>` : ""}</div>` : (w.nuance_ko ? `<div style="font-size:var(--t-caption);color:var(--navy);margin-bottom:6px">· ${esc(w.nuance_ko)}</div>` : "")}
+                ${w.self_interp_ko ? `<div style="font-size:var(--t-caption);color:var(--amber);margin-bottom:6px"><strong>셀프 통역:</strong> ${esc(w.self_interp_ko)}</div>` : ""}
+                <div style="font-size:var(--t-caption);color:var(--teal);margin-bottom:8px">유의어: ${esc(w.synonyms.join(", "))} | 짝꿍: ${esc((w.collocations || []).join(" / "))}</div>
                 <div style="padding:10px 12px;background:var(--teal-soft);border-radius:8px;margin-bottom:10px">
                   <div class="vocab-en-conv">회화: ${highlightWordsInText(convFront, [w.ctw_target, w.word])}</div>
                   <div class="vocab-ex-ko">${esc(w.example_conv_ko || "")}</div>
                 </div>
                 <div class="vocab-en-acad" style="margin-bottom:3px">학술: ${highlightWordsInText(w.example_acad || w.example_en, [w.ctw_target, w.word])}</div>
                 <div class="vocab-ex-ko" style="margin-bottom:8px">${esc(w.example_acad_ko || w.example_ko)}</div>
-                <div style="font-size:12.3px;color:var(--amber)">팁: ${esc(w.tip_ko)}</div>
+                <div style="font-size:var(--t-caption);color:var(--amber)">팁: ${esc(w.tip_ko)}</div>
               </div>
-            ` : `<p style="color:var(--muted);margin-top:22px;font-size:13.3px">카드를 탭하면 뉘앙스와 2중 예문이 표시됩니다</p>`}
+            ` : `<p style="color:var(--muted);margin-top:22px;font-size:var(--t-caption)">카드를 탭하면 뉘앙스와 2중 예문이 표시됩니다</p>`}
           </div>
           ${UI.fcFlipped ? `
             <div class="srs-btns">
@@ -4448,7 +4448,7 @@
             <button class="btn-ghost btn-sm" id="ctwSayBtn">${svgIcon("sound", 14)} 문장 듣기</button>
           </div>
           <div class="ctw-passage" style="margin:14px 0">${sentenceHtml}</div>
-          <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px">
+          <div style="font-size:var(--t-label);color:var(--muted);margin-bottom:14px">
             뜻 힌트: <strong>${esc(w.meaning_ko)}</strong> (${esc(w.pos)}) · 남은 글자 수: ${missing.length}자
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -4519,7 +4519,7 @@
       container.innerHTML = `
         <div class="card" style="max-width:560px;margin:0 auto;text-align:center">
           <h3>퀴즈 완료</h3>
-          <div style="font-size:38px;font-weight:700;color:var(--teal);margin:10px 0">${qs.score} / ${qs.items.length} (${pct}%)</div>
+          <div style="font-size:2.25rem;font-weight:700;color:var(--teal);margin:10px 0">${qs.score} / ${qs.items.length} (${pct}%)</div>
           <p style="color:var(--muted)">틀린 단어는 자동으로 오답노트에 저장되었습니다.</p>
           <button class="btn-primary" id="quizRetry">새 퀴즈 다시 풀기</button>
         </div>
@@ -4531,13 +4531,13 @@
     const cur = qs.items[qs.idx];
     container.innerHTML = `
       <div class="card" style="max-width:620px;margin:0 auto">
-        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:var(--t-caption);color:var(--muted);margin-bottom:10px">
           <span>문제 ${qs.idx + 1} / ${qs.items.length}</span>
           <span>현재 점수: ${qs.score}</span>
         </div>
         <div style="text-align:center;margin:14px 0 20px">
-          <div style="font-size:28px;font-weight:700;color:var(--navy)">${esc(cur.word.word)}</div>
-          <div style="font-size:13.5px;color:var(--muted)">${esc(cur.word.ipa)} · ${esc(cur.word.pos)}</div>
+          <div style="font-size:1.75rem;font-weight:700;color:var(--navy)">${esc(cur.word.word)}</div>
+          <div style="font-size:var(--t-label);color:var(--muted)">${esc(cur.word.ipa)} · ${esc(cur.word.pos)}</div>
         </div>
         ${cur.opts.map((o, i) => `<button class="mcq-opt" data-qo="${i}"><strong>(${OPT_LABELS[i]})</strong><span>${esc(o)}</span></button>`).join("")}
       </div>
@@ -4595,7 +4595,7 @@
         ${["ctw", "daily", "academic"].map((k) => `
           <div class="card">
             <h3 class="card-title">${esc(tg[k].title)}</h3>
-            ${tg[k].principles.map((p) => `<div class="callout"><div class="callout-head">${esc(p.name)}</div>${esc(p.detail)}${p.example ? `<div style="margin-top:4px;font-size:12.5px;color:var(--muted)">예: ${esc(p.example)}</div>` : ""}</div>`).join("")}
+            ${tg[k].principles.map((p) => `<div class="callout"><div class="callout-head">${esc(p.name)}</div>${esc(p.detail)}${p.example ? `<div style="margin-top:4px;font-size:var(--t-caption);color:var(--muted)">예: ${esc(p.example)}</div>` : ""}</div>`).join("")}
           </div>
         `).join("")}
       `;
@@ -4690,7 +4690,7 @@
           slot.classList.remove("correct", "wrong");
           slot.classList.add(ok ? "correct" : "wrong");
           if (ok) right++;
-          return `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:13px">
+          return `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:var(--t-caption)">
             <strong style="color:${ok ? "var(--success)" : "var(--danger)"}">(${b.num}) ${esc(b.full_word)}</strong>
             <span class="badge">${esc(b.pos)}</span> — ${esc(b.clue_ko)}
           </div>`;
@@ -4793,11 +4793,11 @@
             </div>
             <div class="callout">
               <div class="callout-head">전문 한국어 번역</div>
-              ${item.translation_ko.map((t, i) => `<p style="margin:4px 0;font-size:13.2px"><strong>[P${i + 1}]</strong> ${esc(t)}</p>`).join("")}
+              ${item.translation_ko.map((t, i) => `<p style="margin:4px 0;font-size:var(--t-caption)"><strong>[P${i + 1}]</strong> ${esc(t)}</p>`).join("")}
             </div>
             <div class="callout amber">
               <div class="callout-head">핵심 구문 직독직해</div>
-              ${item.key_sentences.map((k) => `<div style="margin-bottom:8px"><strong>${esc(k.chunked)}</strong><br><span style="font-size:12.8px">${esc(k.ko)}</span><br><small style="color:var(--amber)">${esc(k.syntax_note)}</small></div>`).join("")}
+              ${item.key_sentences.map((k) => `<div style="margin-bottom:8px"><strong>${esc(k.chunked)}</strong><br><span style="font-size:var(--t-caption)">${esc(k.ko)}</span><br><small style="color:var(--amber)">${esc(k.syntax_note)}</small></div>`).join("")}
             </div>
           </div>
         </div>
@@ -4907,7 +4907,7 @@
               <button class="btn-ghost btn-sm" data-cr-txt="${i}">대본 보기</button>
             </div>
           </div>
-          <div id="crTxt_${i}" style="display:${hasPicked ? "block" : "none"};padding:8px 10px;background:var(--surface-alt);border-radius:6px;margin-bottom:8px;font-size:13.8px">
+          <div id="crTxt_${i}" style="display:${hasPicked ? "block" : "none"};padding:8px 10px;background:var(--surface-alt);border-radius:6px;margin-bottom:8px;font-size:var(--t-label)">
             <strong>"${esc(item.speaker_prompt)}"</strong><br><small style="color:var(--muted)">${esc(item.prompt_ko)}</small>
           </div>
           ${item.options.map((o, oi) => {
@@ -5031,7 +5031,7 @@
           <button class="btn-teal" id="lPlayBtn">${svgIcon("play", 13)} 실전 오디오 재생</button>
           <button class="btn-secondary" id="lStopBtn">■ 정지</button>
           <span class="audio-studio-pill" id="lVoiceBadge">${esc(studioBadgeText)}</span>
-          <span id="lNowPlaying" style="font-size:13px;color:var(--muted)">먼저 스크립트를 보지 않고 들으면서 메모해 보세요.</span>
+          <span id="lNowPlaying" style="font-size:var(--t-caption);color:var(--muted)">먼저 스크립트를 보지 않고 들으면서 메모해 보세요.</span>
           <button class="btn-ghost btn-sm" style="margin-left:auto" id="lScriptTog">스크립트 · 번역 보기</button>
         </div>
 
@@ -5040,7 +5040,7 @@
             <div class="callout-head">스크립트 & 한국어 번역</div>
             ${segments.map((s, i) => `<div id="lSeg_${i}" style="padding:5px 6px;border-radius:6px;margin-bottom:4px">
               <strong>[${esc(s.label)}]</strong> ${esc(s.text)}
-              <div style="font-size:12.5px;color:var(--muted)">${esc(s.ko)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted)">${esc(s.ko)}</div>
             </div>`).join("")}
           </div>
           <div class="callout teal">
@@ -5055,13 +5055,13 @@
             ${item.dictation_lines.map((dl, di) => `
               <div style="margin:8px 0;padding:8px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px">
-                  <span style="font-size:13.8px">${esc(dl.masked_text)}</span>
+                  <span style="font-size:var(--t-label)">${esc(dl.masked_text)}</span>
                   <button class="btn-ghost btn-sm" data-dict-play="${di}">${svgIcon("sound", 14)} 문장 듣기</button>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
                   ${dl.answers.map((ans, ai) => `<input type="text" data-dict-inp="${di}_${ai}" placeholder="빈칸 ${ai + 1}" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;width:130px;font-family:var(--font-mono);background:var(--surface-alt);color:var(--text)" />`).join("")}
                   <button class="btn-sm btn-secondary" data-dict-chk="${di}">확인</button>
-                  <span id="dictFb_${di}" style="font-size:12.5px"></span>
+                  <span id="dictFb_${di}" style="font-size:var(--t-caption)"></span>
                 </div>
               </div>
             `).join("")}
@@ -5180,13 +5180,13 @@
               <div class="callout-head">${esc(m.mistake)}</div>
               <div style="color:var(--danger)">${svgIcon("x", 13)} ${esc(m.wrong)}</div>
               <div style="color:var(--teal)">${svgIcon("check", 13)} ${esc(m.right)}</div>
-              <div style="font-size:12.8px;margin-top:3px">${esc(m.tip_ko)}</div>
+              <div style="font-size:var(--t-caption);margin-top:3px">${esc(m.tip_ko)}</div>
             </div>
           `).join("")}
         </div>
         <div class="card">
           <h3 class="card-title">Build a Sentence 12대 핵심 문형</h3>
-          ${si.build_sentence_patterns.map((p) => `<div style="padding:8px 0;border-bottom:1px solid var(--border)"><strong>${p.pattern_no}. ${esc(p.name)}</strong> <code style="color:var(--teal);font-family:var(--font-mono);font-size:12.5px">${esc(p.formula)}</code><div>${esc(p.example_en)} <small style="color:var(--muted)">(${esc(p.example_ko)})</small></div></div>`).join("")}
+          ${si.build_sentence_patterns.map((p) => `<div style="padding:8px 0;border-bottom:1px solid var(--border)"><strong>${p.pattern_no}. ${esc(p.name)}</strong> <code style="color:var(--teal);font-family:var(--font-mono);font-size:var(--t-caption)">${esc(p.formula)}</code><div>${esc(p.example_en)} <small style="color:var(--muted)">(${esc(p.example_ko)})</small></div></div>`).join("")}
         </div>
         <div class="grid-2">
           <div class="card">
@@ -5207,7 +5207,7 @@
       body.innerHTML = `
         <div class="toolbar">
           ${[1, 2, 3].map((s) => `<button class="btn-sm ${UI.writingIdx.bsSet === s ? "btn-primary" : "btn-secondary"}" data-bsset="${s}">Set ${s} (12문항)</button>`).join("")}
-          <span style="font-size:13px;color:var(--muted);margin-left:auto">단어 카드를 순서대로 클릭해 문장을 조립하세요 (권장: 문항당 45초)</span>
+          <span style="font-size:var(--t-caption);color:var(--muted);margin-left:auto">단어 카드를 순서대로 클릭해 문장을 조립하세요 (권장: 문항당 45초)</span>
         </div>
         <div id="bsList"></div>
       `;
@@ -5235,11 +5235,11 @@
         <div class="split-pane">
           <div class="card">
             <h3 class="card-title">${esc(item.title)} <span class="badge teal">To: ${esc(item.recipient)}</span></h3>
-            <div style="white-space:pre-line;font-size:14.2px;margin-bottom:10px">${esc(item.prompt_en)}</div>
+            <div style="white-space:pre-line;font-size:var(--t-body);margin-bottom:10px">${esc(item.prompt_en)}</div>
             <div class="callout"><div class="callout-head">한국어 안내</div>${esc(item.prompt_ko)}</div>
             <div style="margin-top:10px">
-              <strong style="font-size:13px;color:var(--navy)">필수 체크리스트</strong>
-              ${item.checklist.map((c) => `<label style="display:flex;gap:7px;font-size:13px;margin-top:4px"><input type="checkbox" style="accent-color:var(--teal)" /><span>${esc(c)}</span></label>`).join("")}
+              <strong style="font-size:var(--t-caption);color:var(--navy)">필수 체크리스트</strong>
+              ${item.checklist.map((c) => `<label style="display:flex;gap:7px;font-size:var(--t-caption);margin-top:4px"><input type="checkbox" style="accent-color:var(--teal)" /><span>${esc(c)}</span></label>`).join("")}
             </div>
           </div>
           <div class="card">
@@ -5257,14 +5257,14 @@
             <div class="card">
               <h3 class="card-title">Band 4.5 기준 답안 <span class="badge">${item.model_band45.word_count}w</span></h3>
               <div><strong>Subject:</strong> ${esc(item.model_band45.subject)}</div>
-              <div style="white-space:pre-line;margin:8px 0;font-size:14px">${esc(item.model_band45.body)}</div>
-              <div style="font-size:12.8px;color:var(--muted)">${esc(item.model_band45.ko)}</div>
+              <div style="white-space:pre-line;margin:8px 0;font-size:var(--t-body)">${esc(item.model_band45.body)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted)">${esc(item.model_band45.ko)}</div>
             </div>
             <div class="card" style="border-color:var(--teal)">
               <h3 class="card-title">Band 5.5 고득점 답안 <span class="badge teal">${item.model_band55.word_count}w</span></h3>
               <div><strong>Subject:</strong> ${esc(item.model_band55.subject)}</div>
-              <div style="white-space:pre-line;margin:8px 0;font-size:14px">${esc(item.model_band55.body)}</div>
-              <div style="font-size:12.8px;color:var(--muted)">${esc(item.model_band55.ko)}</div>
+              <div style="white-space:pre-line;margin:8px 0;font-size:var(--t-body)">${esc(item.model_band55.body)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted)">${esc(item.model_band55.ko)}</div>
             </div>
           </div>
           <div class="callout amber">
@@ -5328,7 +5328,7 @@
           <div class="callout"><div class="callout-head">교수 · ${esc(item.professor.name)}</div>${esc(item.professor.prompt)}</div>
           <div class="callout teal"><div class="callout-head">학생 A · ${esc(item.student_a.name)}</div>${esc(item.student_a.post)}</div>
           <div class="callout amber"><div class="callout-head">학생 B · ${esc(item.student_b.name)}</div>${esc(item.student_b.post)}</div>
-          <div style="font-size:12.8px;color:var(--muted);margin-top:8px">${esc(item.prompt_ko)}</div>
+          <div style="font-size:var(--t-caption);color:var(--muted);margin-top:8px">${esc(item.prompt_ko)}</div>
         </div>
         <div class="card">
           <h3 class="card-title">내 토론 게시글 작성 <span class="badge" id="adWc">${wc} words (권장 105–150)</span></h3>
@@ -5343,13 +5343,13 @@
         <div class="grid-2">
           <div class="card">
             <h3 class="card-title">Band 4.5 기준 답안 <span class="badge">${item.model_band45.word_count}w</span></h3>
-            <p style="font-size:14px">${esc(item.model_band45.body)}</p>
-            <p style="font-size:12.8px;color:var(--muted)">${esc(item.model_band45.ko)}</p>
+            <p style="font-size:var(--t-body)">${esc(item.model_band45.body)}</p>
+            <p style="font-size:var(--t-caption);color:var(--muted)">${esc(item.model_band45.ko)}</p>
           </div>
           <div class="card" style="border-color:var(--teal)">
             <h3 class="card-title">Band 5.5 고득점 답안 <span class="badge teal">${item.model_band55.word_count}w</span></h3>
-            <p style="font-size:14px">${esc(item.model_band55.body)}</p>
-            <p style="font-size:12.8px;color:var(--muted)">${esc(item.model_band55.ko)}</p>
+            <p style="font-size:var(--t-body)">${esc(item.model_band55.body)}</p>
+            <p style="font-size:var(--t-caption);color:var(--muted)">${esc(item.model_band55.ko)}</p>
           </div>
         </div>
         <div class="callout amber">
@@ -5400,10 +5400,10 @@
       <div class="card${isDone ? " sp-card-done" : ""}" data-bs-card="${idx}" style="padding:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <span class="badge ${isDone ? "success" : "teal"}">${isDone ? `${svgIcon("check", 12)} 완료 · ` : ""}${esc(bs.id)} · ${esc(bs.pattern)}</span>
-          <span style="font-size:12.5px;color:var(--muted)">${esc(bs.context_prompt)}</span>
+          <span style="font-size:var(--t-caption);color:var(--muted)">${esc(bs.context_prompt)}</span>
         </div>
         <div style="font-weight:700;color:var(--navy);margin-bottom:4px">${esc(bs.lead_in)} … ${esc(bs.ending_punct || ".")}</div>
-        <div class="chip-zone" id="bsZone_${idx}"><span style="font-size:12.5px;color:var(--muted)">아래 단어 카드를 클릭해 순서대로 채우세요</span></div>
+        <div class="chip-zone" id="bsZone_${idx}"><span style="font-size:var(--t-caption);color:var(--muted)">아래 단어 카드를 클릭해 순서대로 채우세요</span></div>
         <div class="chip-pool" id="bsPool_${idx}">
           ${bs.chunks.map((c, ci) => `<button class="word-chip" data-bs="${idx}" data-ci="${ci}">${esc(c)}</button>`).join("")}
         </div>
@@ -5423,7 +5423,7 @@
       const zone = container.querySelector(`#bsZone_${idx}`);
       const pool = container.querySelector(`#bsPool_${idx}`);
       if (!placed[idx].length) {
-        zone.innerHTML = `<span style="font-size:12.5px;color:var(--muted)">아래 단어 카드를 클릭해 순서대로 채우세요</span>`;
+        zone.innerHTML = `<span style="font-size:var(--t-caption);color:var(--muted)">아래 단어 카드를 클릭해 순서대로 채우세요</span>`;
       } else {
         zone.innerHTML = placed[idx].map((ci, pos) => `<button class="word-chip placed" data-rem="${idx}_${pos}">${esc(bs.chunks[ci])}</button>`).join("");
         zone.querySelectorAll("[data-rem]").forEach((b) => {
@@ -5488,7 +5488,7 @@
         fb.innerHTML = `<div class="callout ${ok ? "teal" : "amber"}">
           <strong>${ok ? `${svgIcon("check", 14)} 완벽합니다` : `${svgIcon("x", 14)} 순서가 다릅니다`}</strong><br>
           정답: <strong>${esc(bs.full_sentence)}</strong><br>
-          <span style="font-size:12.8px">${esc(bs.translation_ko)} — ${esc(bs.explanation_ko)}</span>
+          <span style="font-size:var(--t-caption)">${esc(bs.translation_ko)} — ${esc(bs.explanation_ko)}</span>
         </div>`;
         if (ok) {
           const wasDone = !!STATE.completed[bs.id];
@@ -5556,7 +5556,7 @@
         ${diagramCardHtml(DIAGRAMS[11].src, DIAGRAMS[11].title, "Part 4 Speaking")}
         <div class="card">
           <h3 class="card-title">${esc(si.interview_formula.title)}</h3>
-          ${si.interview_formula.steps.map((st) => `<div class="callout teal"><div class="callout-head">${esc(st.step)}</div><div><strong>템플릿:</strong> ${esc(st.template)}</div><div style="font-size:13px;color:var(--muted);margin-top:3px">예: ${esc(st.example)}</div></div>`).join("")}
+          ${si.interview_formula.steps.map((st) => `<div class="callout teal"><div class="callout-head">${esc(st.step)}</div><div><strong>템플릿:</strong> ${esc(st.template)}</div><div style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">예: ${esc(st.example)}</div></div>`).join("")}
         </div>
         <div class="card">
           <h3 class="card-title">Listen & Repeat 핵심 전략</h3>
@@ -5636,13 +5636,13 @@
                 <button class="btn-ghost btn-sm" data-lr-tog="${i}">문장·청크 보기</button>
               </div>
             </div>
-            <div id="lrRecStatus_${i}" style="font-size:13px;color:var(--muted);margin-bottom:6px"></div>
+            <div id="lrRecStatus_${i}" style="font-size:var(--t-caption);color:var(--muted);margin-bottom:6px"></div>
             <div id="lrAudioWrap_${i}"></div>
             <div id="lrText_${i}" style="display:none;margin-top:8px;padding:10px 12px;background:var(--surface-alt);border-radius:8px">
-              <div style="font-size:15.5px;font-weight:700;color:var(--navy)">${esc(s.text)}</div>
-              <div style="font-size:13.2px;color:var(--teal);margin-top:4px">청크: ${esc(s.chunks)}</div>
-              <div style="font-size:12.6px;color:var(--amber);margin-top:2px">강세: ${esc(s.stress_guide)} | 연음: ${esc(s.linking_tip)}</div>
-              <div style="font-size:12.6px;color:var(--muted);margin-top:2px">${esc(s.ko)}</div>
+              <div style="font-size:var(--t-body-lg);font-weight:700;color:var(--navy)">${esc(s.text)}</div>
+              <div style="font-size:var(--t-caption);color:var(--teal);margin-top:4px">청크: ${esc(s.chunks)}</div>
+              <div style="font-size:var(--t-caption);color:var(--amber);margin-top:2px">강세: ${esc(s.stress_guide)} | 연음: ${esc(s.linking_tip)}</div>
+              <div style="font-size:var(--t-caption);color:var(--muted);margin-top:2px">${esc(s.ko)}</div>
             </div>
           </div>`;
         }).join("")}
@@ -5732,25 +5732,25 @@
               <button class="btn-secondary btn-sm" data-ti-model="${i}">모범 스크립트 보기</button>
             </div>
           </div>
-          <div style="font-size:15.5px;font-weight:700;color:var(--navy)">${esc(q.prompt)}</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:3px">${esc(q.prompt_ko)}</div>
-          <div style="font-size:12.5px;color:var(--amber);margin-top:5px">아이디어 출발점: ${esc(q.idea_starters.join("  /  "))}</div>
-          <div id="tiRecStatus_${i}" style="margin-top:10px;font-size:13.2px"></div>
+          <div style="font-size:var(--t-body-lg);font-weight:700;color:var(--navy)">${esc(q.prompt)}</div>
+          <div style="font-size:var(--t-caption);color:var(--muted);margin-top:3px">${esc(q.prompt_ko)}</div>
+          <div style="font-size:var(--t-caption);color:var(--amber);margin-top:5px">아이디어 출발점: ${esc(q.idea_starters.join("  /  "))}</div>
+          <div id="tiRecStatus_${i}" style="margin-top:10px;font-size:var(--t-caption)"></div>
           <div id="tiAudioWrap_${i}"></div>
           <div id="tiModel_${i}" style="display:none;margin-top:12px">
             <div class="grid-2">
               <div class="callout">
                 <div class="callout-head">Band 4.5 모범 스크립트 (${q.model_band45.word_count}w) <button class="btn-ghost btn-sm" data-say-ti="${esc(q.model_band45.script)}" aria-label="음성 듣기">${svgIcon("sound", 15)}</button></div>
                 <div>${esc(q.model_band45.script)}</div>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:5px">${esc(q.model_band45.ko)}</div>
+                <div style="font-size:var(--t-caption);color:var(--muted);margin-top:5px">${esc(q.model_band45.ko)}</div>
               </div>
               <div class="callout teal">
                 <div class="callout-head">Band 5.5 고득점 스크립트 (${q.model_band55.word_count}w) <button class="btn-ghost btn-sm" data-say-ti="${esc(q.model_band55.script)}" aria-label="음성 듣기">${svgIcon("sound", 15)}</button></div>
                 <div>${esc(q.model_band55.script)}</div>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:5px">${esc(q.model_band55.ko)}</div>
+                <div style="font-size:var(--t-caption);color:var(--muted);margin-top:5px">${esc(q.model_band55.ko)}</div>
               </div>
             </div>
-            <div style="font-size:12.5px;color:var(--amber)">핵심 구어 표현: ${q.key_expressions.map((e) => `<strong>${esc(e.en)}</strong> (${esc(e.ko)})`).join("  |  ")}</div>
+            <div style="font-size:var(--t-caption);color:var(--amber)">핵심 구어 표현: ${q.key_expressions.map((e) => `<strong>${esc(e.en)}</strong> (${esc(e.ko)})`).join("  |  ")}</div>
           </div>
         </div>
       `).join("")}
@@ -6087,7 +6087,7 @@
                 const sb = body.querySelector(`#stopMsLr_${i}`);
                 if (sb) sb.onclick = () => MicRecorder.stop();
               }, (url) => {
-                out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio><div style="font-size:12.5px;color:var(--teal)">원문: ${esc(lr.sentences[i].text)}</div>`;
+                out.innerHTML = `<audio controls src="${url}" style="width:100%;height:36px"></audio><div style="font-size:var(--t-caption);color:var(--teal)">원문: ${esc(lr.sentences[i].text)}</div>`;
               }, (msg) => {
                 out.innerHTML = `<small style="color:var(--danger)">${esc(msg)}</small>`;
               });
@@ -6161,7 +6161,7 @@
           <div class="stat-card"><div class="stat-label">추정 총점</div><div class="stat-val" style="color:var(--teal)">Band ${est.band}</div><div class="stat-sub">≈ ${esc(est.legacy)}</div></div>
         </div>
         <button class="btn-primary" id="saveMockBtn">이 성적을 누적 기록에 저장</button>
-        <p style="font-size:12.8px;color:var(--muted);margin-top:8px">※ Speaking·Writing 서술형은 교재 PDF Part 5 모범답안과 비교하거나 채팅창에 답안을 붙여넣어 정밀 첨삭을 받으세요.</p>
+        <p style="font-size:var(--t-caption);color:var(--muted);margin-top:8px">※ Speaking·Writing 서술형은 교재 PDF Part 5 모범답안과 비교하거나 채팅창에 답안을 붙여넣어 정밀 첨삭을 받으세요.</p>
       </div>
     `;
     body.querySelector("#saveMockBtn").onclick = () => {
@@ -6264,7 +6264,7 @@
             </div>
             <div style="font-weight:600;margin:4px 0">${esc(info.stem)}</div>
             <div style="color:var(--teal);font-weight:700">정답: ${esc(info.correctText)}</div>
-            <div style="font-size:13px;margin-top:3px">${esc(info.explanation)}</div>
+            <div style="font-size:var(--t-caption);margin-top:3px">${esc(info.explanation)}</div>
           </div>
         `).join("") : `
           <div class="thv-empty-inline">
