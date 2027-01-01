@@ -3881,6 +3881,51 @@ body.word-lookup-mode .mcq-opt {
   .thv-cloud-btn { padding: 0 9px; font-size: 0.72rem; }
 }
 
+.thv-google-btn {
+  width: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #DADCE0;
+  background: #FFFFFF;
+  color: #1F1F1F;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.thv-google-btn:hover {
+  background: #F8F9FA;
+  border-color: #C6C9CE;
+}
+[data-theme="dark"] .thv-google-btn {
+  background: #1C212B;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #F1F5F9;
+}
+[data-theme="dark"] .thv-google-btn:hover {
+  background: #252C39;
+}
+.thv-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.thv-auth-divider::before,
+.thv-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
 /* ---- 6대 공식 디자인 시스템 공통 마감 (M3 · Fluent 2 · IBM Carbon Productive) ---- */
 body {
   word-break: keep-all;

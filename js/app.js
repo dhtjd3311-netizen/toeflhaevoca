@@ -7073,6 +7073,53 @@
     },
   };
 
+  function handleCloudAuthHashCallback() {
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#thv_auth=")) {
+      const encoded = decodeURIComponent(hash.slice("#thv_auth=".length));
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch {}
+      try {
+        const pad = encoded.length % 4 ? "=".repeat(4 - (encoded.length % 4)) : "";
+        const bin = atob(encoded.replace(/-/g, "+").replace(/_/g, "/") + pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const payload = JSON.parse(new TextDecoder().decode(bytes));
+        if (payload && payload.token && payload.username) {
+          CloudSync.setAuth({
+            token: payload.token,
+            username: payload.username,
+            name: payload.name || "",
+            provider: payload.provider || "google",
+            lastSyncAt: Date.now(),
+          });
+          toast(`Google 계정(${payload.username})으로 로그인되었습니다. 학습 기록을 동기화합니다.`);
+          setTimeout(() => CloudSync.pullAndMerge({ quiet: false }), 100);
+        }
+      } catch {
+        toast("Google 로그인 응답을 처리하지 못했습니다. 다시 시도해 주세요.");
+      }
+      return true;
+    }
+    if (hash.startsWith("#thv_auth_err=")) {
+      const err = decodeURIComponent(hash.slice("#thv_auth_err=".length));
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch {}
+      const msgMap = {
+        not_configured: "Google OAuth 클라이언트 설정(Client ID / Secret)이 아직 연결되지 않았습니다.",
+        unauthorized_email: "허용된 Google 계정이 아닙니다.",
+        email_unverified: "이메일 인증이 완료된 Google 계정으로 다시 시도해 주세요.",
+        invalid_state: "로그인 요청이 만료되었습니다. 다시 'Google로 계속하기'를 눌러 주세요.",
+        access_denied: "Google 로그인이 취소되었습니다.",
+      };
+      toast(msgMap[err] || `Google 로그인 실패 (${err}). 다시 시도해 주세요.`);
+      return true;
+    }
+    return false;
+  }
+
   function openCloudAuthModal() {
     const modal = document.getElementById("thvDialog");
     if (!modal) return;
@@ -7081,12 +7128,13 @@
     const auth = CloudSync.getAuth();
     if (auth && auth.token) {
       const lastStr = auth.lastSyncAt ? new Date(auth.lastSyncAt).toLocaleString("ko-KR") : "방금";
+      const providerBadge = auth.provider === "google" ? `<span class="badge teal">Google 연동</span>` : `<span class="badge">아이디 계정</span>`;
       modal.innerHTML = `
         <div class="ws-card" role="dialog" aria-label="클라우드 동기화 계정">
           <div class="ws-head">
             <div>
               <div class="ws-word" style="font-size:1.25rem">클라우드 동기화</div>
-              <div class="ws-meta"><span class="badge success">${esc(auth.username)}</span> <span>연결됨 · Cloudflare D1</span></div>
+              <div class="ws-meta"><span class="badge success">${esc(auth.username)}</span> ${providerBadge} <span>Cloudflare D1</span></div>
             </div>
             <button type="button" class="btn-icon" id="caClose" aria-label="닫기">${svgIcon("x", 16)}</button>
           </div>
@@ -7127,6 +7175,16 @@
             </div>
             <button type="button" class="btn-icon" id="caClose" aria-label="닫기">${svgIcon("x", 16)}</button>
           </div>
+          <button type="button" class="thv-google-btn" id="caGoogleBtn">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Google로 계속하기</span>
+          </button>
+          <div class="thv-auth-divider"><span>또는 아이디로 로그인</span></div>
           <div class="subtabs" style="margin-bottom:12px">
             <button type="button" class="subtab ${mode === "login" ? "active" : ""}" id="caTabLogin">로그인</button>
             <button type="button" class="subtab ${mode === "register" ? "active" : ""}" id="caTabReg">계정 만들기</button>
@@ -7141,6 +7199,13 @@
         </div>
       `;
       modal.querySelector("#caClose").onclick = close;
+      const gBtn = modal.querySelector("#caGoogleBtn");
+      if (gBtn) {
+        gBtn.onclick = () => {
+          const ret = window.location.origin + window.location.pathname;
+          window.location.href = `${CLOUD_API_BASE}/api/auth/google/start?redirect=${encodeURIComponent(ret)}`;
+        };
+      }
       modal.querySelector("#caTabLogin").onclick = () => { mode = "login"; draw(); };
       modal.querySelector("#caTabReg").onclick = () => { mode = "register"; draw(); };
       const submit = async () => {
@@ -7229,8 +7294,9 @@
     // Cloud Auth & Cross-Device Sync
     const authBtn = document.getElementById("cloudAuthBtn");
     if (authBtn) authBtn.onclick = openCloudAuthModal;
+    const handledOAuth = handleCloudAuthHashCallback();
     CloudSync.updateBadge();
-    if (CloudSync.isLoggedIn()) CloudSync.pullAndMerge({ quiet: true });
+    if (!handledOAuth && CloudSync.isLoggedIn()) CloudSync.pullAndMerge({ quiet: true });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && CloudSync.isLoggedIn()) {
         CloudSync.pullAndMerge({ quiet: true });
