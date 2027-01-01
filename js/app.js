@@ -160,6 +160,7 @@
     UI.mvHintLevel = 0;
     UI.mvAudioHintUsed = false;
     UI.mvNearMissUsed = false;
+    UI.mvWrongTries = 0;
     UI.mvStatus = "idle";
     UI.mvFeedback = "";
   }
@@ -3651,8 +3652,8 @@
         enBlankHtml = `${esc(enSentence)} <span class="mv-blank-box ${blankCls}" id="mvLiveBlank" title="${isGraded ? "" : "탭해서 다음 힌트 보기"}">${buildBlankDisplay()}</span>`;
       }
 
-      const showYellowBanner = UI.mvHintLevel >= 1 || UI.mvStatus === "synonym" || UI.mvStatus === "nearmiss" || UI.mvStatus === "wrong";
-      const showCoreDetail = UI.mvHintLevel >= 2 || UI.mvStatus === "synonym" || UI.mvStatus === "wrong";
+      const showYellowBanner = UI.mvHintLevel >= 1 || UI.mvStatus === "retry" || UI.mvStatus === "synonym" || UI.mvStatus === "nearmiss" || UI.mvStatus === "wrong";
+      const showCoreDetail = UI.mvHintLevel >= 1 || UI.mvStatus === "wrong";
       const pct = Math.round(((sess.idx + (isGraded ? 1 : 0)) / Math.max(1, sess.queue.length)) * 100);
       const maskTargetForHint = (txt) => {
         let s = String(txt || "");
@@ -3706,7 +3707,7 @@
         ? "is-correct"
         : UI.mvStatus === "wrong"
           ? "is-wrong is-shake"
-          : (UI.mvStatus === "nearmiss" || UI.mvStatus === "synonym")
+          : (UI.mvStatus === "retry" || UI.mvStatus === "nearmiss" || UI.mvStatus === "synonym")
             ? "is-nudge"
             : "";
       container.innerHTML = `
@@ -3755,18 +3756,18 @@
               <div class="mv-ko-prompt">${koRendered.html}</div>
             </div>
 
-            <!-- Floating Warm Golden-Yellow Hint & Near-Miss Banner -->
+            <!-- Floating Warm Golden-Yellow Hint & Retry Banner -->
             ${showYellowBanner ? `
-              <div class="mv-nuance-banner">
+              <div class="mv-nuance-banner ${!showCoreDetail ? "is-retry-only" : ""}">
                 ${UI.mvFeedback ? `<div class="thv-hint-fb">${esc(UI.mvFeedback)}</div>` : ""}
-                ${showCoreDetail ? `<div>${svgIcon("bulb", 13)} V-코어: ${esc(bannerCoreText)}</div>` : ""}
-                <small>
-                  품사 ${esc(w.pos)} · ${exactAnswer.length}글자 ·
-                  ${UI.mvHintLevel >= 3
-                    ? `앞 절반 <strong>${esc(exactAnswer.slice(0, getHalfHintLen(exactAnswer)))}</strong>`
-                    : `첫 글자 <strong>${esc(exactAnswer.slice(0, 1))}</strong>`}
-                  ${showCoreDetail && w.synonyms?.length ? ` · 동의어 ${esc(w.synonyms.slice(0, 2).join(", "))}` : ""}
-                </small>
+                ${showCoreDetail ? `
+                  <div>${svgIcon("bulb", 13)} V-코어: ${esc(bannerCoreText)}</div>
+                  <small>
+                    품사 ${esc(w.pos)} · ${exactAnswer.length}글자 ·
+                    첫 글자 <strong>${esc(exactAnswer.slice(0, 1))}</strong>
+                    ${w.synonyms?.length ? ` · 동의어 ${esc(w.synonyms.slice(0, 2).join(", "))}` : ""}
+                  </small>
+                ` : ""}
               </div>
             ` : ""}
 
@@ -3797,9 +3798,9 @@
 
           <!-- Fixed Crisp White MalhaeVoca Bottom Action Dock -->
           <div class="mv-dock">
-            <button class="mv-dock-side" id="mvHintBtn">
-              <span class="mv-dock-ico">${isGraded ? svgIcon("sound", 17) : svgIcon("bulb", 17)}</span>
-              <span>${isGraded ? "다시 듣기" : UI.mvHintLevel < 3 ? `힌트 ${UI.mvHintLevel + 1}/3` : "정답 보기"}</span>
+            <button class="mv-dock-side ${!isGraded && UI.mvHintLevel >= 1 ? "is-reveal" : ""}" id="mvHintBtn">
+              <span class="mv-dock-ico">${isGraded ? svgIcon("sound", 17) : UI.mvHintLevel === 0 ? svgIcon("bulb", 17) : svgIcon("eye", 17)}</span>
+              <span>${isGraded ? "다시 듣기" : UI.mvHintLevel === 0 ? "힌트 보기" : "정답 보기"}</span>
             </button>
 
             ${!isGraded ? `
@@ -3889,7 +3890,7 @@
             sess.retriesCleared++;
             sess.combo++;
             outcome = "hint";
-          } else if (UI.mvHintLevel === 0 && !UI.mvAudioHintUsed) {
+          } else if (UI.mvHintLevel === 0 && !UI.mvAudioHintUsed && !(UI.mvWrongTries > 0)) {
             sess.firstTryRight++;
             sess.combo++;
             outcome = "perfect";
@@ -3911,19 +3912,29 @@
           renderVocabBody(container, words, dayTheme);
         } else if (synSet.has(val)) {
           UI.mvStatus = "synonym";
-          UI.mvHintLevel = Math.max(UI.mvHintLevel, 2);
-          UI.mvFeedback = `'${val}'도 비슷한 뜻입니다. 이번 문맥에서는 아래 코어 이미지에 맞는 단어를 써 볼까요?`;
+          UI.mvWrongTries = (UI.mvWrongTries || 0) + 1;
+          UI.mvInput = "";
+          UI.mvFeedback = `'${val}'도 비슷한 뜻이에요! 이 문맥에 더 어울리는 단어로 다시 생각해 볼까요?`;
           playSfx("nearmiss");
           renderVocabBody(container, words, dayTheme);
         } else if (!UI.mvNearMissUsed && exactAnswer.length >= 5 && levenshtein(val, exactAnswer) <= 2) {
           UI.mvStatus = "nearmiss";
           UI.mvNearMissUsed = true;
-          UI.mvHintLevel = Math.max(UI.mvHintLevel, 1);
-          UI.mvFeedback = `철자가 거의 맞았습니다. 입력한 '${val}'에서 철자 1–2글자만 다시 확인해 보세요.`;
+          UI.mvWrongTries = (UI.mvWrongTries || 0) + 1;
+          UI.mvInput = val;
+          UI.mvFeedback = `철자가 거의 맞았어요! '${val}'에서 1–2글자만 다시 확인해 보세요.`;
           playSfx("nearmiss");
           renderVocabBody(container, words, dayTheme);
         } else {
-          recordWrongAndRetry(`복습할 단어가 생겼어요 · 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 확인해 보세요.`);
+          // MalhaeVoca-style: NEVER spoil the answer immediately on wrong try!
+          UI.mvStatus = "retry";
+          UI.mvWrongTries = (UI.mvWrongTries || 0) + 1;
+          UI.mvInput = "";
+          UI.mvFeedback = UI.mvHintLevel === 0
+            ? "아쉬워요, 다시 한 번 생각해 보세요! 막히면 아래 ‘힌트 보기’를 눌러 보세요."
+            : "조금만 더 생각해 보세요! 힌트를 보고 다시 입력하거나, ‘정답 보기’를 눌러 확인할 수 있어요.";
+          playSfx("nearmiss");
+          renderVocabBody(container, words, dayTheme);
         }
       };
 
@@ -3974,19 +3985,23 @@
       }
       container.querySelector("#mvHintBtn").onclick = () => {
         if (isGraded) { AudioEngine.speak(enSentence); return; }
-        if (UI.mvHintLevel < 3) {
-          UI.mvHintLevel += 1;
+        if (UI.mvHintLevel === 0) {
+          UI.mvHintLevel = 1;
+          UI.mvFeedback = "첫 글자와 V-코어 힌트를 열었어요. 다시 도전하거나 ‘정답 보기’를 눌러 확인하세요.";
           renderVocabBody(container, words, dayTheme);
         } else {
-          recordWrongAndRetry(`정답은 '${exactAnswer}'입니다. 소리를 들으며 한 번 따라 읽어 보세요.`);
+          recordWrongAndRetry(`복습할 단어가 생겼어요 · 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 확인해 보세요.`);
         }
       };
       const liveBlankEl = container.querySelector("#mvLiveBlank");
       if (liveBlankEl && !isGraded) {
         liveBlankEl.onclick = () => {
-          if (UI.mvHintLevel < 3) {
-            UI.mvHintLevel += 1;
+          if (UI.mvHintLevel === 0) {
+            UI.mvHintLevel = 1;
+            UI.mvFeedback = "첫 글자와 V-코어 힌트를 열었어요. 다시 도전하거나 ‘정답 보기’를 눌러 확인하세요.";
             renderVocabBody(container, words, dayTheme);
+          } else {
+            container.querySelector("#mvAnswerInput")?.focus({ preventScroll: true });
           }
         };
       }
@@ -4037,7 +4052,13 @@
           if (e.key === "Enter") { e.preventDefault(); checkAnswer(inp.value); }
           else if (e.altKey && (e.key === "h" || e.key === "H")) {
             e.preventDefault();
-            if (UI.mvHintLevel < 3) { UI.mvHintLevel += 1; renderVocabBody(container, words, dayTheme); }
+            if (UI.mvHintLevel === 0) {
+              UI.mvHintLevel = 1;
+              UI.mvFeedback = "첫 글자와 V-코어 힌트를 열었어요. 다시 도전하거나 ‘정답 보기’를 눌러 확인하세요.";
+              renderVocabBody(container, words, dayTheme);
+            } else {
+              recordWrongAndRetry(`복습할 단어가 생겼어요 · 정답은 '${exactAnswer}'입니다. 코어 이미지와 소리를 함께 확인해 보세요.`);
+            }
           } else if (e.altKey && (e.key === "a" || e.key === "A")) {
             e.preventDefault();
             UI.mvAudioHintUsed = true;

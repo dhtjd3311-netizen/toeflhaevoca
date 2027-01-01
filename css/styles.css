@@ -6259,3 +6259,19 @@ small,
 @media (prefers-reduced-motion: reduce) {
   .thv-guide-card, .mv-ctx-opt { transition: none !important; }
 }
+
+
+/* ---- v10 MalhaeVoca 2-Step Hint -> Reveal Button Distinction ---- */
+#mvHintBtn.is-reveal {
+  color: var(--amber);
+}
+#mvHintBtn.is-reveal .mv-dock-ico {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.mv-nuance-banner.is-retry-only {
+  padding: 11px 16px;
+}
+.mv-nuance-banner.is-retry-only .thv-hint-fb {
+  margin-bottom: 0;
+}
