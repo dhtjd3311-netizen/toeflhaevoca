@@ -1,5 +1,5 @@
 /* 토플해보카 PWA Service Worker — Offline shell + cache-first audio/images */
-const CACHE_NAME = "toeflhaevoca-v20270102-ds";
+const CACHE_NAME = "toeflhaevoca-v20270102-icon";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,9 @@ const SHELL_ASSETS = [
   "./js/app.js?v=20261231-unslop",
   "./data/bundle_data.js?v=20261231-unslop",
   "./data/audio_manifest.js?v=20261231-unslop",
+  "./assets/img/brand-mark.png?v=20270102-icon",
+  "./assets/img/favicon-64.png?v=20270102-icon",
+  "./assets/img/apple-touch-icon.png?v=20270102-icon",
 ];
 
 self.addEventListener("install", (event) => {
