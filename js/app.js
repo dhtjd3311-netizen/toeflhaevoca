@@ -2538,8 +2538,8 @@
               <button class="thv-step-btn" id="qPrevDay" ${qDay <= 1 ? "disabled" : ""} aria-label="이전 Day">${svgIcon("chevL", 16)}</button>
               <div class="thv-ring" aria-label="오늘 미션 ${reqDoneCnt}/${reqMissions.length}">
                 <svg width="48" height="48" viewBox="0 0 58 58">
-                  <circle cx="29" cy="29" r="24" fill="none" stroke="rgba(246, 244, 238, 0.22)" stroke-width="4.5"/>
-                  <circle cx="29" cy="29" r="24" fill="none" stroke="${dayAllClear ? "#45C491" : "#E8BF68"}" stroke-width="4.5" stroke-linecap="round"
+                  <circle cx="29" cy="29" r="24" fill="none" stroke="var(--ring-track, rgba(27, 29, 33, 0.14))" stroke-width="4.5"/>
+                  <circle cx="29" cy="29" r="24" fill="none" stroke="${dayAllClear ? "var(--mv-green)" : "var(--mv-violet)"}" stroke-width="4.5" stroke-linecap="round"
                     stroke-dasharray="${mCirc.toFixed(1)}" stroke-dashoffset="${mOffset.toFixed(1)}"/>
                 </svg>
                 <div class="thv-ring-txt">${reqDoneCnt}/${reqMissions.length}</div>
@@ -3546,7 +3546,7 @@
         const qd = UI.activeQuest?.day || STATE.questDay || 1;
         container.innerHTML = `
           <section class="thv-report-card">
-            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270103-v17" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
+            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270103-v18" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
             <div class="thv-report-stamp">${isQuestM1 ? "MISSION 1 CLEAR!" : "SESSION CLEAR!"}</div>
             <h2>${isQuestM1 ? `Day ${qd} 어휘 학습 완료` : "오늘의 단어 학습 완료"}</h2>
             <p>틀린 단어까지 모두 다시 맞혀서 에빙하우스 복습 주기에 자동 등록했습니다.</p>
