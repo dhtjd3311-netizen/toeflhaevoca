@@ -8707,3 +8707,542 @@ body.in-vocab-quiz .mv-dock {
     padding: 10px 14px 16px;
   }
 }
+
+
+/* ==========================================================================
+   v16 Tactile Button & Purposeful Motion Craft Layer
+   - Single unified easing curve: cubic-bezier(0.22, 1, 0.36, 1)
+   - Sculpted multi-layer elevation + crisp press physics on all controls
+   - Delicate silk-sheen hover sweep on primary CTAs (zero idle looping)
+   - Paper-tactile secondary buttons, frosted hero controls, focus-visible ring
+   - Full prefers-reduced-motion compliance
+   ========================================================================== */
+
+:root {
+  --thv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --btn-paper-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(28, 25, 21, 0.06), 0 3px 8px rgba(28, 25, 21, 0.04);
+  --btn-paper-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 8px rgba(28, 25, 21, 0.09), 0 6px 14px rgba(31, 59, 130, 0.06);
+  --btn-paper-shadow-active: inset 0 1px 2px rgba(28, 25, 21, 0.10), 0 1px 2px rgba(28, 25, 21, 0.05);
+}
+
+[data-theme="dark"] {
+  --btn-paper-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --btn-paper-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 4px 12px rgba(0, 0, 0, 0.36);
+  --btn-paper-shadow-active: inset 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+/* 1. Sculpted Primary Tactile CTAs + Silk-Sheen Hover Sweep */
+.thv-cta-primary,
+.mv-next-pill,
+.btn-primary,
+.btn-teal {
+  position: relative;
+  overflow: hidden;
+  border: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 0 rgba(10, 18, 45, 0.28),
+    0 2px 4px rgba(21, 36, 78, 0.18),
+    0 8px 20px rgba(21, 36, 78, 0.22) !important;
+  transition:
+    transform 150ms var(--thv-ease),
+    box-shadow 180ms var(--thv-ease),
+    background-color 180ms var(--thv-ease),
+    filter 180ms var(--thv-ease) !important;
+  will-change: transform;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #254391 0%, #1A3373 100%) !important;
+  color: #F6F4EE !important;
+  border-radius: 11px;
+}
+
+.thv-cta-primary.done,
+.btn-teal {
+  background: linear-gradient(180deg, #178D61 0%, #116D4B 100%) !important;
+  color: #F6F4EE !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 0 rgba(7, 50, 34, 0.30),
+    0 2px 4px rgba(20, 122, 84, 0.18),
+    0 8px 20px rgba(20, 122, 84, 0.22) !important;
+}
+
+.thv-cta-primary::after,
+.mv-next-pill::after,
+.btn-primary::after,
+.btn-teal::after {
+  content: "";
+  position: absolute;
+  inset: -2px -30%;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 66%
+  );
+  transform: translateX(-115%);
+  pointer-events: none;
+  transition: transform 0ms;
+}
+
+.thv-cta-primary:hover::after,
+.mv-next-pill:hover::after,
+.btn-primary:hover::after,
+.btn-teal:hover::after {
+  transform: translateX(115%);
+  transition: transform 580ms var(--thv-ease);
+}
+
+.thv-cta-primary:hover,
+.mv-next-pill:hover,
+.btn-primary:hover,
+.btn-teal:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1.5px 0 rgba(10, 18, 45, 0.30),
+    0 4px 10px rgba(21, 36, 78, 0.22),
+    0 12px 26px rgba(21, 36, 78, 0.26) !important;
+}
+
+.thv-cta-primary.done:hover,
+.btn-teal:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1.5px 0 rgba(7, 50, 34, 0.32),
+    0 4px 10px rgba(20, 122, 84, 0.22),
+    0 12px 26px rgba(20, 122, 84, 0.26) !important;
+}
+
+.thv-cta-primary:active,
+.mv-next-pill:active,
+.btn-primary:active,
+.btn-teal:active {
+  transform: translateY(1px) scale(0.986) !important;
+  filter: brightness(0.98);
+  box-shadow:
+    inset 0 1px 2px rgba(10, 18, 45, 0.28),
+    0 1px 3px rgba(21, 36, 78, 0.20) !important;
+}
+
+.thv-cta-primary .thv-ico,
+.mv-next-pill .thv-ico {
+  transition: transform 180ms var(--thv-ease);
+}
+.thv-cta-primary:hover .thv-ico,
+.mv-next-pill:hover .thv-ico {
+  transform: translateX(3px);
+}
+
+/* 2. Paper-Tactile Secondary & Utility Buttons */
+.btn-secondary,
+.util-pill,
+.mv-heart-btn,
+.mv-back-btn,
+.mv-restart-mini,
+.mv-dock-side,
+.thv-master-btn,
+.drawer-setting-btn,
+.drawer-help-btn {
+  box-shadow: var(--btn-paper-shadow) !important;
+  transition:
+    transform 140ms var(--thv-ease),
+    box-shadow 170ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    border-color 160ms var(--thv-ease),
+    color 160ms var(--thv-ease) !important;
+}
+
+.btn-secondary:hover,
+.util-pill:hover,
+.mv-heart-btn:hover,
+.mv-back-btn:hover,
+.mv-restart-mini:hover,
+.mv-dock-side:hover,
+.thv-master-btn:hover,
+.drawer-setting-btn:hover,
+.drawer-help-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--btn-paper-shadow-hover) !important;
+  border-color: rgba(31, 59, 130, 0.28) !important;
+}
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] .util-pill:hover,
+[data-theme="dark"] .mv-heart-btn:hover,
+[data-theme="dark"] .mv-back-btn:hover,
+[data-theme="dark"] .mv-restart-mini:hover,
+[data-theme="dark"] .mv-dock-side:hover,
+[data-theme="dark"] .thv-master-btn:hover,
+[data-theme="dark"] .drawer-setting-btn:hover,
+[data-theme="dark"] .drawer-help-btn:hover {
+  border-color: rgba(126, 165, 248, 0.34) !important;
+}
+
+.btn-secondary:active,
+.util-pill:active,
+.mv-heart-btn:active,
+.mv-back-btn:active,
+.mv-restart-mini:active,
+.mv-dock-side:active,
+.thv-master-btn:active,
+.drawer-setting-btn:active,
+.drawer-help-btn:active {
+  transform: translateY(0.5px) scale(0.965) !important;
+  box-shadow: var(--btn-paper-shadow-active) !important;
+}
+
+/* Bookmark active brass-warm pop */
+.mv-heart-btn.on {
+  background: #F4EBD5 !important;
+  border-color: rgba(176, 129, 32, 0.42) !important;
+  color: #8C6213 !important;
+  animation: thvBtnPop 240ms var(--thv-ease);
+}
+[data-theme="dark"] .mv-heart-btn.on {
+  background: rgba(232, 191, 104, 0.16) !important;
+  border-color: rgba(232, 191, 104, 0.42) !important;
+  color: #FDE68A !important;
+}
+
+/* Submit arrow button inside vocab input pill */
+.mv-submit-arrow {
+  background: linear-gradient(180deg, #254391 0%, #1A3373 100%) !important;
+  color: #F6F4EE !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 6px rgba(21, 36, 78, 0.26) !important;
+  transition:
+    transform 130ms var(--thv-ease),
+    box-shadow 160ms var(--thv-ease),
+    filter 160ms var(--thv-ease) !important;
+}
+.mv-submit-arrow:hover {
+  transform: translateY(-1px) scale(1.04);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 10px rgba(21, 36, 78, 0.30) !important;
+}
+.mv-submit-arrow:active {
+  transform: scale(0.92) !important;
+}
+
+/* Manual mission check circle */
+.thv-m-check-ico {
+  box-shadow: var(--btn-paper-shadow);
+  transition:
+    transform 150ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    border-color 160ms var(--thv-ease),
+    color 160ms var(--thv-ease) !important;
+}
+.thv-m-check-ico:hover {
+  transform: scale(1.08);
+  border-color: #147A54 !important;
+  color: #147A54 !important;
+  background: var(--mv-green-soft) !important;
+}
+.thv-m-check-ico.is-done {
+  background: #147A54 !important;
+  border-color: #147A54 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(20, 122, 84, 0.26);
+  animation: thvBtnPop 240ms var(--thv-ease);
+}
+.thv-m-check-ico:active {
+  transform: scale(0.90) !important;
+}
+
+/* Hero-band frosted controls (keep crisp ivory-on-indigo contrast) */
+.thv-hero-band .thv-step-btn,
+.thv-hero-band .thv-icon-toggle,
+.thv-hero-band .thv-seg-btn {
+  transition:
+    transform 140ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    border-color 160ms var(--thv-ease),
+    box-shadow 160ms var(--thv-ease),
+    color 160ms var(--thv-ease) !important;
+}
+.thv-hero-band .thv-step-btn:hover:not(:disabled),
+.thv-hero-band .thv-icon-toggle:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 4px 12px rgba(8, 15, 36, 0.24);
+}
+.thv-hero-band .thv-step-btn:active:not(:disabled),
+.thv-hero-band .thv-icon-toggle:active,
+.thv-hero-band .thv-seg-btn:active {
+  transform: scale(0.94) !important;
+}
+.thv-hero-band .thv-seg-btn.active {
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 8px rgba(8, 15, 36, 0.24) !important;
+}
+
+/* 3. Navigation, Brand Mark, Segmented Controls & Detail Tabs */
+.brand-mark img {
+  transition: transform 200ms var(--thv-ease), box-shadow 200ms var(--thv-ease);
+}
+.brand-btn:hover .brand-mark img {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 5px 14px rgba(21, 36, 78, 0.28);
+}
+.brand-btn:active .brand-mark img {
+  transform: scale(0.96);
+}
+
+.nav-item,
+.bnav-item,
+.mv-ctx-opt,
+.mv-dtab,
+.subtab,
+.lab-sw-pill,
+.thv-lab-chip,
+.mv-srs-btn {
+  transition:
+    transform 140ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    border-color 160ms var(--thv-ease),
+    color 160ms var(--thv-ease),
+    box-shadow 160ms var(--thv-ease) !important;
+}
+
+.nav-item:active,
+.bnav-item:active,
+.mv-ctx-opt:active,
+.mv-dtab:active,
+.subtab:active,
+.lab-sw-pill:active,
+.thv-lab-chip:active,
+.mv-srs-btn:active {
+  transform: scale(0.965) !important;
+}
+
+.nav-item.active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 1px 4px rgba(31, 59, 130, 0.12) !important;
+}
+[data-theme="dark"] .nav-item.active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 6px rgba(0, 0, 0, 0.26) !important;
+}
+
+.bnav-item svg {
+  transition: transform 180ms var(--thv-ease);
+}
+.bnav-item.active svg {
+  transform: translateY(-1.5px);
+}
+
+.mv-dtab {
+  background: var(--surface-alt) !important;
+  border: 1px solid rgba(28, 25, 21, 0.08) !important;
+  border-radius: 10px !important;
+}
+.mv-dtab:hover {
+  transform: translateY(-1px);
+  border-color: rgba(31, 59, 130, 0.24) !important;
+  color: var(--mv-violet) !important;
+}
+.mv-dtab.active {
+  background: var(--mv-violet-soft) !important;
+  color: var(--mv-violet) !important;
+  border-color: rgba(31, 59, 130, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.60),
+    0 2px 6px rgba(31, 59, 130, 0.12) !important;
+}
+[data-theme="dark"] .mv-dtab {
+  border-color: rgba(239, 234, 224, 0.09) !important;
+}
+[data-theme="dark"] .mv-dtab.active {
+  border-color: rgba(126, 165, 248, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.26) !important;
+}
+
+/* 4. Interactive Rows, Metric Tiles & Quiz Option Cards */
+.thv-hero-unified .thv-mrow {
+  transition:
+    transform 150ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    border-color 160ms var(--thv-ease) !important;
+}
+.thv-hero-unified .thv-mrow:active {
+  transform: scale(0.992) !important;
+}
+.thv-hero-unified .thv-mnode {
+  transition: transform 180ms var(--thv-ease), background-color 160ms var(--thv-ease), color 160ms var(--thv-ease);
+}
+.thv-hero-unified .thv-mrow:hover .thv-mnode {
+  transform: scale(1.06);
+}
+.thv-hero-unified .thv-mrow:hover .thv-m-chev {
+  transform: translateX(3px);
+  color: var(--mv-violet);
+}
+
+.thv-qstat-card {
+  transition:
+    transform 140ms var(--thv-ease),
+    background-color 160ms var(--thv-ease) !important;
+}
+.thv-qstat-card .thv-qstat-num {
+  transition: color 160ms var(--thv-ease), transform 160ms var(--thv-ease);
+}
+.thv-qstat-card:hover .thv-qstat-num {
+  color: var(--mv-violet);
+  transform: translateY(-1px);
+}
+.thv-qstat-card:active {
+  transform: scale(0.98) !important;
+}
+
+.thv-qlab-card {
+  transition:
+    transform 140ms var(--thv-ease),
+    background-color 160ms var(--thv-ease) !important;
+}
+.thv-qlab-ico {
+  transition:
+    transform 180ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    color 160ms var(--thv-ease),
+    box-shadow 180ms var(--thv-ease);
+}
+.thv-qlab-card:hover .thv-qlab-ico {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 4px 10px rgba(31, 59, 130, 0.14);
+}
+.thv-qlab-card:active {
+  transform: scale(0.97) !important;
+}
+
+.mcq-opt,
+.word-chip,
+.drawer-btn {
+  transition:
+    transform 140ms var(--thv-ease),
+    box-shadow 160ms var(--thv-ease),
+    background-color 160ms var(--thv-ease),
+    border-color 160ms var(--thv-ease) !important;
+}
+.mcq-opt:hover,
+.word-chip:hover,
+.drawer-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--btn-paper-shadow-hover);
+}
+.mcq-opt:active,
+.word-chip:active,
+.drawer-btn:active {
+  transform: scale(0.985) !important;
+}
+
+/* 5. Crisp Keyboard Focus-Visible Ring & Restrained Entrance Motion */
+button:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--mv-violet) !important;
+  outline-offset: 2px !important;
+}
+.thv-hero-band button:focus-visible {
+  outline-color: #E8BF68 !important;
+}
+
+@keyframes thvSurfaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thvBtnPop {
+  0% { transform: scale(0.90); }
+  55% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+.thv-hero-unified {
+  animation: thvSurfaceIn 260ms var(--thv-ease) both;
+}
+.thv-quick-stats {
+  animation: thvSurfaceIn 260ms var(--thv-ease) 45ms both;
+}
+.thv-labs-panel {
+  animation: thvSurfaceIn 260ms var(--thv-ease) 90ms both;
+}
+.thv-mem-card {
+  animation: thvSurfaceIn 260ms var(--thv-ease) 130ms both;
+}
+.mv-stage {
+  animation: thvSurfaceIn 240ms var(--thv-ease) both;
+}
+
+/* Accessibility: Disable all non-essential motion when requested */
+@media (prefers-reduced-motion: reduce) {
+  .thv-hero-unified,
+  .thv-quick-stats,
+  .thv-labs-panel,
+  .thv-mem-card,
+  .mv-stage,
+  .mv-heart-btn.on,
+  .thv-m-check-ico.is-done {
+    animation: none !important;
+  }
+  .thv-cta-primary::after,
+  .mv-next-pill::after,
+  .btn-primary::after,
+  .btn-teal::after {
+    display: none !important;
+  }
+  .thv-cta-primary,
+  .mv-next-pill,
+  .btn-primary,
+  .btn-teal,
+  .btn-secondary,
+  .util-pill,
+  .mv-heart-btn,
+  .mv-back-btn,
+  .mv-restart-mini,
+  .mv-dock-side,
+  .thv-master-btn,
+  .drawer-setting-btn,
+  .drawer-help-btn,
+  .mv-submit-arrow,
+  .thv-m-check-ico,
+  .thv-hero-band .thv-step-btn,
+  .thv-hero-band .thv-icon-toggle,
+  .thv-hero-band .thv-seg-btn,
+  .brand-mark img,
+  .nav-item,
+  .bnav-item,
+  .bnav-item svg,
+  .mv-ctx-opt,
+  .mv-dtab,
+  .subtab,
+  .lab-sw-pill,
+  .thv-lab-chip,
+  .mv-srs-btn,
+  .thv-hero-unified .thv-mrow,
+  .thv-hero-unified .thv-mnode,
+  .thv-qstat-card,
+  .thv-qstat-card .thv-qstat-num,
+  .thv-qlab-card,
+  .thv-qlab-ico,
+  .mcq-opt,
+  .word-chip,
+  .drawer-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
