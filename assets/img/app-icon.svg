@@ -1,78 +1,198 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#173EA5"/>
+    <!-- Layered sapphire-to-royal-cobalt canvas -->
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2960F2"/>
+      <stop offset="52%" stop-color="#1A45C4"/>
+      <stop offset="100%" stop-color="#0D2162"/>
     </linearGradient>
-    <linearGradient id="goldTop" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FCD34D"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <radialGradient id="bgGlowTL" cx="22%" cy="16%" r="58%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgVignetteBR" cx="84%" cy="92%" r="60%">
+      <stop offset="0%" stop-color="#09153E" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#09153E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sculpted 2.5D porcelain bubble -->
+    <linearGradient id="bubbleFace" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F6F9FF"/>
+      <stop offset="100%" stop-color="#E7EFFD"/>
     </linearGradient>
-    <linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#163AA0"/>
+    <linearGradient id="bubbleLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C7D9FC"/>
+      <stop offset="100%" stop-color="#9EBDF7"/>
     </linearGradient>
-    <filter id="bubbleShadow" x="-15%" y="-15%" width="130%" height="135%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B1F5C" flood-opacity="0.30"/>
+    <linearGradient id="bubbleRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Iconic center T -->
+    <linearGradient id="tGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2B62F2"/>
+      <stop offset="55%" stop-color="#1E4AC8"/>
+      <stop offset="100%" stop-color="#14348F"/>
+    </linearGradient>
+
+    <!-- Luminous mint speaking-wave arcs -->
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Champagne-gold mortarboard -->
+    <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="48%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#E58B08"/>
+    </linearGradient>
+    <linearGradient id="capTopShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="capBase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="45%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#9A3F06"/>
+    </linearGradient>
+    <linearGradient id="tasselGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+
+    <filter id="bubbleShadow" x="-18%" y="-18%" width="136%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#081748" flood-opacity="0.40"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#081748" flood-opacity="0.20"/>
     </filter>
-    <filter id="capShadow" x="-20%" y="-20%" width="140%" height="145%">
-      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0B1F5C" flood-opacity="0.24"/>
+    <filter id="tShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#14348F" flood-opacity="0.22"/>
+    </filter>
+    <filter id="capShadow" x="-24%" y="-24%" width="148%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0B1F5C" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#78350F" flood-opacity="0.18"/>
     </filter>
   </defs>
 
-  <!-- Full-bleed maskable royal blue background -->
-  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
-  <rect x="0" y="0" width="512" height="2" fill="#FFFFFF" fill-opacity="0.16"/>
+  <!-- Full-bleed maskable canvas -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgBase)"/>
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgGlowTL)"/>
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgVignetteBR)"/>
+  <rect x="0" y="0" width="512" height="2" fill="#FFFFFF" fill-opacity="0.18"/>
 
-  <!-- Centered symbol within 72% safezone -->
-  <g transform="translate(256, 266) scale(0.92) translate(-256, -266)">
-    <!-- Rounded white speech-bubble card -->
+  <!-- Centered mark strictly inside 72% maskable safe zone -->
+  <g transform="translate(256, 266) scale(0.89) translate(-256, -264)">
+    <!-- Soft contact shadow + tactile 2.5D porcelain speech bubble -->
     <g filter="url(#bubbleShadow)">
-      <path d="M 136 134
+      <!-- Subtle 2.5D bottom bevel lip -->
+      <path d="M 136 141
                H 376
-               A 66 66 0 0 1 442 200
-               V 320
-               A 66 66 0 0 1 376 386
+               A 68 68 0 0 1 444 209
+               V 327
+               A 68 68 0 0 1 376 395
                H 218
-               L 150 434
-               Q 136 444 136 426
-               V 386
-               A 66 66 0 0 1 70 320
-               V 200
-               A 66 66 0 0 1 136 134
+               L 150 443
+               Q 136 453 136 435
+               V 395
+               A 68 68 0 0 1 68 327
+               V 209
+               A 68 68 0 0 1 136 141
                Z"
-            fill="#FFFFFF"/>
+            fill="url(#bubbleLip)"/>
+      <!-- Primary pearlescent bubble face -->
+      <path d="M 136 130
+               H 376
+               A 68 68 0 0 1 444 198
+               V 316
+               A 68 68 0 0 1 376 384
+               H 218
+               L 150 432
+               Q 136 442 136 424
+               V 384
+               A 68 68 0 0 1 68 316
+               V 198
+               A 68 68 0 0 1 136 130
+               Z"
+            fill="url(#bubbleFace)"/>
+      <!-- Crisp inner top rim specular highlight -->
+      <path d="M 136 132.5
+               H 376
+               A 65.5 65.5 0 0 1 441.5 198
+               V 316
+               A 65.5 65.5 0 0 1 376 381.5
+               H 217.2
+               L 148.5 429.8
+               Q 138.5 437 138.5 424
+               V 381.5
+               H 136
+               A 65.5 65.5 0 0 1 70.5 316
+               V 198
+               A 65.5 65.5 0 0 1 136 132.5
+               Z"
+            fill="none" stroke="url(#bubbleRim)" stroke-width="3"/>
     </g>
 
-    <!-- Single seamless geometric TOEFL "T" -->
-    <path d="M 190 194
-             H 322
-             A 18 18 0 0 1 340 212
-             V 220
-             A 18 18 0 0 1 322 238
-             H 288
-             Q 280 238 280 246
-             V 320
-             A 18 18 0 0 1 262 338
-             H 250
-             A 18 18 0 0 1 232 320
-             V 246
-             Q 232 238 224 238
-             H 190
-             A 18 18 0 0 1 172 220
-             V 212
-             A 18 18 0 0 1 190 194
-             Z"
-          fill="url(#tGrad)"/>
+    <!-- Soft ambient gold contact shadow where mortarboard sits -->
+    <ellipse cx="364" cy="148" rx="46" ry="11" transform="rotate(9 364 148)" fill="#1E3A8A" opacity="0.10"/>
 
-    <!-- Gold graduation-cap accent perched crisply on top-right of speech bubble -->
-    <g transform="translate(362, 122) rotate(11)" filter="url(#capShadow)">
-      <path d="M -38 8 L -38 34 Q 0 50 38 34 L 38 8 Z" fill="#D97706"/>
-      <polygon points="0,-32 78,2 0,34 -78,2" fill="url(#goldTop)"/>
-      <polygon points="0,-26 64,2 0,28 -64,2" fill="none" stroke="#FEF3C7" stroke-opacity="0.6" stroke-width="2.5"/>
-      <circle cx="0" cy="2" r="5.5" fill="#FFFFFF" fill-opacity="0.92"/>
-      <path d="M 0 2 Q 36 14 54 30 L 54 54" fill="none" stroke="#B45309" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M 46 54 L 62 54 L 65 73 Q 54 79 43 73 Z" fill="#F59E0B"/>
+    <!-- Center Emblem: Geometric "T" + Luminous Mint Voice Arcs -->
+    <g transform="translate(-8, 4)">
+      <!-- Rounded TOEFL "T" slightly left of center -->
+      <g filter="url(#tShadow)">
+        <path d="M 152 190
+                 H 282
+                 A 19 19 0 0 1 301 209
+                 V 215
+                 A 19 19 0 0 1 282 234
+                 H 249
+                 Q 241 234 241 242
+                 V 317
+                 A 19 19 0 0 1 222 336
+                 H 212
+                 A 19 19 0 0 1 193 317
+                 V 242
+                 Q 193 234 185 234
+                 H 152
+                 A 19 19 0 0 1 133 215
+                 V 209
+                 A 19 19 0 0 1 152 190
+                 Z"
+              fill="url(#tGrad)"/>
+        <!-- Faint top specular sheen inside T bar -->
+        <path d="M 156 196 H 278" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Two luminous mint voice-wave arcs signaling speaking-first vocab -->
+      <g fill="none" stroke="url(#waveGrad)" stroke-linecap="round">
+        <path d="M 304 236 A 48 48 0 0 1 304 300" stroke-width="20"/>
+        <path d="M 340 206 A 92 92 0 0 1 340 330" stroke-width="19" stroke-opacity="0.92"/>
+      </g>
+    </g>
+
+    <!-- Refined 2.5D Champagne-Gold Mortarboard perched on top-right -->
+    <g transform="translate(362, 118) rotate(10)" filter="url(#capShadow)">
+      <!-- Sculpted bronze-amber base band -->
+      <path d="M -38 8 L -38 35 Q 0 51 38 35 L 38 8 Z" fill="url(#capBase)"/>
+      <!-- Base rim highlight -->
+      <path d="M -37 32 Q 0 47 37 32" fill="none" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="2.5"/>
+      <!-- Faceted diamond board -->
+      <polygon points="0,-32 78,2 0,34 -78,2" fill="url(#capTop)"/>
+      <polygon points="0,2 78,2 0,34 -78,2" fill="url(#capTopShade)"/>
+      <!-- Fine champagne specular edge -->
+      <polygon points="0,-29 73,2 0,31 -73,2" fill="none" stroke="#FFFBEB" stroke-opacity="0.72" stroke-width="2.2"/>
+      <!-- Curved braided tassel shadow on bubble edge -->
+      <path d="M 2 5 Q 37 16 56 32 L 56 58" fill="none" stroke="#78350F" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round"/>
+      <!-- Tassel cord -->
+      <path d="M 0 2 Q 36 13 55 30 L 55 56" fill="none" stroke="#B45309" stroke-width="5.2" stroke-linecap="round"/>
+      <!-- Tassel fringe -->
+      <path d="M 46 54 L 64 54 L 67 74 Q 55 80 43 74 Z" fill="url(#tasselGrad)"/>
+      <path d="M 48 56 H 62" stroke="#FEF08A" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Glossy pearl button stud -->
+      <circle cx="0" cy="2" r="6" fill="#FFFFFF"/>
+      <circle cx="0" cy="2" r="6" fill="none" stroke="#D97706" stroke-opacity="0.35" stroke-width="1.5"/>
     </g>
   </g>
 </svg>
