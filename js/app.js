@@ -1419,7 +1419,7 @@
   // Bestseller Visual Assets & Diagram Catalog (12 Bespoke SVGs + 7 Artworks)
   // --------------------------------------------------------------------------
   const DIAGRAMS = [
-    { id: "overview", tag: "Part 0", src: "assets/svg/diag_2026_overview.svg", title: "도해 0-1. 2026 신형 TOEFL iBT 90분 4영역·12유형 전체 지형도" },
+    { id: "overview", tag: "Part 0", src: "assets/svg/diag_2026_overview.svg", title: "도해 0-1. 2026-2027 토플 신형 iBT 90분 4영역·12유형 전체 지형도" },
     { id: "band", tag: "Part 0", src: "assets/svg/diag_band_scale.svg", title: "도해 0-2. ETS 1–6 밴드 ↔ 0–120 환산 스케일과 90+ 합격 구간" },
     { id: "ab", tag: "Bridge 01강", src: "assets/svg/diag_ab_skeleton.svg", title: "도해 B-1. 동사 기점 2단계 뼈대: A형 '가분수 머리' vs B형 조기 동사" },
     { id: "tense", tag: "Bridge 02강", src: "assets/svg/diag_tense_camera.svg", title: "도해 B-2. 원어민의 '시간 카메라' 시제 타임라인" },
@@ -2362,7 +2362,7 @@
         cls: "blue",
         eyebrow: "PART 1 · READING (30분 50문항)",
         title: "리딩 실전 트레이닝",
-        desc: "2026 신형 Complete the Words 8세트 · 일상 실용 독해 8세트 · 학술 지문 8세트 근거 회수 훈련.",
+        desc: "2026-2027 토플 신형 Complete the Words 8세트 · 일상 실용 독해 8세트 · 학술 지문 8세트 근거 회수 훈련.",
         cta: "리딩 랩 시작하기",
         pct: Math.min(100, Math.round((Object.keys(STATE.completed).filter((k) => /^R|CTW|DL|AC/i.test(k)).length / 24) * 100)),
         ringSub: "24세트",
@@ -2401,7 +2401,7 @@
       mock: {
         cls: "slate",
         eyebrow: "PART 5 · FULL-FORMAT MOCK TEST",
-        title: "2026 신형 실전 모의고사",
+        title: "2026-2027 토플 실전 모의고사",
         desc: "실제 시험과 동일한 90분 · 4영역 12유형 통합 응시 + 자동 채점 & 1–6 밴드 추정.",
         cta: "실전 모의고사 응시",
         pct: STATE.mockHistory.length ? 100 : 0,
@@ -2682,7 +2682,7 @@
               </div>
             ` : ""}
             <div class="thv-tools-sub">
-              <h4>2026 신형 1–6 밴드 시뮬레이터 <span class="badge teal">1차 90+ · TUA 101+</span></h4>
+              <h4>2026-2027 토플 1–6 밴드 시뮬레이터 <span class="badge teal">1차 90+ · TUA 101+</span></h4>
               <div class="sim-grid">
                 ${["r:Reading", "l:Listening", "w:Writing", "s:Speaking"].map((pair) => {
                   const [k, label] = pair.split(":");
@@ -2891,7 +2891,7 @@
     el.innerHTML = `
       ${heroBannerHtml(
         "BRIDGE · V-PRINCIPLE 12 LESSONS",
-        "2026 신형 전략 & 기초→토플 핵심 12강",
+        "2026-2027 토플 전략 & 기초→토플 핵심 12강",
         "괄호·화살표 거꾸로 해석을 끊어 내고 원어민의 앞→뒤 선형 원리와 12개 시각 도해로 4영역 뼈대를 세웁니다.",
         "assets/img/part_bridge.jpg"
       )}
@@ -2914,7 +2914,7 @@
     if (UI.bridgeSub === "gallery") {
       body.innerHTML = `
         <div class="card">
-          <h3 class="card-title">V-원리 & 2026 TOEFL 시각 도해 12선 한눈에 보기 <span class="badge teal">클릭해 전체 화면 확대</span></h3>
+          <h3 class="card-title">V-원리 & 2026-2027 토플 시각 도해 12선 한눈에 보기 <span class="badge teal">클릭해 전체 화면 확대</span></h3>
           <p style="margin-top:0;color:var(--muted)">교재와 단어장에 수록된 12개 전용 개념 도해를 한곳에 모았습니다. 아이폰이나 맥에서 카드를 탭하면 고화질 벡터로 확대됩니다.</p>
           <div class="diagram-gallery-grid">
             ${DIAGRAMS.map((d) => diagramCardHtml(d.src, d.title, d.tag)).join("")}
@@ -3546,7 +3546,7 @@
         const qd = UI.activeQuest?.day || STATE.questDay || 1;
         container.innerHTML = `
           <section class="thv-report-card">
-            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270103-v19" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
+            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270103-v20" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
             <div class="thv-report-stamp">${isQuestM1 ? "MISSION 1 CLEAR!" : "SESSION CLEAR!"}</div>
             <h2>${isQuestM1 ? `Day ${qd} 어휘 학습 완료` : "오늘의 단어 학습 완료"}</h2>
             <p>틀린 단어까지 모두 다시 맞혀서 에빙하우스 복습 주기에 자동 등록했습니다.</p>
@@ -4714,7 +4714,7 @@
     el.innerHTML = `
       ${heroBannerHtml(
         "PART 1 · READING LAB",
-        "Reading Lab — 2026 신형 3대 유형 실전 훈련",
+        "Reading Lab — 2026-2027 토플 3대 유형 실전 훈련",
         rd.section_intro.time_budget,
         "assets/img/part_reading.jpg"
       )}
@@ -5987,7 +5987,7 @@
     if (UI.mockSec === "overview") {
       body.innerHTML = `
         <div class="card">
-          <h3 class="card-title">2026 신형 실전 모의고사 진행 방식 <span class="badge teal">총 90분 · 1–6 밴드 자동 환산</span></h3>
+          <h3 class="card-title">2026-2027 토플 실전 모의고사 진행 방식 <span class="badge teal">총 90분 · 1–6 밴드 자동 환산</span></h3>
           <p style="margin-top:0">실제 시험과 동일하게 <strong>Reading(30분) → Listening(29분) → Writing(23분) → Speaking(8분)</strong> 순서로 진행하거나, 아래 카드에서 원하는 영역만 바로 선택해 응시할 수 있습니다. 리스닝·스피킹은 모두 <strong>원어민 스튜디오 음성(US·UK)</strong>으로 재생됩니다.</p>
           <div class="grid-2" style="margin:16px 0">
             <button class="mv-quick-tile" data-mjump="reading">
