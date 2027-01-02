@@ -9246,3 +9246,226 @@ select:focus-visible,
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   v17 Crisp Architectural Outlines & Edge Separation Layer
+   - Deliberate 3-tier border hierarchy (subtle / default / strong / accent)
+   - Tighter, less cloudy shadows for printed editorial precision
+   - Crisp separation across cards, rows, cells, buttons, tabs, and inputs
+   ========================================================================== */
+
+:root {
+  --border-subtle: rgba(28, 25, 21, 0.12);
+  --border: rgba(28, 25, 21, 0.18);
+  --border-strong: rgba(28, 25, 21, 0.26);
+  --border-accent: rgba(31, 59, 130, 0.30);
+  --shadow: 0 1px 2px rgba(28, 25, 21, 0.06), 0 4px 12px rgba(28, 25, 21, 0.045);
+  --shadow-lg: 0 2px 6px rgba(28, 25, 21, 0.07), 0 10px 24px rgba(28, 25, 21, 0.08);
+  --btn-paper-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(28, 25, 21, 0.06);
+  --btn-paper-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(28, 25, 21, 0.10);
+}
+
+[data-theme="dark"] {
+  --border-subtle: rgba(239, 234, 224, 0.11);
+  --border: rgba(239, 234, 224, 0.17);
+  --border-strong: rgba(239, 234, 224, 0.24);
+  --border-accent: rgba(126, 165, 248, 0.36);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.40), 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+/* Outer Chrome & Surface Outlines */
+.topbar {
+  border-bottom: 1px solid var(--border) !important;
+}
+.bottom-nav {
+  border-top: 1px solid var(--border) !important;
+}
+.thv-today.thv-hero-unified,
+.thv-quick-stats,
+.thv-labs-panel,
+.thv-mem-card,
+.thv-tools-collapse,
+.card,
+.mv-stage,
+.mv-card,
+.mv-dock,
+.thv-cal-grid {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+.mv-stage {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 1px 3px rgba(28, 25, 21, 0.05) !important;
+}
+[data-theme="dark"] .mv-stage {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Crisp Internal Structural Dividers */
+.thv-qstat-card {
+  border-right: 1px solid var(--border-subtle) !important;
+}
+.thv-qstat-card:last-child {
+  border-right: none !important;
+}
+.thv-qlab-card {
+  border-right: 1px solid var(--border-subtle) !important;
+}
+.thv-qlab-card:last-child {
+  border-right: none !important;
+}
+.thv-cal-cell {
+  border-right: 1px solid var(--border-subtle) !important;
+}
+.thv-cal-cell:last-child {
+  border-right: none !important;
+}
+.thv-hero-unified .thv-mrow {
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+.thv-hero-unified .thv-mrow:last-child {
+  border-bottom: none !important;
+}
+.thv-hero-unified .thv-mrow.is-next {
+  border: 1px solid var(--border-accent) !important;
+  border-radius: 12px !important;
+}
+.mv-card-top {
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* Mobile 3x2 grid dividers stay crisp without double edges */
+@media (max-width: 820px) {
+  .thv-qlab-card {
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+  .thv-qlab-card:nth-child(3n) {
+    border-right: none !important;
+  }
+  .thv-qlab-card:nth-child(n+4) {
+    border-bottom: none !important;
+  }
+}
+
+/* Crisp Printed Outlines on Interactive Controls */
+.util-pill,
+.btn-secondary,
+.mv-heart-btn,
+.mv-back-btn,
+.mv-restart-mini,
+.mv-stage-select,
+.mv-mode-select,
+.mv-dock-side,
+.thv-m-check-ico,
+.drawer-setting-btn,
+.drawer-help-btn,
+.mcq-opt,
+.word-chip,
+.drawer-btn {
+  border: 1px solid var(--border-strong) !important;
+}
+.util-pill:hover,
+.btn-secondary:hover,
+.mv-heart-btn:hover,
+.mv-back-btn:hover,
+.mv-restart-mini:hover,
+.mv-stage-select:hover,
+.mv-mode-select:hover,
+.mv-dock-side:hover,
+.drawer-setting-btn:hover,
+.drawer-help-btn:hover,
+.mcq-opt:hover,
+.word-chip:hover,
+.drawer-btn:hover {
+  border-color: var(--mv-violet) !important;
+}
+
+/* Crisp Hairline Outer Rim on Primary CTAs */
+.thv-cta-primary,
+.mv-next-pill,
+.btn-primary {
+  border: 1px solid rgba(12, 22, 52, 0.34) !important;
+}
+.thv-cta-primary.done,
+.btn-teal {
+  border: 1px solid rgba(8, 56, 38, 0.34) !important;
+}
+
+/* Active Nav, Step Nodes, Lab Icons & Segmented Controls */
+.nav-item.active {
+  border: 1px solid var(--border-accent) !important;
+}
+.thv-qlab-ico,
+.thv-hero-unified .thv-mnode {
+  border: 1px solid var(--border-subtle) !important;
+}
+.thv-hero-unified .thv-mrow.is-next .thv-mnode {
+  border-color: rgba(21, 36, 78, 0.35) !important;
+}
+.thv-hero-unified .thv-mrow.is-done .thv-mnode {
+  border-color: rgba(20, 122, 84, 0.30) !important;
+}
+.mv-ctx-seg {
+  border: 1px solid var(--border) !important;
+}
+.mv-ctx-opt.active {
+  border: 1px solid var(--border-strong) !important;
+}
+.mv-dtab {
+  border: 1px solid var(--border) !important;
+}
+.mv-dtab.active {
+  border: 1px solid var(--border-accent) !important;
+}
+
+/* Vocab Quiz Precision Edges */
+.mv-letter-slots {
+  border: 1px solid var(--border-accent) !important;
+}
+.mv-letter-slots.is-ok {
+  border-color: rgba(20, 122, 84, 0.48) !important;
+}
+.mv-detail-panel {
+  border: 1px solid var(--border-subtle) !important;
+}
+.mv-card.is-correct {
+  border: 1.5px solid rgba(20, 122, 84, 0.46) !important;
+}
+.mv-input-pill {
+  border: 1.5px solid var(--border-accent) !important;
+}
+.mv-level-pill {
+  border: 1px solid var(--border-subtle) !important;
+}
+.thv-srs-auto {
+  border: 1px solid var(--border-subtle) !important;
+}
+.thv-srs-auto.up,
+.thv-srs-auto.master {
+  border-color: rgba(20, 122, 84, 0.32) !important;
+}
+
+/* Hero Band Crisp Frosted Outlines */
+.thv-hero-band {
+  border-bottom: 1px solid rgba(15, 27, 61, 0.32) !important;
+}
+.thv-hero-band .thv-hero-meta {
+  border-bottom: 1px solid rgba(246, 244, 238, 0.20) !important;
+}
+.thv-hero-band .thv-step-btn,
+.thv-hero-band .thv-icon-toggle,
+.thv-hero-band .thv-seg,
+.thv-hero-band .thv-dday-chip,
+.thv-hero-band .thv-flame-ring {
+  border: 1px solid rgba(246, 244, 238, 0.24) !important;
+}
+.thv-hero-band .thv-dot {
+  border: 1px solid rgba(246, 244, 238, 0.16) !important;
+}
+.thv-hero-band .thv-dot.today {
+  border: 1px solid #E8BF68 !important;
+}
+.thv-hero-band .thv-seg-btn.active {
+  border: 1px solid rgba(21, 36, 78, 0.18) !important;
+}
