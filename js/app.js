@@ -2505,84 +2505,89 @@
         </div>
       ` : ""}
 
-      <!-- 1. Unified Daily Workspace Hero (Merged Status Strip + Day Missions) -->
+      <!-- 1. Unified Daily Workspace Hero (Deep Oxford Indigo Band + Warm Ivory Missions) -->
       <section class="thv-today thv-hero-unified">
-        <div class="thv-hero-meta">
-          <div class="thv-hero-meta-left">
-            <div class="thv-flame-ring ${streak > 0 ? "is-hot" : ""}">${svgIcon("flame", 15)}</div>
-            <div class="thv-streak-inline">
-              <strong class="thv-streak-num">연속 ${streak}일</strong>
-              <span class="thv-lv-text">Lv.${lvInfo.level} · ${lvInfo.xp} XP</span>
-              ${dThm !== null ? `<span class="thv-dday-chip">Th.M. D-${Math.max(0, dThm)}</span>` : ""}
+        <div class="thv-hero-band">
+          <div class="thv-hero-meta">
+            <div class="thv-hero-meta-left">
+              <div class="thv-flame-ring ${streak > 0 ? "is-hot" : ""}">${svgIcon("flame", 15)}</div>
+              <div class="thv-streak-inline">
+                <strong class="thv-streak-num">연속 ${streak}일</strong>
+                <span class="thv-lv-text">Lv.${lvInfo.level} · ${lvInfo.xp} XP</span>
+                ${dThm !== null ? `<span class="thv-dday-chip">Th.M. D-${Math.max(0, dThm)}</span>` : ""}
+              </div>
+              <div class="thv-week-dots">${minWeekBubbles}</div>
             </div>
-            <div class="thv-week-dots">${minWeekBubbles}</div>
+            <div class="thv-controls">
+              <div class="thv-seg" role="group" aria-label="일일 학습 분량">
+                <button class="thv-seg-btn ${!isLite ? "active" : ""}" data-qmode="45m">45분</button>
+                <button class="thv-seg-btn ${isLite ? "active" : ""}" data-qmode="25m">25분</button>
+              </div>
+              <button class="thv-icon-toggle ${STATE.soundFx ? "" : "muted"}" id="qSfxTog" title="${STATE.soundFx ? "효과음 켜짐" : "효과음 꺼짐"}" aria-label="클리어 효과음 토글">
+                ${STATE.soundFx ? svgIcon("bell", 15) : svgIcon("bellOff", 15)}
+              </button>
+            </div>
           </div>
-          <div class="thv-controls">
-            <div class="thv-seg" role="group" aria-label="일일 학습 분량">
-              <button class="thv-seg-btn ${!isLite ? "active" : ""}" data-qmode="45m">45분</button>
-              <button class="thv-seg-btn ${isLite ? "active" : ""}" data-qmode="25m">25분</button>
+
+          <div class="thv-today-head">
+            <div class="thv-today-title-wrap">
+              <div class="thv-today-chapter">${esc(qPlan.chapter.title)} · 완주 ${totalClearedPct}%</div>
+              <h1>Day ${qDay} · 오늘의 학습</h1>
             </div>
-            <button class="thv-icon-toggle ${STATE.soundFx ? "" : "muted"}" id="qSfxTog" title="${STATE.soundFx ? "효과음 켜짐" : "효과음 꺼짐"}" aria-label="클리어 효과음 토글">
-              ${STATE.soundFx ? svgIcon("bell", 15) : svgIcon("bellOff", 15)}
-            </button>
+            <div class="thv-stepper">
+              <button class="thv-step-btn" id="qPrevDay" ${qDay <= 1 ? "disabled" : ""} aria-label="이전 Day">${svgIcon("chevL", 16)}</button>
+              <div class="thv-ring" aria-label="오늘 미션 ${reqDoneCnt}/${reqMissions.length}">
+                <svg width="48" height="48" viewBox="0 0 58 58">
+                  <circle cx="29" cy="29" r="24" fill="none" stroke="rgba(246, 244, 238, 0.22)" stroke-width="4.5"/>
+                  <circle cx="29" cy="29" r="24" fill="none" stroke="${dayAllClear ? "#45C491" : "#E8BF68"}" stroke-width="4.5" stroke-linecap="round"
+                    stroke-dasharray="${mCirc.toFixed(1)}" stroke-dashoffset="${mOffset.toFixed(1)}"/>
+                </svg>
+                <div class="thv-ring-txt">${reqDoneCnt}/${reqMissions.length}</div>
+              </div>
+              <button class="thv-step-btn" id="qNextDay" ${qDay >= QUEST_TOTAL_DAYS ? "disabled" : ""} aria-label="다음 Day">${svgIcon("chevR", 16)}</button>
+            </div>
           </div>
         </div>
 
-        <div class="thv-today-head">
-          <div class="thv-today-title-wrap">
-            <div class="thv-today-chapter">${esc(qPlan.chapter.title)} · 완주 ${totalClearedPct}%</div>
-            <h1>Day ${qDay} · 오늘의 학습</h1>
-          </div>
-          <div class="thv-stepper">
-            <button class="thv-step-btn" id="qPrevDay" ${qDay <= 1 ? "disabled" : ""} aria-label="이전 Day">${svgIcon("chevL", 16)}</button>
-            <div class="thv-ring" aria-label="오늘 미션 ${reqDoneCnt}/${reqMissions.length}">
-              <svg width="48" height="48" viewBox="0 0 58 58">
-                <circle cx="29" cy="29" r="24" fill="none" stroke="var(--border)" stroke-width="4.5"/>
-                <circle cx="29" cy="29" r="24" fill="none" stroke="${dayAllClear ? "var(--mv-green)" : "var(--mv-violet-cta, var(--mv-violet))"}" stroke-width="4.5" stroke-linecap="round"
-                  stroke-dasharray="${mCirc.toFixed(1)}" stroke-dashoffset="${mOffset.toFixed(1)}"/>
-              </svg>
-              <div class="thv-ring-txt">${reqDoneCnt}/${reqMissions.length}</div>
-            </div>
-            <button class="thv-step-btn" id="qNextDay" ${qDay >= QUEST_TOTAL_DAYS ? "disabled" : ""} aria-label="다음 Day">${svgIcon("chevR", 16)}</button>
-          </div>
-        </div>
-
-        <div class="thv-mission-rows">
-          ${qPlan.missions.map((m) => {
-            const done = !!qRec[m.key];
-            const optional = isLite && m.key === "m2";
-            const lp = !done ? getMissionLiveProgress(m, qDay) : null;
-            const isJust = justDone && justDone.day === qDay && justDone.key === m.key;
-            const isNext = !done && !optional && m.key === firstOpenKey;
-            const mm = getMissionMeta(m);
-            return `
-              <div class="thv-mrow ${done ? "is-done" : ""} ${optional ? "is-optional" : ""} ${isNext ? "is-next" : ""} ${isJust ? "just-done" : ""}" data-qrow="${m.num}" role="button" tabindex="0" aria-label="미션 ${m.num} ${esc(m.title)} 시작">
-                <div class="thv-mrow-left">
-                  <div class="thv-mnode ${done ? "" : mm.dom}">${done ? svgIcon("check", 16) : svgIcon(mm.ico, 17)}</div>
-                  <div class="thv-mcopy">
-                    <div class="thv-mtag-row">
-                      <span class="thv-mtag">미션 ${m.num} · ${m.minutes}분</span>
-                      ${lp ? `<span class="thv-mtag-prog">${esc(lp.label)}</span>` : ""}
-                      ${optional ? `<span class="thv-mtag">생략 가능</span>` : ""}
+        <div class="thv-hero-body">
+          <div class="thv-mission-rows">
+            ${qPlan.missions.map((m) => {
+              const done = !!qRec[m.key];
+              const optional = isLite && m.key === "m2";
+              const lp = !done ? getMissionLiveProgress(m, qDay) : null;
+              const isJust = justDone && justDone.day === qDay && justDone.key === m.key;
+              const isNext = !done && !optional && m.key === firstOpenKey;
+              const mm = getMissionMeta(m);
+              return `
+                <div class="thv-mrow ${done ? "is-done" : ""} ${optional ? "is-optional" : ""} ${isNext ? "is-next" : ""} ${isJust ? "just-done" : ""}" data-qrow="${m.num}" role="button" tabindex="0" aria-label="미션 ${m.num} ${esc(m.title)} 시작">
+                  <div class="thv-mrow-left">
+                    <div class="thv-mnode ${done ? "" : mm.dom}">${done ? svgIcon("check", 16) : `<span class="thv-step-num">${m.num}</span>`}</div>
+                    <div class="thv-mcopy">
+                      <div class="thv-mtag-row">
+                        <span class="thv-mtag">${m.minutes}분</span>
+                        ${isNext ? `<span class="thv-now-pill">지금 시작</span>` : ""}
+                        ${lp ? `<span class="thv-mtag-prog">${esc(lp.label)}</span>` : ""}
+                        ${optional ? `<span class="thv-mtag">생략 가능</span>` : ""}
+                      </div>
+                      <strong>${esc(m.title)}</strong>
+                      <small>${esc(m.desc)}</small>
+                      ${lp ? `<div class="thv-m-prog-mini" aria-label="진행률 ${lp.pct}%"><i style="width:${lp.pct}%"></i></div>` : ""}
                     </div>
-                    <strong>${esc(m.title)}</strong>
-                    <small>${esc(m.desc)}</small>
-                    ${lp ? `<div class="thv-m-prog-mini" aria-label="진행률 ${lp.pct}%"><i style="width:${lp.pct}%"></i></div>` : ""}
+                  </div>
+                  <div class="thv-mrow-right">
+                    <button type="button" class="thv-m-check-ico ${done ? "is-done" : ""}" data-qmark="${m.key}" title="${done ? "완료됨 (다시 누르면 해제)" : "수동 완료 체크"}" aria-label="${done ? "완료 해제" : "완료 체크"}">${svgIcon("check", 15)}</button>
+                    <span class="thv-m-chev" aria-hidden="true">${svgIcon("chevR", 16)}</span>
                   </div>
                 </div>
-                <div class="thv-mrow-right">
-                  <button type="button" class="thv-m-check-ico ${done ? "is-done" : ""}" data-qmark="${m.key}" title="${done ? "완료됨 (다시 누르면 해제)" : "수동 완료 체크"}" aria-label="${done ? "완료 해제" : "완료 체크"}">${svgIcon("check", 15)}</button>
-                  <span class="thv-m-chev" aria-hidden="true">${svgIcon("chevR", 16)}</span>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
+              `;
+            }).join("")}
+          </div>
 
-        <div class="thv-today-foot">
-          <button class="thv-cta-primary ${dayAllClear ? "done" : ""}" id="qMainCta">
-            ${dayAllClear ? (qDay < QUEST_TOTAL_DAYS ? `ALL CLEAR · Day ${qDay + 1} 열기 ${svgIcon("chevR", 16)}` : `100일 완주 완료`) : `${svgIcon("play", 14)} 미션 ${nextMission.num} 바로 시작하기 (${nextMission.minutes}분)`}
-          </button>
+          <div class="thv-today-foot">
+            <button class="thv-cta-primary ${dayAllClear ? "done" : ""}" id="qMainCta">
+              ${dayAllClear ? (qDay < QUEST_TOTAL_DAYS ? `ALL CLEAR · Day ${qDay + 1} 열기 ${svgIcon("chevR", 16)}` : `100일 완주 완료`) : `${svgIcon("play", 14)} ${nextMission.num}단계 시작하기 · ${nextMission.minutes}분`}
+            </button>
+          </div>
         </div>
       </section>
 
@@ -3541,7 +3546,7 @@
         const qd = UI.activeQuest?.day || STATE.questDay || 1;
         container.innerHTML = `
           <section class="thv-report-card">
-            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270102-v14" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
+            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270102-v15" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
             <div class="thv-report-stamp">${isQuestM1 ? "MISSION 1 CLEAR!" : "SESSION CLEAR!"}</div>
             <h2>${isQuestM1 ? `Day ${qd} 어휘 학습 완료` : "오늘의 단어 학습 완료"}</h2>
             <p>틀린 단어까지 모두 다시 맞혀서 에빙하우스 복습 주기에 자동 등록했습니다.</p>
