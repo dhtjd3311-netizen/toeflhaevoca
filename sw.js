@@ -1,17 +1,17 @@
 /* 토플해보카 PWA Service Worker — Offline shell + cache-first audio/images */
-const CACHE_NAME = "toeflhaevoca-v20270103-v20";
+const CACHE_NAME = "toeflhaevoca-v20270103-v21";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=20270103-v20",
-  "./css/styles.css?v=20270103-v20",
-  "./js/app.js?v=20270103-v20",
+  "./manifest.json?v=20270103-v21",
+  "./css/styles.css?v=20270103-v21",
+  "./js/app.js?v=20270103-v21",
   "./data/bundle_data.js?v=20261231-unslop",
   "./data/audio_manifest.js?v=20261231-unslop",
-  "./assets/img/brand-mark.png?v=20270103-v20",
-  "./assets/img/favicon-64.png?v=20270103-v20",
-  "./assets/img/favicon-32.png?v=20270103-v20",
-  "./assets/img/apple-touch-icon.png?v=20270103-v20",
+  "./assets/img/brand-mark.png?v=20270103-v21",
+  "./assets/img/favicon-64.png?v=20270103-v21",
+  "./assets/img/favicon-32.png?v=20270103-v21",
+  "./assets/img/apple-touch-icon.png?v=20270103-v21",
 ];
 
 self.addEventListener("install", (event) => {
