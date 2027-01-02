@@ -9876,3 +9876,304 @@ select:focus-visible,
 .thv-mem-bar .seg-new,    .dot-new    { background: #DFDFD9 !important; }
 [data-theme="dark"] .thv-mem-bar .seg-new,
 [data-theme="dark"] .dot-new { background: #2D3136 !important; }
+
+
+/* ==========================================================================
+   v19 Calm Alabaster Home × Deep Oxford Focus Problem Stage
+   - Mirrors the ceramic app icon's exact 4-color DNA:
+     Deep Matte Oxford Indigo (#1E2F52 -> #162440)
+     Warm Porcelain Card (#FAF9F6)
+     Rich Botanical Emerald (#0E6E4D)
+     Warm Brass Gold Progress (#DDB359 -> #F0CE7E)
+   - Outer Home canvas stays quiet & eye-resting; problem screens gain rich focus
+   ========================================================================== */
+
+/* 1. Home primary CTA bridges directly into the Deep Oxford Focus Stage */
+.thv-cta-primary,
+.btn-primary {
+  background: linear-gradient(180deg, #21376B 0%, #172852 100%) !important;
+  border: 1px solid rgba(12, 22, 48, 0.42) !important;
+  color: #F8F7F4 !important;
+}
+[data-theme="dark"] .thv-cta-primary,
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(180deg, #355496 0%, #264078 100%) !important;
+  border-color: rgba(141, 168, 220, 0.34) !important;
+}
+
+/* 2. Rich Deep Oxford Indigo Vocab Focus Stage */
+.mv-stage {
+  background: linear-gradient(180deg, #1E2F52 0%, #162440 100%) !important;
+  border: 1px solid rgba(15, 25, 48, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 30px rgba(15, 24, 46, 0.18) !important;
+}
+[data-theme="dark"] .mv-stage {
+  background: linear-gradient(180deg, #19243B 0%, #121A2C 100%) !important;
+  border: 1px solid rgba(141, 168, 220, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Frosted Stage Top Bar Controls */
+.mv-stage .mv-back-btn,
+.mv-stage .mv-stage-select,
+.mv-stage .mv-mode-select,
+.mv-stage .mv-restart-mini {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #F5F4F0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: none !important;
+}
+.mv-stage .mv-back-btn:hover,
+.mv-stage .mv-stage-select:hover,
+.mv-stage .mv-mode-select:hover,
+.mv-stage .mv-restart-mini:hover {
+  background: rgba(255, 255, 255, 0.19) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #FFFFFF !important;
+}
+.mv-stage .mv-stage-select option,
+.mv-stage .mv-mode-select option {
+  background: #1B2B4B;
+  color: #F5F4F0;
+}
+
+/* Crisp Ivory Progress Header + Luminous Brass Gold Bar */
+.mv-stage .mv-prog-meta {
+  color: rgba(245, 244, 240, 0.88) !important;
+}
+.mv-stage .mv-prog-label,
+.mv-stage .mv-prog-count {
+  color: #F5F4F0 !important;
+}
+.mv-stage .mv-prog-track {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mv-stage .mv-prog-fill {
+  background: linear-gradient(90deg, #DDB359 0%, #F0CE7E 100%) !important;
+  box-shadow: 0 0 8px rgba(240, 206, 126, 0.35);
+}
+
+/* Crisp Warm Porcelain Card Elevated on Deep Oxford Stage */
+.mv-stage .mv-card {
+  background: #FAF9F6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 12px 32px rgba(9, 16, 34, 0.34) !important;
+}
+[data-theme="dark"] .mv-stage .mv-card {
+  background: #1D2026 !important;
+  border: 1px solid rgba(141, 168, 220, 0.22) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Richer Target Highlight, Blank Letter Slots & Correct State */
+.mv-ko-target {
+  background: #D2EFE2 !important;
+  color: #0B5E42 !important;
+  border: 1px solid rgba(11, 94, 66, 0.26);
+  padding: 1px 7px !important;
+  border-radius: 7px !important;
+}
+[data-theme="dark"] .mv-ko-target {
+  background: rgba(52, 211, 153, 0.22) !important;
+  color: #7CE8BF !important;
+  border-color: rgba(124, 232, 191, 0.32);
+}
+
+.mv-letter-slots {
+  background: #E2EAF7 !important;
+  border: 1.5px solid rgba(27, 49, 96, 0.38) !important;
+  color: #183063 !important;
+}
+.mv-letter-slots .mv-slot {
+  border-bottom-color: rgba(24, 48, 99, 0.48);
+  color: #183063;
+}
+.mv-letter-slots.is-ok {
+  background: #D9F2E6 !important;
+  border-color: rgba(14, 110, 77, 0.52) !important;
+  color: #0B5E42 !important;
+}
+.mv-letter-slots.is-ok .mv-slot {
+  color: #0B5E42 !important;
+  border-bottom-color: #0E6E4D !important;
+}
+[data-theme="dark"] .mv-letter-slots {
+  background: rgba(126, 165, 248, 0.18) !important;
+  border-color: rgba(126, 165, 248, 0.48) !important;
+  color: #C7D9FC !important;
+}
+[data-theme="dark"] .mv-letter-slots .mv-slot {
+  color: #DCE7FE;
+  border-bottom-color: rgba(147, 180, 250, 0.55);
+}
+[data-theme="dark"] .mv-letter-slots.is-ok {
+  background: rgba(52, 211, 153, 0.18) !important;
+  border-color: rgba(82, 183, 146, 0.55) !important;
+  color: #7CE8BF !important;
+}
+[data-theme="dark"] .mv-letter-slots.is-ok .mv-slot {
+  color: #7CE8BF !important;
+  border-bottom-color: #52B792 !important;
+}
+
+.mv-stage .mv-card.is-correct {
+  border: 1.5px solid #12704F !important;
+}
+.mv-stage .mv-card.is-correct .mv-card-top {
+  background: linear-gradient(180deg, #D9F2E6 0%, #EBF8F2 100%) !important;
+}
+[data-theme="dark"] .mv-stage .mv-card.is-correct .mv-card-top {
+  background: linear-gradient(180deg, #132C22 0%, #192622 100%) !important;
+}
+.mv-correct-badge-wrap {
+  background: #0F704E !important;
+  border: 2px solid #FAF9F6 !important;
+  box-shadow: 0 4px 12px rgba(9, 16, 34, 0.28) !important;
+}
+[data-theme="dark"] .mv-correct-badge-wrap {
+  border-color: #1D2026 !important;
+}
+.thv-srs-auto.up,
+.thv-srs-auto.master {
+  background: #D9F2E6 !important;
+  border-color: rgba(14, 110, 77, 0.38) !important;
+  color: #0B543B !important;
+}
+[data-theme="dark"] .thv-srs-auto.up,
+[data-theme="dark"] .thv-srs-auto.master {
+  background: rgba(52, 211, 153, 0.15) !important;
+  border-color: rgba(82, 183, 146, 0.36) !important;
+  color: #7CE8BF !important;
+}
+
+/* Sticky Porcelain Dock + Deep Oxford Submit / Next Buttons */
+.mv-stage .mv-dock {
+  background: #FAF9F6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  box-shadow: 0 8px 24px rgba(9, 16, 34, 0.32) !important;
+}
+[data-theme="dark"] .mv-stage .mv-dock {
+  background: #22262E !important;
+  border-color: rgba(141, 168, 220, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+.mv-stage .mv-submit-arrow,
+.mv-stage .mv-next-pill {
+  background: linear-gradient(180deg, #223B78 0%, #172A59 100%) !important;
+  color: #F8F7F4 !important;
+  border: 1px solid rgba(12, 22, 48, 0.42) !important;
+}
+[data-theme="dark"] .mv-stage .mv-submit-arrow,
+[data-theme="dark"] .mv-stage .mv-next-pill {
+  background: linear-gradient(180deg, #355496 0%, #264078 100%) !important;
+  border-color: rgba(141, 168, 220, 0.34) !important;
+}
+
+/* Frosted Keyboard Hint Legend on Deep Oxford Stage */
+.mv-stage .mv-kbd-hint {
+  color: rgba(245, 244, 240, 0.78) !important;
+}
+.mv-stage .mv-kbd-hint kbd {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #F5F4F0 !important;
+  box-shadow: none !important;
+}
+
+/* 3. Unified Deep Oxford Focus Across Reading · Listening · Writing · Speaking · Bridge · Mock */
+.mv-section-header {
+  background: linear-gradient(135deg, #1B2C4E 0%, #233864 100%) !important;
+  border: 1px solid rgba(15, 25, 48, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 6px 18px rgba(15, 24, 46, 0.14) !important;
+  color: #F8F7F4 !important;
+}
+[data-theme="dark"] .mv-section-header {
+  background: linear-gradient(135deg, #17233B 0%, #1F3052 100%) !important;
+  border-color: rgba(141, 168, 220, 0.22) !important;
+}
+.mv-section-header .mv-sec-eyebrow {
+  color: #E8C26E !important;
+}
+.mv-section-header h2 {
+  color: #F8F7F4 !important;
+}
+.mv-section-header p {
+  color: rgba(248, 247, 244, 0.80) !important;
+}
+.mv-section-header .mv-sec-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #E8C26E !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+body .lab-sw-pill.active,
+body .lab-sw-pill.active.dom-reading,
+body .lab-sw-pill.active.dom-listening,
+body .lab-sw-pill.active.dom-writing,
+body .lab-sw-pill.active.dom-speaking,
+body .lab-sw-pill.active.dom-mock,
+.subtab.active {
+  background: #1D3260 !important;
+  color: #F8F7F4 !important;
+  border: 1px solid #152548 !important;
+  box-shadow: 0 2px 6px rgba(21, 37, 72, 0.20) !important;
+}
+[data-theme="dark"] body .lab-sw-pill.active,
+[data-theme="dark"] body .lab-sw-pill.active.dom-reading,
+[data-theme="dark"] body .lab-sw-pill.active.dom-listening,
+[data-theme="dark"] body .lab-sw-pill.active.dom-writing,
+[data-theme="dark"] body .lab-sw-pill.active.dom-speaking,
+[data-theme="dark"] body .lab-sw-pill.active.dom-mock,
+[data-theme="dark"] .subtab.active {
+  background: #355496 !important;
+  color: #F8F7F4 !important;
+  border-color: rgba(141, 168, 220, 0.42) !important;
+}
+
+.mcq-opt.selected {
+  background: #E1EAF8 !important;
+  border: 1.5px solid #1E3875 !important;
+  color: #162B5A !important;
+}
+[data-theme="dark"] .mcq-opt.selected {
+  background: rgba(126, 165, 248, 0.18) !important;
+  border-color: #7EA5F8 !important;
+  color: #DCE7FE !important;
+}
+.mcq-opt.correct {
+  background: #D6F0E4 !important;
+  border: 1.5px solid #12704F !important;
+  color: #0B543B !important;
+}
+[data-theme="dark"] .mcq-opt.correct {
+  background: rgba(52, 211, 153, 0.18) !important;
+  border-color: #52B792 !important;
+  color: #7CE8BF !important;
+}
+.ctw-input {
+  border-bottom: 2.5px solid #1D356B !important;
+  color: #162A59 !important;
+  background: #EDF2FA !important;
+}
+[data-theme="dark"] .ctw-input {
+  border-bottom-color: #7EA5F8 !important;
+  color: #DCE7FE !important;
+  background: rgba(126, 165, 248, 0.15) !important;
+}
+.word-chip.placed {
+  background: #1D3260 !important;
+  color: #F8F7F4 !important;
+  border-color: #152548 !important;
+}
+[data-theme="dark"] .word-chip.placed {
+  background: #355496 !important;
+  color: #F8F7F4 !important;
+  border-color: rgba(141, 168, 220, 0.42) !important;
+}

@@ -3546,7 +3546,7 @@
         const qd = UI.activeQuest?.day || STATE.questDay || 1;
         container.innerHTML = `
           <section class="thv-report-card">
-            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270103-v18" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
+            <div class="thv-report-mascot"><img src="assets/img/brand-mark.png?v=20270103-v19" alt="" width="56" height="56" class="thv-report-brand-ico" /></div>
             <div class="thv-report-stamp">${isQuestM1 ? "MISSION 1 CLEAR!" : "SESSION CLEAR!"}</div>
             <h2>${isQuestM1 ? `Day ${qd} 어휘 학습 완료` : "오늘의 단어 학습 완료"}</h2>
             <p>틀린 단어까지 모두 다시 맞혀서 에빙하우스 복습 주기에 자동 등록했습니다.</p>
